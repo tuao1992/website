@@ -1,14 +1,14 @@
 # Sample files
 
-| File | What it is | Use it for |
+Open `../gstin-lookup.html` and try these.
+
+| File | Drop it on | What it shows |
 |---|---|---|
-| `vendors.csv` | A purchase-register-shaped file: vendor names, GSTINs, PO numbers. Includes a typo, a truncated GSTIN and an `N/A`. | Drop it on the upload zone to see bulk input and error reporting. |
-| `reference-example.csv` | A vendor-master-shaped file with names and addresses attached to each GSTIN. | Point `GSTIN_DATASET_PATH` at it to see the keyless `dataset` provider working. |
+| `vendors.csv` | **1 · GSTINs to look up** | A purchase register. 14 GSTINs including a wrong check digit, a truncated entry and an `N/A` — so you can see how bad rows are reported rather than skipped. |
+| `vendor-master.xlsx` | **2 · Reference data** | A vendor master with names and addresses. Reading it needs no plugin — the page unzips the .xlsx itself. |
+| `reference-example.csv` | **2 · Reference data** | The same data as CSV, for the simpler path. |
+| `gstr2b-sample.json` | **2 · Reference data** | A GSTR-2B file shaped exactly as the GST portal exports it. Gives supplier GSTINs and trade names (a GST return carries no address). |
 
-```bash
-GSTIN_PROVIDER=dataset,local GSTIN_DATASET_PATH=samples/reference-example.csv npm start
-```
-
-> The business names and addresses in `reference-example.csv` are **invented
-> placeholders**, marked `(SAMPLE DATA)`, attached to structurally valid GSTINs.
-> They are there to exercise the loader, not to describe any real business.
+The business names here are invented placeholders marked `(SAMPLE DATA)`,
+attached to structurally valid GSTINs. They exist to exercise the tool and do not
+describe any real business.

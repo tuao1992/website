@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSTIN Bulk Lookup</title>
+<meta name="description" content="Validate and enrich hundreds of Indian GSTINs at once, entirely in your browser. No install, no server, no data leaves your machine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3EGST%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f6f9; --surface:#fff; --surface-2:#f8fafc; --surface-3:#eef2f7;
+  --border:#dde3ec; --border-strong:#c3ccda;
+  --text:#16202e; --muted:#5a6879; --faint:#8b97a8;
+  --brand:#1f3a5f; --brand-strong:#16293f; --brand-soft:#e8eef6; --accent:#0d6efd;
+  --ok:#12694a; --ok-bg:#e6f5ee;
+  --warn:#8a5a00; --warn-bg:#fdf3e0;
+  --bad:#a01a1a; --bad-bg:#fdecec;
+  --info:#1f4e79; --info-bg:#eaf1f8;
+  --radius:10px; --radius-sm:6px;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+  --shadow-lg:0 12px 40px rgba(16,24,40,.18);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+:root[data-theme=dark]{
+  --bg:#0e1319; --surface:#161c24; --surface-2:#1b222b; --surface-3:#222b36;
+  --border:#2a333f; --border-strong:#3a4552;
+  --text:#e7edf5; --muted:#a4b0bf; --faint:#7c8797;
+  --brand:#4b81c4; --brand-strong:#6a9bd8; --brand-soft:#1c2836; --accent:#5c9dff;
+  --ok:#6ddba5; --ok-bg:#142a20;
+  --warn:#f0c169; --warn-bg:#2e2413;
+  --bad:#ff9a9a; --bad-bg:#331a1a;
+  --info:#8fbdf0; --info-bg:#16222f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.01em}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.92em}
+
+header.app{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--border)}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--brand);color:#fff;font-weight:700;font-size:12px;flex:none}
+header.app h1{font-size:16px}
+header.app .sub{color:var(--muted);font-size:12px}
+header.app>div:not(.logo){min-width:0}
+.spacer{flex:1}
+
+main{width:100%;max-width:1500px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(330px,400px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1080px){main{grid-template-columns:minmax(0,1fr)}}
+footer{padding:18px 20px 28px;color:var(--faint);font-size:12px;text-align:center}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px}
+.panel>h2{font-size:14px;padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.panel>h2 .tag{margin-left:auto;font-weight:500;font-size:11.5px;color:var(--faint)}
+.body{padding:16px}
+.side{position:sticky;top:74px}
+@media(max-width:1080px){.side{position:static}}
+
+label.field{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+textarea,input[type=text],input[type=search],input[type=password],select{font:inherit;width:100%;color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px}
+textarea{resize:vertical;min-height:150px;font-family:var(--mono);font-size:12.5px;line-height:1.65}
+button{font:inherit;cursor:pointer;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);padding:7px 12px;transition:background .12s,border-color .12s,opacity .12s}
+button:hover:not(:disabled){background:var(--surface-3)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button.primary:hover:not(:disabled){background:var(--brand-strong);border-color:var(--brand-strong)}
+button.ghost{background:transparent;border-color:transparent;color:var(--muted);padding:5px 8px}
+button.ghost:hover:not(:disabled){background:var(--surface-3);color:var(--text)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.linkbtn{color:var(--accent);text-decoration:underline;cursor:pointer;background:none;border:none;padding:0;font:inherit}
+
+.drop{margin-top:12px;border:1.5px dashed var(--border-strong);border-radius:var(--radius-sm);padding:16px 14px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface-2);transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--accent);background:var(--brand-soft);color:var(--text)}
+.drop .hint{display:block;margin-top:5px;font-size:11.5px;color:var(--faint)}
+
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+.meta .good{color:var(--ok);font-weight:600}
+.meta .bad{color:var(--bad);font-weight:600}
+
+.note{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:var(--radius-sm);border:1px solid transparent;font-size:13px;margin-bottom:14px}
+.note strong{display:block}
+.note.warn{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 35%,transparent);color:var(--warn)}
+.note.bad{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 35%,transparent);color:var(--bad)}
+.note.info{background:var(--info-bg);border-color:color-mix(in srgb,var(--info) 30%,transparent);color:var(--info)}
+.note.ok{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 30%,transparent);color:var(--ok)}
+.note .ic{font-weight:700;line-height:1.3}
+.note code{background:color-mix(in srgb,currentColor 12%,transparent);padding:1px 5px;border-radius:4px}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin-bottom:3px}
+.note.compact{margin:12px 0 0}
+
+.badlist{margin-top:10px;font-size:12px;background:var(--bad-bg);border:1px solid color-mix(in srgb,var(--bad) 30%,transparent);color:var(--bad);border-radius:var(--radius-sm);padding:9px 11px;max-height:132px;overflow:auto}
+.badlist ul{margin:6px 0 0;padding-left:18px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-bottom:14px}
+.stat{text-align:left;padding:11px 13px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);cursor:pointer}
+.stat .v{font-size:20px;font-weight:680;line-height:1.15}
+.stat .l{font-size:11.5px;color:var(--muted);margin-top:2px}
+.stat.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.stat.ok .v{color:var(--ok)} .stat.warn .v{color:var(--warn)} .stat.bad .v{color:var(--bad)} .stat.info .v{color:var(--info)}
+
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--border)}
+.toolbar .grow{flex:1;min-width:180px}
+.scroll{overflow:auto;max-height:calc(100vh - 300px)}
+@media(max-width:1080px){.scroll{max-height:none}}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:650;white-space:nowrap;border-bottom:1px solid var(--border-strong);cursor:pointer;user-select:none}
+thead th:hover{color:var(--text)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr.sel{background:var(--brand-soft)}
+tbody tr.r-bad td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+tbody tr.r-warn td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+tbody tr.r-info td:first-child{box-shadow:inset 3px 0 0 var(--info)}
+td.g{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+td.nm{min-width:190px;font-weight:560}
+td.nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+td.ad{min-width:230px;color:var(--muted);font-size:12.5px}
+td.ms{color:var(--bad);font-size:12.5px;min-width:190px}
+td.nw{white-space:nowrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.badge.warn{background:var(--warn-bg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.badge.bad{background:var(--bad-bg);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+.badge.info{background:var(--info-bg);color:var(--info);border-color:color-mix(in srgb,var(--info) 30%,transparent)}
+.badge.muted{background:var(--surface-3);color:var(--muted);border-color:var(--border)}
+.empty{padding:56px 20px;text-align:center;color:var(--muted)}
+.empty h3{font-size:15px;margin-bottom:6px}
+.empty p{margin:0 auto;max-width:430px;font-size:13px}
+
+.menuwrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:240px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);padding:5px}
+.menu button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:5px}
+.menu button small{display:block;color:var(--faint);font-size:11px}
+
+.backdrop{position:fixed;inset:0;background:rgba(10,15,22,.45);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--surface);border-left:1px solid var(--border);box-shadow:var(--shadow-lg);z-index:41;display:flex;flex-direction:column}
+.drawer .head{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border-bottom:1px solid var(--border)}
+.drawer .head h2{font-size:15px}
+.drawer .head .g{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.drawer .inner{overflow:auto;padding:16px 18px 32px}
+.sec{margin-bottom:22px}
+.sec>h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin-bottom:9px}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:7px 14px;margin:0}
+dt{color:var(--muted);font-size:12.5px}
+dd{margin:0;font-size:13px;overflow-wrap:anywhere}
+.card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;margin-bottom:9px;background:var(--surface-2);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--surface-3);border:1px solid var(--border);border-radius:99px;padding:2px 9px;font-size:11.5px;color:var(--muted)}
+details>summary{cursor:pointer;color:var(--muted);font-size:12.5px}
+details pre{background:var(--surface-3);border-radius:var(--radius-sm);padding:11px;overflow:auto;max-height:300px;font-size:11.5px;font-family:var(--mono)}
+
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:720px){
+  header.app{padding:10px 14px;gap:10px}
+  header.app .sub{display:none}
+  main{padding:14px;gap:14px}
+}
+/* Print view = the PDF export. Only the report is printed. */
+#print{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  header.app,main,footer,.backdrop,.drawer{display:none!important}
+  #print{display:block;padding:0}
+  #print h1{font-size:16pt;margin-bottom:4pt}
+  #print .sum{font-size:8.5pt;color:#444;margin-bottom:10pt}
+  #print table{font-size:7.5pt;width:100%}
+  #print th{background:#1f3a5f!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left;padding:4pt}
+  #print td{padding:3pt 4pt;border-bottom:.5pt solid #ccc;vertical-align:top}
+  #print tr{break-inside:avoid}
+  @page{size:A4 landscape;margin:10mm}
+}
+</style>
+</head>
+<body>
+<header class="app">
+  <div class="logo">GST</div>
+  <div>
+    <h1>GSTIN Bulk Lookup</h1>
+    <div class="sub">Validate, decode and enrich many GSTINs at once — entirely in this browser</div>
+  </div>
+  <div class="spacer"></div>
+  <span class="badge muted" id="modeBadge">Offline</span>
+  <button class="ghost" id="themeBtn" aria-label="Switch theme">☾</button>
+</header>
+
+<main>
+  <div class="side">
+    <!-- ------------------------------------------------ 1. the list -->
+    <section class="panel">
+      <h2>1 · GSTINs to look up</h2>
+      <div class="body">
+        <label class="field" for="input">Paste them — commas, spaces or one per line</label>
+        <textarea id="input" spellcheck="false" autocapitalize="characters"
+          placeholder="27AAPFU0939F1ZV&#10;09AAACH7409R1ZZ, 07AABCS1429B1ZW"></textarea>
+
+        <div class="meta" id="inputMeta"></div>
+        <div id="badPreview"></div>
+
+        <div class="drop" id="listDrop">
+          Drop a CSV or Excel file here, or <button type="button" class="linkbtn" id="listBrowse">browse</button>
+          <span class="hint">.csv · .tsv · .txt · .xlsx — a column headed “GSTIN” is used when present, otherwise every cell is scanned</span>
+          <input type="file" id="listFile" class="sr" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.json">
+        </div>
+        <div id="listNote"></div>
+
+        <div class="row" style="margin-top:14px">
+          <button class="primary" id="runBtn">Look up</button>
+          <button id="sampleBtn">Load sample</button>
+          <button class="ghost" id="clearBtn">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------- 2. reference data -->
+    <section class="panel">
+      <h2>2 · Reference data <span class="tag" id="refTag">none loaded</span></h2>
+      <div class="body">
+        <p style="margin:0 0 10px;color:var(--muted);font-size:12.5px">
+          This is how you get <strong>names and addresses without an API key</strong>. Drop in a file that
+          already pairs GSTINs with business details — a vendor or customer master from Tally/SAP/Zoho, a
+          purchase register, or a <strong>GSTR-2A / GSTR-2B JSON</strong> downloaded free from the GST portal.
+        </p>
+        <div class="drop" id="refDrop">
+          Drop your reference file here, or <button type="button" class="linkbtn" id="refBrowse">browse</button>
+          <span class="hint">.csv · .tsv · .xlsx · .json — columns are detected automatically. Add several; later files win.</span>
+          <input type="file" id="refFile" class="sr" multiple accept=".csv,.tsv,.txt,.xlsx,.xlsm,.json">
+        </div>
+        <div id="refNote"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------- 3. optional API -->
+    <section class="panel">
+      <h2>3 · Live API <span class="tag">optional</span></h2>
+      <div class="body">
+        <details id="apiDetails">
+          <summary>Have a GST API key? Use it for GSTINs your reference data misses</summary>
+          <div style="margin-top:12px">
+            <label class="field" for="apiProvider">Provider</label>
+            <select id="apiProvider">
+              <option value="">Off — reference data and decoding only</option>
+              <option value="gstincheck">GST India API (gstincheck.co.in)</option>
+              <option value="appyflow">Appyflow</option>
+              <option value="custom">Custom URL with {gstin}</option>
+            </select>
+            <div id="apiFields" style="display:none;margin-top:10px">
+              <label class="field" for="apiKey">API key</label>
+              <input type="password" id="apiKey" autocomplete="off" placeholder="Pasted here only — never saved or sent anywhere else">
+              <div id="customUrlWrap" style="display:none;margin-top:10px">
+                <label class="field" for="customUrl">URL template</label>
+                <input type="text" id="customUrl" placeholder="https://your-host/taxpayer/{gstin}">
+              </div>
+              <div class="note warn compact">
+                <span class="ic">!</span>
+                <span>A page opened from a file can only call an API that permits cross-origin browser
+                requests. Most GST providers do not, so this will often fail with a browser/CORS error —
+                that is their restriction, not a bug here. Reference data above needs no network at all.</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <div id="banner"></div>
+    <div class="stats" id="stats" style="display:none"></div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <div class="grow">
+          <input type="search" id="search" placeholder="Search name, city, PAN, GSTIN, message…" aria-label="Search results">
+        </div>
+        <div class="menuwrap">
+          <button id="exportBtn" disabled aria-haspopup="menu" aria-expanded="false">Export ▾</button>
+          <div class="menu" id="exportMenu" style="display:none" role="menu"></div>
+        </div>
+      </div>
+      <div class="scroll" id="tableWrap"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Everything runs in this page — no server, no upload, nothing leaves your machine (unless you switch on the
+  optional live API above). GSTIN details change: verify anything consequential against the official portal at
+  <a href="https://services.gst.gov.in/services/searchtp" target="_blank" rel="noreferrer">services.gst.gov.in</a>.
+</footer>
+
+<div id="drawerHost"></div>
+<div id="print"></div>
+<script>
+"use strict";
+/* ===========================================================================
+   GSTIN Bulk Lookup — a single self-contained page. No build, no server,
+   no dependencies. Open the file in a browser and it works.
+
+   Contents:
+     1. GSTIN reference data and validation
+     2. Reading files (CSV / TSV / TXT / JSON / XLSX, all parsed in-browser)
+     3. The reference index and the lookup engine
+     4. Writing files (CSV / XLSX / JSON, built by hand; PDF via print)
+     5. UI
+   ======================================================================== */
+
+/* ---------------------------------------------------------------- 1. GSTIN */
+
+/* GST state / UT codes, as allotted by GSTN. */
+const STATES = {
+  "01":"Jammu and Kashmir","02":"Himachal Pradesh","03":"Punjab","04":"Chandigarh","05":"Uttarakhand",
+  "06":"Haryana","07":"Delhi","08":"Rajasthan","09":"Uttar Pradesh","10":"Bihar","11":"Sikkim",
+  "12":"Arunachal Pradesh","13":"Nagaland","14":"Manipur","15":"Mizoram","16":"Tripura","17":"Meghalaya",
+  "18":"Assam","19":"West Bengal","20":"Jharkhand","21":"Odisha","22":"Chhattisgarh","23":"Madhya Pradesh",
+  "24":"Gujarat","25":"Daman and Diu (pre-2020)","26":"Dadra and Nagar Haveli and Daman and Diu",
+  "27":"Maharashtra","28":"Andhra Pradesh (pre-bifurcation)","29":"Karnataka","30":"Goa","31":"Lakshadweep",
+  "32":"Kerala","33":"Tamil Nadu","34":"Puducherry","35":"Andaman and Nicobar Islands","36":"Telangana",
+  "37":"Andhra Pradesh","38":"Ladakh","97":"Other Territory","99":"Centre Jurisdiction"
+};
+
+/* 4th character of a PAN = type of PAN holder (Income Tax Department). */
+const PAN_TYPES = {
+  A:"Association of Persons (AOP)", B:"Body of Individuals (BOI)", C:"Company",
+  E:"Limited Liability Partnership (LLP)", F:"Firm / Partnership", G:"Government",
+  H:"Hindu Undivided Family (HUF)", J:"Artificial Juridical Person", K:"Trust (Krish)",
+  L:"Local Authority", P:"Individual / Proprietor", T:"Trust (AOP)"
+};
+
+/* 14th character: "Z" for ordinary registrations, others are special classes. */
+const REG_CLASS = {
+  Z:"Regular registration", C:"TCS — Tax Collected at Source (e-commerce operator)",
+  D:"TDS — Tax Deducted at Source (deductor)", U:"UIN — UN body / embassy / notified person",
+  N:"Non-resident taxable person", O:"OIDAR service provider"
+};
+
+const ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const RE_STANDARD = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z]$/;
+const RE_RELAXED  = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z][0-9A-Z][0-9A-Z]$/;
+const RE_PAN      = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+
+const normalize = s => String(s == null ? "" : s).replace(/[^0-9a-zA-Z]/g, "").toUpperCase();
+
+/* Mod-36 check digit over the first 14 characters. Weights alternate 1,2 from
+   the left; each product is folded as floor(p/36)+(p%36) and the total is
+   completed to a multiple of 36. */
+function checkDigit(first14) {
+  let sum = 0;
+  for (let i = 0; i < 14; i++) {
+    const v = ALPHABET.indexOf(first14[i]);
+    if (v < 0) return null;
+    const p = v * (i % 2 === 0 ? 1 : 2);
+    sum += Math.floor(p / 36) + (p % 36);
+  }
+  return ALPHABET[(36 - (sum % 36)) % 36];
+}
+
+/* Full offline validation. Returns what the GSTIN proves, and why it failed. */
+function validate(raw) {
+  const gstin = normalize(raw);
+  const errors = [], warnings = [];
+
+  if (!gstin.length) return { gstin, valid:false, errors:["GSTIN is empty"], warnings, parts:null };
+  if (gstin.length !== 15)
+    return { gstin, valid:false, errors:[`${gstin.length} character${gstin.length===1?"":"s"} — a GSTIN has 15`], warnings, parts:null };
+  if (!RE_RELAXED.test(gstin))
+    return { gstin, valid:false, warnings,
+      errors:["does not match the GSTIN layout (2 digits, 5 letters, 4 digits, 1 letter, then 3 alphanumerics)"], parts:null };
+
+  const stateCode = gstin.slice(0, 2);
+  const pan = gstin.slice(2, 12);
+  const classChar = gstin.charAt(13);
+  const parts = {
+    stateCode, stateName: STATES[stateCode] || null,
+    pan, panChar: pan.charAt(3), entityType: PAN_TYPES[pan.charAt(3)] || null,
+    serial: gstin.charAt(12), classChar, regClass: REG_CLASS[classChar] || null,
+    check: gstin.charAt(14)
+  };
+
+  if (!parts.stateName) errors.push(`"${stateCode}" is not an allotted GST state/UT code`);
+  if (!RE_PAN.test(pan)) errors.push(`characters 3-12 ("${pan}") are not a valid PAN`);
+  if (!parts.entityType) warnings.push(`PAN holder type "${parts.panChar}" is not a recognised category`);
+  if (!RE_STANDARD.test(gstin)) {
+    warnings.push(parts.regClass
+      ? `special registration class: ${parts.regClass}`
+      : `14th character is "${classChar}" rather than "Z"; not a recognised registration class`);
+  }
+  if (checkDigit(gstin.slice(0, 14)) !== parts.check)
+    errors.push("check digit (15th character) does not match the rest of the GSTIN");
+
+  return { gstin, valid: errors.length === 0, errors, warnings, parts };
+}
+
+/* Split pasted text on any separator, keeping malformed tokens so they can be
+   reported rather than silently dropped. De-duplicates, preserving order. */
+function tokenize(text) {
+  const seen = new Set(), out = [];
+  for (const t of String(text || "").split(/[\s,;|]+/)) {
+    const v = normalize(t);
+    if (v && !seen.has(v)) { seen.add(v); out.push(v); }
+  }
+  return out;
+}
+
+/* ------------------------------------------------------- 2. reading files */
+
+const dv = buf => new DataView(buf);
+
+/* Minimal ZIP reader. An .xlsx is a ZIP of XML parts, and the browser already
+   ships an inflate implementation (DecompressionStream), so no library is
+   needed to read one. */
+async function unzip(arrayBuffer) {
+  const view = dv(arrayBuffer), len = arrayBuffer.byteLength;
+
+  // The end-of-central-directory record sits in the last 64KB-ish; scan back.
+  let eocd = -1;
+  for (let i = len - 22; i >= Math.max(0, len - 66000); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("not a readable .xlsx file (no ZIP directory found)");
+
+  const count = view.getUint16(eocd + 10, true);
+  let p = view.getUint32(eocd + 16, true);
+  const files = {};
+
+  for (let n = 0; n < count; n++) {
+    if (view.getUint32(p, true) !== 0x02014b50) break;
+    const method   = view.getUint16(p + 10, true);
+    const compSize = view.getUint32(p + 20, true);
+    const nameLen  = view.getUint16(p + 28, true);
+    const extraLen = view.getUint16(p + 30, true);
+    const cmtLen   = view.getUint16(p + 32, true);
+    const localOff = view.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(new Uint8Array(arrayBuffer, p + 46, nameLen));
+    if (compSize === 0xFFFFFFFF || localOff === 0xFFFFFFFF)
+      throw new Error("this .xlsx uses ZIP64 — re-save it as CSV and try again");
+    files[name] = { method, compSize, localOff };
+    p += 46 + nameLen + extraLen + cmtLen;
+  }
+
+  const read = async name => {
+    const entry = files[name];
+    if (!entry) return null;
+    const lv = dv(arrayBuffer);
+    const nameLen  = lv.getUint16(entry.localOff + 26, true);
+    const extraLen = lv.getUint16(entry.localOff + 28, true);
+    const start = entry.localOff + 30 + nameLen + extraLen;
+    const bytes = new Uint8Array(arrayBuffer, start, entry.compSize);
+    if (entry.method === 0) return new TextDecoder().decode(bytes);
+    if (entry.method !== 8) throw new Error(`unsupported compression in .xlsx (method ${entry.method})`);
+    if (typeof DecompressionStream === "undefined")
+      throw new Error("this browser cannot unzip .xlsx — save the sheet as CSV, or use a current Chrome/Edge/Firefox/Safari");
+    const out = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+    return new TextDecoder().decode(out);
+  };
+
+  return { names: Object.keys(files), read };
+}
+
+const parseXml = text => new DOMParser().parseFromString(text, "application/xml");
+
+/* Concatenate every <t> under a node — covers plain and rich-text cells. */
+function xmlText(node) {
+  if (!node) return "";
+  return Array.from(node.getElementsByTagName("t")).map(t => t.textContent).join("");
+}
+
+const colIndex = ref => {
+  const letters = (ref.match(/^[A-Z]+/) || ["A"])[0];
+  let n = 0;
+  for (const ch of letters) n = n * 26 + (ch.charCodeAt(0) - 64);
+  return n - 1;
+};
+
+/* Excel stores dates as a day count. Without this a registration date would
+   come out as "42917" instead of "01/07/2017". */
+const BUILTIN_DATE_FMTS = new Set([14,15,16,17,18,19,20,21,22,45,46,47]);
+function excelSerialToDate(serial) {
+  const ms = Date.UTC(1899, 11, 30) + Math.round(serial * 86400000);
+  const d = new Date(ms);
+  if (isNaN(d)) return String(serial);
+  const p = n => String(n).padStart(2, "0");
+  return `${p(d.getUTCDate())}/${p(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`;
+}
+
+/* Read every sheet of an .xlsx into arrays of string rows. */
+async function readXlsx(arrayBuffer) {
+  const zip = await unzip(arrayBuffer);
+
+  const sharedXml = await zip.read("xl/sharedStrings.xml");
+  const shared = sharedXml
+    ? Array.from(parseXml(sharedXml).getElementsByTagName("si")).map(xmlText)
+    : [];
+
+  // Which cell styles mean "this is a date"?
+  const dateStyles = new Set();
+  const stylesXml = await zip.read("xl/styles.xml");
+  if (stylesXml) {
+    const doc = parseXml(stylesXml);
+    const customDate = new Set();
+    for (const fmt of doc.getElementsByTagName("numFmt")) {
+      const code = (fmt.getAttribute("formatCode") || "").toLowerCase();
+      // A format with day/month/year tokens but no scientific/text markers.
+      if (/[dmy]/.test(code.replace(/\[[^\]]*\]/g, "")) && !/[#?]/.test(code))
+        customDate.add(fmt.getAttribute("numFmtId"));
+    }
+    const cellXfs = doc.getElementsByTagName("cellXfs")[0];
+    if (cellXfs) {
+      Array.from(cellXfs.getElementsByTagName("xf")).forEach((xf, i) => {
+        const id = xf.getAttribute("numFmtId");
+        if (BUILTIN_DATE_FMTS.has(Number(id)) || customDate.has(id)) dateStyles.add(i);
+      });
+    }
+  }
+
+  const sheetNames = [];
+  const wbXml = await zip.read("xl/workbook.xml");
+  if (wbXml) for (const s of parseXml(wbXml).getElementsByTagName("sheet"))
+    sheetNames.push(s.getAttribute("name") || "");
+
+  const paths = zip.names
+    .filter(n => /^xl\/worksheets\/sheet\d+\.xml$/.test(n))
+    .sort((a, b) => (+a.match(/\d+/)[0]) - (+b.match(/\d+/)[0]));
+
+  const sheets = [];
+  for (let s = 0; s < paths.length; s++) {
+    const doc = parseXml(await zip.read(paths[s]));
+    const rows = [];
+    for (const row of doc.getElementsByTagName("row")) {
+      const cells = [];
+      for (const c of row.getElementsByTagName("c")) {
+        const at = colIndex(c.getAttribute("r") || "A1");
+        const type = c.getAttribute("t");
+        const vEl = c.getElementsByTagName("v")[0];
+        let value = "";
+        if (type === "s") value = shared[Number(vEl ? vEl.textContent : -1)] || "";
+        else if (type === "inlineStr") value = xmlText(c.getElementsByTagName("is")[0]);
+        else if (vEl) {
+          value = vEl.textContent;
+          const style = Number(c.getAttribute("s") || -1);
+          if (!type && dateStyles.has(style) && value !== "" && !isNaN(+value))
+            value = excelSerialToDate(+value);
+        }
+        while (cells.length < at) cells.push("");
+        cells[at] = value;
+      }
+      rows.push(cells);
+    }
+    sheets.push({ name: sheetNames[s] || `Sheet${s + 1}`, rows });
+  }
+  return sheets;
+}
+
+/* ---- delimited text ---- */
+
+function splitLine(line, delim) {
+  const cells = []; let cur = "", q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q;
+    } else if (ch === delim && !q) { cells.push(cur); cur = ""; }
+    else cur += ch;
+  }
+  cells.push(cur);
+  return cells;
+}
+
+function detectDelim(sample) {
+  const counts = [[",", 0], ["\t", 0], [";", 0], ["|", 0]];
+  for (const pair of counts) pair[1] = (sample.split(pair[0]).length - 1);
+  counts.sort((a, b) => b[1] - a[1]);
+  return counts[0][1] > 0 ? counts[0][0] : ",";
+}
+
+function readDelimited(text) {
+  const lines = text.replace(/^﻿/, "").split(/\r\n|\r|\n/).filter(l => l.trim() !== "");
+  const delim = detectDelim(lines.slice(0, 10).join("\n"));
+  return lines.map(l => splitLine(l, delim));
+}
+
+/* --------------------------------------- 3. reference index + lookup engine */
+
+/* Canonical field -> header aliases, matched after lower-casing and stripping
+   punctuation, so an untouched ERP export usually just works. */
+const ALIASES = {
+  gstin:["gstin","gstinno","gstno","gstnumber","gstidentificationnumber","ctin","gstinofsupplier","suppliergstin","vendorgstin","customergstin"],
+  legalName:["legalname","lgnm","nameoftaxpayer","taxpayername","registeredname","businessname","companyname","vendorname","customername","partyname","name","particulars"],
+  tradeName:["tradename","tradenam","trdnm","tradingname","dbaname"],
+  status:["status","gststatus","sts","gstinstatus","registrationstatus"],
+  taxpayerType:["taxpayertype","dty","dealertype"],
+  constitution:["constitution","ctb","constitutionofbusiness","entitytype","businesstype"],
+  registrationDate:["registrationdate","rgdt","registeredon","dateofregistration","regdate"],
+  cancellationDate:["cancellationdate","cxdt","cancelledon"],
+  address:["address","registeredaddress","principaladdress","fulladdress","addressline","principalplaceofbusiness","billingaddress","mailingaddress"],
+  building:["building","buildingname","bnm","premises","addressline1"],
+  street:["street","st","road","addressline2"],
+  locality:["locality","loc","area","addressline3"],
+  city:["city","town"],
+  district:["district","dst"],
+  state:["state","stcd","statename"],
+  pincode:["pincode","pin","pncd","postalcode","zip","zipcode"],
+  nature:["natureofbusiness","nba","nature"]
+};
+const canon = h => String(h || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const BLANK = new Set(["","-","--","na","n/a","nil","none","null","undefined","0"]);
+const isBlank = v => BLANK.has(String(v == null ? "" : v).trim().toLowerCase());
+
+function mapHeaders(headerRow) {
+  const normalised = headerRow.map(canon), map = {};
+  for (const field in ALIASES) {
+    for (const alias of ALIASES[field]) {
+      const i = normalised.indexOf(alias);
+      if (i >= 0) { map[field] = i; break; }
+    }
+  }
+  return map;
+}
+const cellOf = (row, map, field) => {
+  const i = map[field];
+  if (i === undefined) return undefined;
+  const v = String(row[i] == null ? "" : row[i]).trim();
+  return isBlank(v) ? undefined : v;
+};
+
+/* Does this cell look like somebody tried to write a GSTIN? Deliberately loose
+   so a 14- or 16-character typo is surfaced as invalid rather than ignored. */
+const looksLikeGstin = v => {
+  const n = normalize(v);
+  return n.length >= 13 && n.length <= 17 && /^[0-9]{2}[A-Z]/.test(n);
+};
+
+/* Pull the GSTINs to look up out of a spreadsheet. A column headed GSTIN wins;
+   otherwise every cell is scanned. */
+function extractList(rows) {
+  const header = rows[0] || [];
+  const map = mapHeaders(header);
+  const seen = new Set(), out = [];
+  const push = v => {
+    if (v === undefined || isBlank(v)) return;
+    const n = normalize(v);
+    if (n && !seen.has(n)) { seen.add(n); out.push(n); }
+  };
+  if (map.gstin !== undefined) {
+    for (const row of rows.slice(1)) push(cellOf(row, map, "gstin"));
+    return { gstins: out, how: `column “${String(header[map.gstin]).trim()}”`, scanned: rows.length - 1 };
+  }
+  for (const row of rows) for (const cell of row) if (looksLikeGstin(cell)) push(cell);
+  return { gstins: out, how: `a scan of ${rows.length} row(s)`, scanned: rows.length };
+}
+
+/* Turn one reference row into a business record. */
+function rowToRecord(row, map, source) {
+  const get = f => cellOf(row, map, f);
+  const parts = [get("building"), get("street"), get("locality"), get("city"), get("district"), get("state"), get("pincode")];
+  const components = parts.filter(Boolean);
+  const free = get("address");
+
+  let formatted = "";
+  if (free) {
+    // Their own address string is the most complete thing available; append
+    // state and pincode only when the text does not already contain them.
+    const low = free.toLowerCase();
+    const extras = [get("state"), get("pincode")].filter(v => v && !low.includes(v.toLowerCase()));
+    formatted = [free].concat(extras).join(", ");
+  } else {
+    const deduped = [];
+    for (const p of components) if (deduped[deduped.length - 1] !== p) deduped.push(p);
+    formatted = deduped.join(", ");
+  }
+
+  return {
+    legalName: get("legalName") || null,
+    tradeName: get("tradeName") || null,
+    status: get("status") || null,
+    taxpayerType: get("taxpayerType") || null,
+    constitution: get("constitution") || null,
+    registrationDate: get("registrationDate") || null,
+    cancellationDate: get("cancellationDate") || null,
+    nature: get("nature") ? get("nature").split(/\s*[,;]\s*/).filter(Boolean) : [],
+    address: {
+      building: get("building") || null, street: get("street") || null, locality: get("locality") || null,
+      city: get("city") || null, district: get("district") || null, state: get("state") || null,
+      pincode: get("pincode") || null, formatted: formatted || null
+    },
+    verifiedBy: "dataset",
+    provenance: `Reference file: ${source}`
+  };
+}
+
+/* Build reference rows from a parsed sheet. */
+function referenceFromRows(rows, source) {
+  const header = rows[0] || [];
+  const map = mapHeaders(header);
+  if (map.gstin === undefined)
+    throw new Error(`no GSTIN column found — expected a header like “GSTIN”, “GST No” or “ctin”, saw: ${header.slice(0, 10).join(", ") || "(empty)"}`);
+  const out = [];
+  for (const row of rows.slice(1)) {
+    const g = cellOf(row, map, "gstin");
+    if (!g) continue;
+    out.push({ gstin: normalize(g), record: rowToRecord(row, map, source) });
+  }
+  return out;
+}
+
+/* Build reference rows from JSON: this page's own export, a GSTR-2A/2B file
+   straight off the GST portal, or any array of objects. */
+function referenceFromJson(text, source) {
+  const data = JSON.parse(text);
+
+  if (data && Array.isArray(data.results)) {           // our own export
+    const out = [];
+    for (const r of data.results) {
+      if (!r || !r.record || !r.gstin) continue;
+      const rec = Object.assign({}, r.record, { verifiedBy: "dataset", provenance: `Reference file: ${source}` });
+      out.push({ gstin: normalize(r.gstin), record: rec });
+    }
+    if (out.length) return out;
+  }
+
+  const b2b = (data && data.b2b) || (data && data.data && data.data.docdata && data.data.docdata.b2b);
+  if (Array.isArray(b2b)) {                             // GSTR-2A / GSTR-2B
+    const seen = new Set(), out = [];
+    for (const e of b2b) {
+      const g = normalize(e && e.ctin);
+      if (!g || seen.has(g)) continue;
+      seen.add(g);
+      const name = (e.trdnm || "").trim() || null;
+      out.push({ gstin: g, record: {
+        legalName: name, tradeName: name, status:null, taxpayerType:null, constitution:null,
+        registrationDate:null, cancellationDate:null, nature:[],
+        address:{ building:null,street:null,locality:null,city:null,district:null,state:null,pincode:null,formatted:null },
+        verifiedBy:"dataset",
+        provenance:`GSTR-2A/2B file: ${source} (the return gives the trade name, not the address)`
+      }});
+    }
+    if (out.length) return out;
+  }
+
+  if (Array.isArray(data) && data.length) {             // plain array of objects
+    const keys = Array.from(new Set(data.flatMap(o => Object.keys(o || {}))));
+    const rows = [keys].concat(data.map(o => keys.map(k => (o && o[k] != null) ? String(o[k]) : "")));
+    return referenceFromRows(rows, source);
+  }
+
+  throw new Error(`${source}: unrecognised JSON. Supported: this page's export, a GSTR-2A/2B file, or an array of objects with a GSTIN field.`);
+}
+
+/* The in-memory reference index: GSTIN -> record, plus a PAN index so a
+   registration in another state can still name the business. */
+const reference = {
+  byGstin: new Map(),
+  byPan: new Map(),
+  files: [],
+  skipped: 0,
+  get size() { return this.byGstin.size; },
+  add(entries, filename) {
+    let accepted = 0, skipped = 0;
+    for (const { gstin, record } of entries) {
+      // Never index an unvalidatable GSTIN: a typo in the reference file would
+      // otherwise answer a lookup with the wrong company.
+      if (!validate(gstin).valid) { skipped++; continue; }
+      this.byGstin.set(gstin, record);
+      const pan = gstin.slice(2, 12);
+      if (!this.byPan.has(pan)) this.byPan.set(pan, []);
+      if (!this.byPan.get(pan).includes(gstin)) this.byPan.get(pan).push(gstin);
+      accepted++;
+    }
+    this.skipped += skipped;
+    this.files.push({ name: filename, rows: accepted, skipped });
+    return { accepted, skipped };
+  },
+  clear() { this.byGstin.clear(); this.byPan.clear(); this.files = []; this.skipped = 0; }
+};
+
+/* An empty record carrying only what the GSTIN itself proves. */
+function derivedRecord(parts, note) {
+  return {
+    legalName:null, tradeName:null, status:null, taxpayerType:null, constitution:null,
+    registrationDate:null, cancellationDate:null, nature:[],
+    address:{ building:null,street:null,locality:null,city:null,district:null,state:null,pincode:null,formatted:null },
+    verifiedBy:"derived", provenance: note
+  };
+}
+
+/* Resolve one GSTIN: validate, then reference data, then same-PAN inference,
+   then the optional API, else report what the GSTIN alone proves. */
+async function resolve(input, api) {
+  const v = validate(input);
+  const base = { input, gstin: v.gstin, validation: v, derived: v.parts };
+
+  if (!v.valid) {
+    return Object.assign(base, {
+      status:"invalid", record:null, code: v.errors.some(e => /check digit/.test(e)) ? "INVALID_CHECKSUM" : "INVALID_FORMAT",
+      message: v.errors.join("; ")
+    });
+  }
+
+  const hit = reference.byGstin.get(v.gstin);
+  if (hit) return Object.assign(base, { status:"found", record:hit, code:null, message:null });
+
+  const siblings = (reference.byPan.get(v.parts.pan) || []).filter(g => g !== v.gstin);
+  if (siblings.length) {
+    const sib = reference.byGstin.get(siblings[0]);
+    if (sib && sib.legalName) {
+      const rec = derivedRecord(v.parts,
+        `Legal name taken from ${siblings[0]}, a different registration under the same PAN. The address of this registration is not in your reference data.`);
+      rec.legalName = sib.legalName;
+      rec.tradeName = sib.tradeName;
+      return Object.assign(base, { status:"derived", record:rec, code:"SAME_PAN",
+        message:`Not in your reference data. Another registration under the same PAN (${siblings[0]}) supplies the legal name; this registration's address is unknown.` });
+    }
+  }
+
+  if (api && api.provider) {
+    const r = await apiLookup(v.gstin, api);
+    if (r.status !== "skip") return Object.assign(base, r);
+  }
+
+  return Object.assign(base, {
+    status:"derived",
+    record: derivedRecord(v.parts, "Decoded from the GSTIN itself. No reference data or registry was consulted."),
+    code:"DERIVED_ONLY",
+    message:"Valid GSTIN. State, PAN and holder type decoded from it — a name and address need reference data or an API key."
+  });
+}
+
+/* ---- optional live API -------------------------------------------------- */
+
+/* Every provider relays the same GSTN "search taxpayer" payload, so one
+   normaliser covers them all. */
+function fromGstnPayload(p, source) {
+  const clean = v => {
+    if (v == null) return null;
+    const s = String(v).trim();
+    return (!s || isBlank(s)) ? null : s;
+  };
+  const a = (p.pradr && p.pradr.addr) || {};
+  const seq = [a.flno ? "Floor " + a.flno : null, a.bno, a.bnm, a.st, a.loc, a.city, a.dst, a.stcd, a.pncd]
+    .map(clean).filter(Boolean);
+  const deduped = [];
+  for (const part of seq) if ((deduped[deduped.length - 1] || "").toLowerCase() !== part.toLowerCase()) deduped.push(part);
+  const nature = Array.isArray(p.nba) ? p.nba : (clean(p.nba) ? String(p.nba).split(/\s*,\s*/) : []);
+  return {
+    legalName: clean(p.lgnm), tradeName: clean(p.tradeNam), status: clean(p.sts),
+    taxpayerType: clean(p.dty), constitution: clean(p.ctb),
+    registrationDate: clean(p.rgdt), cancellationDate: clean(p.cxdt),
+    nature,
+    address: {
+      building: clean(a.bnm), street: clean(a.st), locality: clean(a.loc), city: clean(a.city),
+      district: clean(a.dst), state: clean(a.stcd), pincode: clean(a.pncd),
+      formatted: deduped.join(", ") || null
+    },
+    centre: clean(p.ctj), stateJur: clean(p.stj),
+    verifiedBy: "registry", provenance: `Live lookup via ${source}`, raw: p
+  };
+}
+
+async function apiLookup(gstin, api) {
+  let url, pick;
+  if (api.provider === "gstincheck") {
+    url = `https://sheet.gstincheck.co.in/check/${encodeURIComponent(api.key)}/${encodeURIComponent(gstin)}`;
+    pick = b => (b && b.flag && b.data) ? b.data : null;
+  } else if (api.provider === "appyflow") {
+    url = `https://appyflow.in/api/verifyGST?gstNo=${encodeURIComponent(gstin)}&key_secret=${encodeURIComponent(api.key)}`;
+    pick = b => (b && b.taxpayerInfo && Object.keys(b.taxpayerInfo).length) ? b.taxpayerInfo : null;
+  } else {
+    if (!api.url) return { status:"skip" };
+    url = api.url.includes("{gstin}")
+      ? api.url.replace("{gstin}", encodeURIComponent(gstin))
+      : api.url + (api.url.includes("?") ? "&" : "?") + "gstin=" + encodeURIComponent(gstin);
+    pick = b => (b && (b.data || b.taxpayerInfo || b)) || null;
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    const headers = {};
+    if (api.provider === "custom" && api.key) headers.Authorization = "Bearer " + api.key;
+    const res = await fetch(url, { headers, signal: controller.signal });
+    clearTimeout(timer);
+
+    if (res.status === 401 || res.status === 403)
+      return { status:"error", record:null, code:"UNAUTHORIZED", message:`The provider rejected the key (HTTP ${res.status}).` };
+    if (res.status === 429)
+      return { status:"error", record:null, code:"RATE_LIMITED", message:"Provider rate limit hit — slow down or try a smaller batch." };
+    if (!res.ok)
+      return { status:"error", record:null, code:"HTTP_" + res.status, message:`Provider responded HTTP ${res.status}.` };
+
+    const body = await res.json();
+    const payload = pick(body);
+    if (payload && Object.keys(payload).length)
+      return { status:"found", record: fromGstnPayload(payload, api.provider), code:null, message:null };
+
+    const msg = (body && (body.message || body.error)) || "Provider returned no taxpayer details";
+    return /invalid|not ?found|no record|does not exist/i.test(String(msg))
+      ? { status:"not_found", record:null, code:"NOT_FOUND", message:String(msg) }
+      : { status:"error", record:null, code:"REJECTED", message:String(msg) };
+  } catch (err) {
+    const aborted = err && err.name === "AbortError";
+    return { status:"error", record:null, code: aborted ? "TIMEOUT" : "BLOCKED",
+      message: aborted
+        ? "The provider did not respond within 15 seconds."
+        : "The browser could not reach the provider. A page opened from a file can only call APIs that allow cross-origin requests, and most GST providers do not. Use reference data instead, or run this behind a small server." };
+  }
+}
+
+/* ------------------------------------------------------- 4. writing files */
+
+const STATUS_LABEL = { found:"Found", derived:"Validated only", invalid:"Invalid GSTIN", not_found:"Not found", error:"Lookup failed" };
+const STATUS_TONE  = { found:"ok", derived:"info", invalid:"bad", not_found:"warn", error:"bad" };
+
+/* One flat row per GSTIN. Failed rows appear too, with blanks and a message —
+   nothing is ever dropped from an export. */
+const COLUMNS = [
+  ["Input",              r => r.input],
+  ["GSTIN",              r => r.gstin],
+  ["Result",             r => STATUS_LABEL[r.status]],
+  ["Legal Name",         r => (r.record && r.record.legalName) || ""],
+  ["Trade Name",         r => (r.record && r.record.tradeName) || ""],
+  ["GST Status",         r => (r.record && r.record.status) || ""],
+  ["Taxpayer Type",      r => (r.record && r.record.taxpayerType) || ""],
+  ["Constitution",       r => (r.record && r.record.constitution) || ""],
+  ["Registration Date",  r => (r.record && r.record.registrationDate) || ""],
+  ["Cancellation Date",  r => (r.record && r.record.cancellationDate) || ""],
+  ["Registered Address", r => (r.record && r.record.address && r.record.address.formatted) || ""],
+  ["Building",           r => (r.record && r.record.address && r.record.address.building) || ""],
+  ["Street",             r => (r.record && r.record.address && r.record.address.street) || ""],
+  ["Locality",           r => (r.record && r.record.address && r.record.address.locality) || ""],
+  ["City",               r => (r.record && r.record.address && r.record.address.city) || ""],
+  ["District",           r => (r.record && r.record.address && r.record.address.district) || ""],
+  ["State",              r => (r.record && r.record.address && r.record.address.state) || (r.derived && r.derived.stateName) || ""],
+  ["State Code",         r => (r.derived && r.derived.stateCode) || ""],
+  ["Pincode",            r => (r.record && r.record.address && r.record.address.pincode) || ""],
+  ["PAN",                r => (r.derived && r.derived.pan) || ""],
+  ["PAN Holder Type",    r => (r.derived && r.derived.entityType) || ""],
+  ["Registration Class", r => (r.derived && r.derived.regClass) || ""],
+  ["Nature of Business", r => (r.record && r.record.nature || []).join("; ")],
+  ["Verified By",        r => (r.record && r.record.verifiedBy) || ""],
+  ["Provenance",         r => (r.record && r.record.provenance) || ""],
+  ["Message / Error",    r => r.message || ""],
+  ["Error Code",         r => r.code || ""]
+];
+
+const rowsFor = results => results.map(r => COLUMNS.map(c => String(c[1](r) == null ? "" : c[1](r))));
+const headerRow = () => COLUMNS.map(c => c[0]);
+
+function toCsv(results) {
+  const esc = v => {
+    // Guard against spreadsheet formula injection from file-supplied text.
+    const s = /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const lines = [headerRow().map(esc).join(",")];
+  for (const row of rowsFor(results)) lines.push(row.map(esc).join(","));
+  return "﻿" + lines.join("\r\n") + "\r\n";   // BOM so Excel reads UTF-8
+}
+
+/* ---- a real .xlsx, built by hand ---- */
+
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+/* ZIP writer using stored (uncompressed) entries — no deflate needed. */
+function makeZip(entries) {
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+
+  for (const { name, text } of entries) {
+    const nameBytes = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+    const local = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true); lv.setUint16(10, 0, true); lv.setUint16(12, 0x2100, true);
+    lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+    lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
+    local.set(nameBytes, 30);
+    parts.push(local, data);
+
+    const cd = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(cd.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true); cv.setUint16(14, 0x2100, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true); cv.setUint32(42, offset, true);
+    cd.set(nameBytes, 46);
+    central.push(cd);
+
+    offset += local.length + data.length;
+  }
+
+  const centralSize = central.reduce((n, c) => n + c.length, 0);
+  const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true);
+
+  return new Blob(parts.concat(central, [eocd]), { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+
+const xmlEscape = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;" }[c]))
+  .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");   // control chars are illegal in XML
+
+function sheetXml(rows, boldFirstRow) {
+  const colLetter = n => { let s = ""; n++; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26; } return s; };
+  const body = rows.map((row, r) =>
+    `<row r="${r + 1}">` + row.map((cell, c) =>
+      `<c r="${colLetter(c)}${r + 1}" t="inlineStr"${boldFirstRow && r === 0 ? ' s="1"' : ""}><is><t xml:space="preserve">${xmlEscape(cell)}</t></is></c>`
+    ).join("") + `</row>`).join("");
+  const cols = (rows[0] || []).map((_, i) => `<col min="${i + 1}" max="${i + 1}" width="22" customWidth="1"/>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${body}</sheetData><autoFilter ref="A1:${colLetter(Math.max(0,(rows[0]||[]).length - 1))}${rows.length}"/></worksheet>`;
+}
+
+function toXlsx(results, summary) {
+  const data = [headerRow()].concat(rowsFor(results));
+  const sum = [["Metric","Value"]].concat([
+    ["Generated", new Date().toLocaleString("en-IN")],
+    ["Total GSTINs", String(summary.total)],
+    ["Found", String(summary.found)],
+    ["Validated only (no name/address)", String(summary.derived)],
+    ["Not found", String(summary.not_found)],
+    ["Invalid GSTIN", String(summary.invalid)],
+    ["Lookup failed", String(summary.error)],
+    ["Reference files loaded", reference.files.map(f => f.name).join(", ") || "none"]
+  ]);
+
+  return makeZip([
+    { name:"[Content_Types].xml", text:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
+    { name:"_rels/.rels", text:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name:"xl/workbook.xml", text:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Results" sheetId="1" r:id="rId1"/><sheet name="Summary" sheetId="2" r:id="rId2"/></sheets></workbook>` },
+    { name:"xl/_rels/workbook.xml.rels", text:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name:"xl/styles.xml", text:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3A5F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>` },
+    { name:"xl/worksheets/sheet1.xml", text: sheetXml(data, true) },
+    { name:"xl/worksheets/sheet2.xml", text: sheetXml(sum, true) }
+  ]);
+}
+
+function download(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+/* ------------------------------------------------------------------ 5. UI */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const dash = v => (v == null || v === "") ? "—" : esc(v);
+
+const state = { results: [], filter: "all", query: "", selected: null, running: false, sort: null };
+
+const SAMPLE = [
+  "27AAPFU0939F1ZV","09AAACH7409R1ZZ","07AABCS1429B1ZW","24AAACC9402D1Z8",
+  "29AABCT3518Q1ZS","33AAACT2727Q1Z3","19AADCS0472N1ZZ","06AAACI1195H1ZQ",
+  "36AAECS3266L1Z0","23AAFCD5862P1Z7","32AABCK1936E1Z1","08AACCG0527D1Z4",
+  "27AAPFU0939F1ZA",   // deliberately broken: wrong check digit
+  "29ABCDE1234"        // deliberately broken: too short
+].join("\n");
+
+/* ---- theme ---- */
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("themeBtn").textContent = t === "dark" ? "☀" : "☾";
+  try { localStorage.setItem("gstin-theme", t); } catch (e) {}
+}
+(function initTheme() {
+  let t = null;
+  try { t = localStorage.getItem("gstin-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light")
+    t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  setTheme(t);
+})();
+$("themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+/* ---- input panel ---- */
+function refreshInputMeta() {
+  const tokens = tokenize($("input").value);
+  const checks = tokens.map(validate);
+  const bad = checks.filter(c => !c.valid);
+  $("inputMeta").innerHTML = tokens.length
+    ? `<span><strong>${tokens.length}</strong> entr${tokens.length === 1 ? "y" : "ies"}</span>
+       <span class="good">${tokens.length - bad.length} valid</span>
+       ${bad.length ? `<span class="bad">${bad.length} invalid</span>` : ""}`
+    : "";
+  $("badPreview").innerHTML = bad.length
+    ? `<div class="badlist"><strong>These will be reported as invalid, not skipped:</strong><ul>` +
+      bad.slice(0, 6).map(c => `<li><code>${esc(c.gstin || "(blank)")}</code> — ${esc(c.errors[0])}</li>`).join("") +
+      (bad.length > 6 ? `<li>…and ${bad.length - 6} more</li>` : "") + `</ul></div>`
+    : "";
+  $("runBtn").textContent = tokens.length ? `Look up ${tokens.length} GSTIN${tokens.length === 1 ? "" : "s"}` : "Look up";
+  $("runBtn").disabled = state.running || tokens.length === 0;
+}
+$("input").addEventListener("input", refreshInputMeta);
+
+/* ---- reading a dropped/selected file into rows ---- */
+async function fileToSheets(file) {
+  const name = file.name.toLowerCase();
+  if (name.endsWith(".xlsx") || name.endsWith(".xlsm"))
+    return await readXlsx(await file.arrayBuffer());
+  if (name.endsWith(".xls"))
+    throw new Error("legacy .xls is not supported — re-save it as .xlsx or CSV");
+  const text = await file.text();
+  if (name.endsWith(".json")) return { json: text };
+  return [{ name: file.name, rows: readDelimited(text) }];
+}
+
+function noteHtml(kind, html) { return `<div class="note ${kind} compact"><span class="ic">${kind === "bad" ? "!" : "i"}</span><span>${html}</span></div>`; }
+
+/* ---- the GSTIN list file ---- */
+async function loadListFile(file) {
+  $("listNote").innerHTML = "";
+  try {
+    const parsed = await fileToSheets(file);
+    let gstins = [], how = "";
+    if (parsed.json) {
+      // A JSON list: accept our export, GSTR-2A/2B, or an array of objects.
+      const entries = referenceFromJson(parsed.json, file.name);
+      gstins = entries.map(e => e.gstin);
+      how = "its GSTIN entries";
+    } else {
+      for (const sheet of parsed) {
+        const got = extractList(sheet.rows);
+        if (got.gstins.length) { gstins = gstins.concat(got.gstins); how = got.how + (parsed.length > 1 ? ` in “${sheet.name}”` : ""); break; }
+      }
+    }
+    if (!gstins.length) {
+      $("listNote").innerHTML = noteHtml("bad", `No GSTIN-shaped values found in <strong>${esc(file.name)}</strong>. Check it has a GSTIN column.`);
+      return;
+    }
+    const existing = $("input").value.trim();
+    $("input").value = (existing ? existing + "\n" : "") + gstins.join("\n");
+    refreshInputMeta();
+    $("listNote").innerHTML = noteHtml("info", `Loaded <strong>${gstins.length}</strong> GSTIN(s) from <strong>${esc(file.name)}</strong> via ${esc(how)}.`);
+  } catch (err) {
+    $("listNote").innerHTML = noteHtml("bad", `Could not read <strong>${esc(file.name)}</strong>: ${esc(err.message)}`);
+  }
+}
+
+/* ---- reference files ---- */
+async function loadReferenceFile(file) {
+  const parsed = await fileToSheets(file);
+  let entries = [];
+  if (parsed.json) entries = referenceFromJson(parsed.json, file.name);
+  else {
+    const problems = [];
+    for (const sheet of parsed) {
+      try { entries = entries.concat(referenceFromRows(sheet.rows, file.name)); }
+      catch (e) { problems.push(e.message); }
+    }
+    if (!entries.length) throw new Error(problems[0] || "no rows found");
+  }
+  return reference.add(entries, file.name);
+}
+
+async function handleReferenceFiles(files) {
+  const messages = [];
+  for (const file of files) {
+    try {
+      const { accepted, skipped } = await loadReferenceFile(file);
+      messages.push(`<strong>${esc(file.name)}</strong>: ${accepted} GSTIN(s) indexed` +
+        (skipped ? `, ${skipped} row(s) skipped for failing GSTIN validation` : ""));
+    } catch (err) {
+      messages.push(`<span style="color:var(--bad)"><strong>${esc(file.name)}</strong>: ${esc(err.message)}</span>`);
+    }
+  }
+  $("refTag").textContent = reference.size ? `${reference.size.toLocaleString("en-IN")} GSTINs loaded` : "none loaded";
+  $("refNote").innerHTML = noteHtml(reference.size ? "ok" : "bad",
+    messages.join("<br>") + (reference.size ? `<br><button type="button" class="linkbtn" id="refClear">Clear reference data</button>` : ""));
+  const clear = $("refClear");
+  if (clear) clear.onclick = () => {
+    reference.clear();
+    $("refTag").textContent = "none loaded";
+    $("refNote").innerHTML = "";
+    renderBanner();
+  };
+  renderBanner();
+}
+
+/* ---- drop zones ---- */
+function wireDrop(zoneId, inputId, browseId, handler, multiple) {
+  const zone = $(zoneId), input = $(inputId);
+  $(browseId).onclick = () => input.click();
+  input.onchange = () => { if (input.files.length) handler(multiple ? Array.from(input.files) : input.files[0]); input.value = ""; };
+  zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("over"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+  zone.addEventListener("drop", e => {
+    e.preventDefault(); zone.classList.remove("over");
+    const files = Array.from(e.dataTransfer.files);
+    if (files.length) handler(multiple ? files : files[0]);
+  });
+}
+wireDrop("listDrop", "listFile", "listBrowse", loadListFile, false);
+wireDrop("refDrop", "refFile", "refBrowse", handleReferenceFiles, true);
+
+/* ---- optional API controls ---- */
+function currentApi() {
+  const provider = $("apiProvider").value;
+  if (!provider) return null;
+  return { provider, key: $("apiKey").value.trim(), url: $("customUrl").value.trim() };
+}
+$("apiProvider").onchange = () => {
+  const provider = $("apiProvider").value;
+  $("apiFields").style.display = provider ? "" : "none";
+  $("customUrlWrap").style.display = provider === "custom" ? "" : "none";
+  renderBanner();
+};
+
+/* ---- banner explaining where answers come from ---- */
+function renderBanner() {
+  const api = currentApi();
+  let html = "";
+  if (reference.size) {
+    html = noteHtml("info",
+      `<strong>Reference data loaded — ${reference.size.toLocaleString("en-IN")} GSTIN${reference.size === 1 ? "" : "s"}</strong>` +
+      `From ${esc(reference.files.map(f => f.name).join(", "))}. Those resolve to a full name and address; anything else is ` +
+      `validated and decoded from the GSTIN itself.`);
+  } else if (api) {
+    html = noteHtml("warn",
+      `<strong>Live API selected — reference data would be faster and more reliable</strong>` +
+      `A page opened from a file can only call APIs that allow cross-origin browser requests, and most GST providers do not.`);
+  } else {
+    html = noteHtml("info",
+      `<strong>No reference data yet — GSTINs will be validated and decoded, but not named</strong>` +
+      `A GSTIN encodes the state, the PAN and the type of holder, so all of that is reported. It does <em>not</em> encode the ` +
+      `business name or address. Drop a vendor master or a GSTR-2A/2B file into <strong>Reference data</strong> to fill those in.`);
+  }
+  $("banner").innerHTML = html;
+  $("modeBadge").textContent = reference.size ? "Reference data" : (api ? "Live API" : "Offline");
+}
+renderBanner();
+
+/* ---- running a batch ---- */
+$("runBtn").onclick = async () => {
+  const tokens = tokenize($("input").value);
+  if (!tokens.length || state.running) return;
+
+  state.running = true;
+  state.results = [];
+  state.selected = null;
+  state.filter = "all";
+  $("runBtn").disabled = true;
+  const api = currentApi();
+  const started = performance.now();
+
+  // Without an API every lookup is local arithmetic, so repainting mid-run only
+  // costs time; yield occasionally to keep the page responsive and draw once at
+  // the end. With an API each row is a network round trip, so stream them in.
+  const stream = Boolean(api);
+  const every = stream ? 5 : 250;
+
+  for (let i = 0; i < tokens.length; i++) {
+    state.results.push(await resolve(tokens[i], api));
+    if (i % every === 0 || i === tokens.length - 1) {
+      $("runBtn").textContent = `Looking up… ${i + 1}/${tokens.length}`;
+      if (stream) render();
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+
+  state.elapsed = Math.round(performance.now() - started);
+  state.running = false;
+  refreshInputMeta();
+  render();
+};
+
+$("sampleBtn").onclick = () => { $("input").value = SAMPLE; refreshInputMeta(); };
+$("clearBtn").onclick = () => {
+  $("input").value = ""; $("listNote").innerHTML = "";
+  state.results = []; state.selected = null; state.elapsed = null;
+  refreshInputMeta(); render();
+};
+$("search").addEventListener("input", e => { state.query = e.target.value; render(); });
+
+/* ---- filtering / sorting ---- */
+const haystack = r => [
+  r.input, r.gstin, r.message,
+  r.record && r.record.legalName, r.record && r.record.tradeName, r.record && r.record.status,
+  r.record && r.record.address && r.record.address.formatted,
+  r.record && r.record.address && r.record.address.city,
+  r.derived && r.derived.pan, r.derived && r.derived.stateName, r.derived && r.derived.entityType,
+  r.record && r.record.provenance
+].filter(Boolean).join(" ").toLowerCase();
+
+const SORTERS = {
+  gstin: r => r.gstin,
+  status: r => STATUS_LABEL[r.status],
+  name: r => (r.record && r.record.legalName) || "",
+  gst: r => (r.record && r.record.status) || "",
+  state: r => (r.record && r.record.address && r.record.address.state) || (r.derived && r.derived.stateName) || "",
+  city: r => (r.record && r.record.address && r.record.address.city) || "",
+  reg: r => {
+    const v = (r.record && r.record.registrationDate) || "";
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
+    return m ? m[3] + m[2] + m[1] : v;     // so a string sort is chronological
+  }
+};
+
+function visibleResults() {
+  let rows = state.filter === "all" ? state.results : state.results.filter(r => r.status === state.filter);
+  const q = state.query.trim().toLowerCase();
+  if (q) rows = rows.filter(r => haystack(r).includes(q));
+  if (state.sort) {
+    const read = SORTERS[state.sort.key], dir = state.sort.dir === "asc" ? 1 : -1;
+    rows = rows.slice().sort((a, b) => {
+      const l = read(a), r2 = read(b);
+      if (l === "" && r2 !== "") return 1;      // blanks last, either direction
+      if (r2 === "" && l !== "") return -1;
+      return l.localeCompare(r2, "en") * dir;
+    });
+  }
+  return rows;
+}
+
+function summarise(rows) {
+  const s = { total: rows.length, found:0, derived:0, invalid:0, not_found:0, error:0 };
+  for (const r of rows) s[r.status]++;
+  return s;
+}
+
+/* ---- rendering ---- */
+function renderStats() {
+  const el = $("stats");
+  if (!state.results.length) { el.style.display = "none"; return; }
+  el.style.display = "";
+  const s = summarise(state.results);
+  const cards = [
+    { key:"all", label:"Total", value:s.total, tone:"" },
+    { key:"found", label:"Found", value:s.found, tone:"ok" },
+    { key:"derived", label:"Validated only", value:s.derived, tone:"info" },
+    { key:"not_found", label:"Not found", value:s.not_found, tone:"warn" },
+    { key:"invalid", label:"Invalid GSTIN", value:s.invalid, tone:"bad" },
+    { key:"error", label:"Lookup failed", value:s.error, tone:"bad" }
+  ].filter(c => c.key === "all" || c.key === "found" || c.key === "invalid" || c.value > 0);
+
+  el.innerHTML = cards.map(c =>
+    `<button class="stat ${c.tone}${state.filter === c.key ? " on" : ""}" data-filter="${c.key}" aria-pressed="${state.filter === c.key}">
+       <span class="v">${c.value}</span><span class="l">${c.label}</span></button>`).join("") +
+    (state.elapsed != null ? `<div class="stat" style="cursor:default"><span class="v" style="font-size:16px">${state.elapsed} ms</span><span class="l">Elapsed</span></div>` : "");
+
+  el.querySelectorAll("[data-filter]").forEach(b => b.onclick = () => {
+    const key = b.dataset.filter;
+    state.filter = (state.filter === key && key !== "all") ? "all" : key;
+    render();
+  });
+}
+
+const HEADS = [["gstin","GSTIN"],["status","Result"],["name","Business name"],["gst","GST status"],
+               ["state","State"],["city","City"],["reg","Registered"]];
+
+function renderTable() {
+  const wrap = $("tableWrap"), rows = visibleResults();
+
+  if (!rows.length) {
+    wrap.innerHTML = `<div class="empty"><h3>${state.results.length ? "No rows match" : "No results yet"}</h3>
+      <p>${state.results.length
+        ? "Try a different business name, city, PAN or GSTIN, or clear the status filter."
+        : "Paste GSTINs or drop a spreadsheet on the left, then press Look up."}</p></div>`;
+    return;
+  }
+
+  const head = HEADS.map(([key, label]) => {
+    const on = state.sort && state.sort.key === key;
+    return `<th data-sort="${key}" aria-sort="${on ? (state.sort.dir === "asc" ? "ascending" : "descending") : "none"}">${label}${on ? (state.sort.dir === "asc" ? " ▲" : " ▼") : ""}</th>`;
+  }).join("");
+
+  const body = rows.map((r, i) => {
+    const rec = r.record, addr = rec && rec.address;
+    const cls = [
+      state.selected === r ? "sel" : "",
+      (r.status === "invalid" || r.status === "error") ? "r-bad" : "",
+      r.status === "not_found" ? "r-warn" : "",
+      r.status === "derived" ? "r-info" : ""
+    ].filter(Boolean).join(" ");
+    const last = r.status === "found"
+      ? `<td class="ad">${dash(addr && addr.formatted)}</td>`
+      : `<td class="${r.status === "derived" ? "ad" : "ms"}">${dash(r.message)}</td>`;
+    return `<tr class="${cls}" tabindex="0" data-i="${i}">
+      <td class="g">${esc(r.gstin || r.input)}</td>
+      <td class="nw"><span class="badge ${STATUS_TONE[r.status]}">${STATUS_LABEL[r.status]}</span></td>
+      <td class="nm">${dash(rec && rec.legalName)}${rec && rec.tradeName && rec.tradeName !== rec.legalName ? `<small>${esc(rec.tradeName)}</small>` : ""}</td>
+      <td class="nw">${rec && rec.status ? `<span class="badge ${/active/i.test(rec.status) ? "ok" : /cancel|inactive/i.test(rec.status) ? "bad" : "muted"}">${esc(rec.status)}</span>` : "—"}</td>
+      <td>${dash((addr && addr.state) || (r.derived && r.derived.stateName))}</td>
+      <td>${dash(addr && addr.city)}</td>
+      <td class="nw">${dash(rec && rec.registrationDate)}</td>
+      ${last}</tr>`;
+  }).join("");
+
+  wrap.innerHTML = `<table><thead><tr>${head}<th style="cursor:default">Registered address / message</th></tr></thead><tbody>${body}</tbody></table>`;
+
+  wrap.querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => {
+    const key = th.dataset.sort;
+    state.sort = (!state.sort || state.sort.key !== key) ? { key, dir:"asc" }
+      : state.sort.dir === "asc" ? { key, dir:"desc" } : null;
+    render();
+  });
+  const open = i => { state.selected = rows[+i]; render(); };
+  wrap.querySelectorAll("tbody tr").forEach(tr => {
+    tr.onclick = () => open(tr.dataset.i);
+    tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(tr.dataset.i); } };
+  });
+}
+
+const VERIFIED_LABEL = { registry:"Live GST API", dataset:"Your reference data", derived:"Decoded from the GSTIN" };
+
+function renderDrawer() {
+  const host = $("drawerHost"), r = state.selected;
+  if (!r) { host.innerHTML = ""; return; }
+  const rec = r.record, addr = rec && rec.address, d = r.derived;
+  const row = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+
+  host.innerHTML = `<div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Details for ${esc(r.gstin)}">
+    <div class="head">
+      <div style="flex:1;min-width:0">
+        <h2>${rec && (rec.legalName || rec.tradeName) ? esc(rec.legalName || rec.tradeName) : "No registered name available"}</h2>
+        <div class="g">${esc(r.gstin || r.input)}</div>
+      </div>
+      <span class="badge ${STATUS_TONE[r.status]}">${STATUS_LABEL[r.status]}</span>
+      <button class="ghost" id="closeDrawer" aria-label="Close">✕</button>
+    </div>
+    <div class="inner">
+      ${r.status !== "found" ? `<div class="note ${r.status === "derived" ? "info" : r.status === "not_found" ? "warn" : "bad"}">
+          <span class="ic">${r.status === "derived" ? "i" : "!"}</span>
+          <span><strong>${esc(r.code || "Not resolved")}</strong>${esc(r.message || "")}</span></div>` : ""}
+      ${r.validation.warnings.length ? `<div class="note warn"><span class="ic">i</span><span>${esc(r.validation.warnings.join("; "))}</span></div>` : ""}
+
+      <div class="sec"><h3>Registration</h3><dl>
+        ${row("Legal name", dash(rec && rec.legalName))}
+        ${row("Trade name", dash(rec && rec.tradeName))}
+        ${row("GST status", dash(rec && rec.status))}
+        ${row("Taxpayer type", dash(rec && rec.taxpayerType))}
+        ${row("Constitution", dash(rec && rec.constitution))}
+        ${row("Registered on", dash(rec && rec.registrationDate))}
+        ${row("Cancelled on", dash(rec && rec.cancellationDate))}
+      </dl></div>
+
+      <div class="sec"><h3>Proven by the GSTIN itself</h3><dl>
+        ${row("PAN", dash(d && d.pan))}
+        ${row("State", dash(d && d.stateName))}
+        ${row("State code", dash(d && d.stateCode))}
+        ${row("PAN holder type", dash(d && d.entityType))}
+        ${row("Registration class", dash(d && d.regClass))}
+        ${row("Serial for this PAN", dash(d && d.serial))}
+      </dl></div>
+
+      ${addr && addr.formatted ? `<div class="sec"><h3>Registered address</h3>
+        <div class="card">${esc(addr.formatted)}</div><dl>
+        ${row("Building", dash(addr.building))}${row("Street", dash(addr.street))}
+        ${row("Locality", dash(addr.locality))}${row("City", dash(addr.city))}
+        ${row("District", dash(addr.district))}${row("State", dash(addr.state))}
+        ${row("Pincode", dash(addr.pincode))}</dl></div>` : ""}
+
+      ${rec && rec.nature && rec.nature.length ? `<div class="sec"><h3>Nature of business</h3>
+        <div class="chips">${rec.nature.map(n => `<span class="chip">${esc(n)}</span>`).join("")}</div></div>` : ""}
+
+      ${rec && (rec.centre || rec.stateJur) ? `<div class="sec"><h3>Jurisdiction</h3><dl>
+        ${row("Centre", dash(rec.centre))}${row("State", dash(rec.stateJur))}</dl></div>` : ""}
+
+      <div class="sec"><h3>Where this came from</h3><dl>
+        ${row("Your input", `<code>${esc(r.input)}</code>`)}
+        ${row("Source", rec ? esc(VERIFIED_LABEL[rec.verifiedBy] || rec.verifiedBy) : "Local validation")}
+        ${rec && rec.provenance ? row("Detail", esc(rec.provenance)) : ""}
+      </dl></div>
+
+      ${rec && rec.raw ? `<details><summary>Raw provider payload</summary><pre>${esc(JSON.stringify(rec.raw, null, 2))}</pre></details>` : ""}
+    </div></aside>`;
+
+  const close = () => { state.selected = null; render(); };
+  $("backdrop").onclick = close;
+  $("closeDrawer").onclick = close;
+}
+
+function renderExport() {
+  const rows = visibleResults();
+  $("exportBtn").disabled = rows.length === 0 || state.running;
+  $("exportBtn").textContent = rows.length ? `Export ${rows.length} row${rows.length === 1 ? "" : "s"} ▾` : "Export ▾";
+}
+
+const EXPORTS = [
+  ["Excel workbook (.xlsx)", "Results sheet + summary, with filters", rows => {
+    download(toXlsx(rows, summarise(rows)), fileStem() + ".xlsx");
+  }],
+  ["CSV (.csv)", "All 27 columns, UTF-8 with BOM", rows => {
+    download(new Blob([toCsv(rows)], { type:"text/csv;charset=utf-8" }), fileStem() + ".csv");
+  }],
+  ["PDF (print dialog)", "Opens your browser's print view — choose “Save as PDF”", rows => printReport(rows)],
+  ["JSON (.json)", "Full records, re-loadable as reference data later", rows => {
+    const payload = { generatedAt:new Date().toISOString(), summary:summarise(rows),
+      referenceFiles: reference.files.map(f => f.name),
+      results: rows.map(r => ({ input:r.input, gstin:r.gstin, status:r.status, code:r.code, message:r.message, record:r.record, derived:r.derived })) };
+    download(new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" }), fileStem() + ".json");
+  }]
+];
+const fileStem = () => "gstin-lookup-" + new Date().toISOString().slice(0, 10);
+
+$("exportBtn").onclick = () => {
+  const menu = $("exportMenu"), open = menu.style.display !== "none";
+  menu.style.display = open ? "none" : "";
+  $("exportBtn").setAttribute("aria-expanded", String(!open));
+  if (open) return;
+  menu.innerHTML = EXPORTS.map((e, i) => `<button role="menuitem" data-x="${i}">${esc(e[0])}<small>${esc(e[1])}</small></button>`).join("");
+  menu.querySelectorAll("[data-x]").forEach(b => b.onclick = () => {
+    menu.style.display = "none";
+    $("exportBtn").setAttribute("aria-expanded", "false");
+    EXPORTS[+b.dataset.x][2](visibleResults());
+  });
+};
+document.addEventListener("mousedown", e => {
+  if (!e.target.closest(".menuwrap")) {
+    $("exportMenu").style.display = "none";
+    $("exportBtn").setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  $("exportMenu").style.display = "none";
+  if (state.selected) { state.selected = null; render(); }
+});
+
+/* PDF = the browser's own print-to-PDF over a report-only view. */
+function printReport(rows) {
+  const s = summarise(rows);
+  const cols = [
+    ["GSTIN", r => r.gstin],
+    ["Result", r => STATUS_LABEL[r.status]],
+    ["Business name", r => (r.record && r.record.legalName) || ""],
+    ["GST status", r => (r.record && r.record.status) || ""],
+    ["Registered address", r => (r.record && r.record.address && r.record.address.formatted) || ""],
+    ["Registered", r => (r.record && r.record.registrationDate) || ""],
+    ["PAN", r => (r.derived && r.derived.pan) || ""],
+    ["Message", r => r.message || ""]
+  ];
+  $("print").innerHTML = `<h1>GSTIN Bulk Lookup — Results</h1>
+    <div class="sum">Generated ${esc(new Date().toLocaleString("en-IN"))} · ${s.total} GSTIN(s):
+      ${s.found} found, ${s.derived} validated only, ${s.not_found} not found, ${s.invalid} invalid, ${s.error} failed
+      ${reference.files.length ? " · reference: " + esc(reference.files.map(f => f.name).join(", ")) : ""}</div>
+    <table><thead><tr>${cols.map(c => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>
+    ${rows.map(r => `<tr>${cols.map(c => `<td>${esc(c[1](r)) || "—"}</td>`).join("")}</tr>`).join("")}
+    </tbody></table>`;
+  window.print();
+}
+
+function render() { renderStats(); renderTable(); renderDrawer(); renderExport(); }
+
+refreshInputMeta();
+render();
+</script>
+</body>
+</html>

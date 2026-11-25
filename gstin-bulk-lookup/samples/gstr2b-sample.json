@@ -1,0 +1,38 @@
+{
+  "data": {
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "27AAPFU0939F1ZV",
+          "trdnm": "EXAMPLE TRADING",
+          "supfildt": "11-12-2024",
+          "inv": [
+            {
+              "inum": "INV-1001"
+            }
+          ]
+        },
+        {
+          "ctin": "29AABCT3518Q1ZS",
+          "trdnm": "EXAMPLE FOODS",
+          "supfildt": "11-12-2024",
+          "inv": [
+            {
+              "inum": "INV-1002"
+            }
+          ]
+        },
+        {
+          "ctin": "23AAFCD5862P1Z7",
+          "trdnm": "EXAMPLE POLYMERS NORTH",
+          "supfildt": "11-12-2024",
+          "inv": [
+            {
+              "inum": "INV-1003"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
