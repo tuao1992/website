@@ -6,10 +6,10 @@ export function AnsweredQuestionsPage() {
   const { questions, loading, error, refresh, refreshing } = useQuestions('answered')
 
   return (
-    <div className="flex flex-1 flex-col">
-      <div className="flex items-center justify-between px-4 pt-4">
-        <h2 className="text-sm font-semibold text-gray-700">
-          Answered questions {!loading && `(${questions.length})`}
+    <div className="flex flex-1 flex-col overflow-y-auto">
+      <div className="flex items-center justify-between px-4 pb-2 pt-4">
+        <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">
+          Answered{!loading && ` · ${questions.length}`}
         </h2>
         <RefreshButton onRefresh={refresh} refreshing={refreshing} />
       </div>

@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import type { View } from '../../types'
 import { Header } from './Header'
 import { BottomNav } from './BottomNav'
-import { TopTabs } from './TopTabs'
 
 export function AppShell({
   active,
@@ -16,10 +15,9 @@ export function AppShell({
   children: ReactNode
 }) {
   return (
-    <div className="flex h-full flex-col bg-gray-50">
+    <div className="flex h-full flex-col bg-bg">
       <Header onAccountClick={onAccountClick} />
-      <TopTabs active={active} onChange={onChange} />
-      <main className="flex flex-1 flex-col overflow-y-auto">{children}</main>
+      <main className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</main>
       <BottomNav active={active} onChange={onChange} />
     </div>
   )

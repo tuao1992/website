@@ -3,7 +3,6 @@ import { submitReply, setDueDate } from '../../lib/firebase'
 import { useAuth } from '../../contexts/AuthContext'
 import type { Question } from '../../types'
 
-/** Format a Firestore Timestamp (or null) to an HTML date-input value (YYYY-MM-DD). */
 function toDateInputValue(ts: import('firebase/firestore').Timestamp | null): string {
   if (!ts) return ''
   const d = ts.toDate()
@@ -67,17 +66,17 @@ export function ReplyControl({ question }: { question: Question }) {
 
   if (!expanded) {
     return (
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-border pt-3">
         <button
           onClick={() => setExpanded(true)}
-          className="rounded-lg border border-brand-navy px-3 py-1.5 text-sm font-medium text-brand-navy hover:bg-brand-navy hover:text-white"
+          className="text-xs font-semibold text-brand hover:text-brand-mid transition-colors"
         >
-          {isEdit ? 'Edit reply' : 'Answer'}
+          {isEdit ? 'Edit reply' : 'Reply'}
         </button>
         {!isEdit && (
           <button
             onClick={() => setExpanded(true)}
-            className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-500 hover:border-brand-navy hover:text-brand-navy"
+            className="text-xs font-medium text-muted hover:text-brand transition-colors"
           >
             Set due date
           </button>
@@ -87,55 +86,52 @@ export function ReplyControl({ question }: { question: Question }) {
   }
 
   return (
-    <div className="mt-2 space-y-2">
-      {/* Reply text — only shown when answering / editing */}
+    <div className="mt-3 space-y-3 border-t border-border pt-3">
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={3}
         autoFocus
         disabled={submitting}
-        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none"
         placeholder="Type your reply…"
+        className="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-subtle transition-colors focus:border-brand focus:bg-surface focus:outline-none"
       />
 
-      {/* Due date */}
-      <div className="flex items-center gap-2">
-        <label className="text-xs font-medium text-gray-600">Due by (optional)</label>
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="text-xs font-medium text-muted">Due by</label>
         <input
           type="date"
           value={dueDateStr}
           onChange={(e) => setDueDateStr(e.target.value)}
           disabled={submitting}
-          className="rounded-lg border border-gray-300 px-2 py-1 text-sm focus:border-brand-navy focus:outline-none"
+          className="rounded-lg border border-border bg-bg px-2 py-1 text-sm text-text focus:border-brand focus:outline-none"
         />
         {dueDateStr && (
           <button
             type="button"
             onClick={() => setDueDateStr('')}
-            className="text-xs text-gray-400 hover:text-red-500"
+            className="text-xs text-subtle hover:text-danger transition-colors"
           >
             Clear
           </button>
         )}
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-xs text-danger">{error}</p>}
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button
           onClick={handleSubmit}
           disabled={submitting}
-          className="rounded-lg bg-brand-navy px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-navy-light disabled:opacity-60"
+          className="rounded-xl bg-brand px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-mid disabled:opacity-60 transition-colors"
         >
-          {submitting ? 'Saving…' : 'Send'}
+          {submitting ? 'Saving…' : 'Send reply'}
         </button>
-        {/* If question is still open, also offer a "Due date only" save */}
         {question.status === 'open' && (
           <button
             onClick={handleSetDueDate}
             disabled={submitting}
-            className="rounded-lg border border-gray-300 px-4 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-60"
+            className="rounded-xl border border-border px-4 py-1.5 text-xs font-medium text-muted hover:border-brand hover:text-brand disabled:opacity-60 transition-colors"
           >
             Save due date only
           </button>
@@ -143,7 +139,7 @@ export function ReplyControl({ question }: { question: Question }) {
         <button
           onClick={handleCancel}
           disabled={submitting}
-          className="rounded-lg px-4 py-1.5 text-sm font-medium text-gray-500 hover:bg-gray-100"
+          className="px-2 py-1.5 text-xs font-medium text-muted hover:text-text transition-colors"
         >
           Cancel
         </button>

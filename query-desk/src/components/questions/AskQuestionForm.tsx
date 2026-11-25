@@ -1,34 +1,12 @@
-import { useState, useRef, type FormEvent } from 'react'
-import { createQuestion, uploadAttachment } from '../../lib/firebase'
+import { useState, type FormEvent } from 'react'
+import { createQuestion } from '../../lib/firebase'
 import { useAuth } from '../../contexts/AuthContext'
-
-const MAX_FILE_BYTES = 5 * 1024 * 1024 // 5 MB
-const ACCEPTED = 'image/*,application/pdf,text/plain'
 
 export function AskQuestionForm() {
   const { firebaseUser, userDoc } = useAuth()
   const [text, setText] = useState('')
-  const [file, setFile] = useState<File | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const fileRef = useRef<HTMLInputElement>(null)
-
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const chosen = e.target.files?.[0] ?? null
-    if (!chosen) { setFile(null); return }
-    if (chosen.size > MAX_FILE_BYTES) {
-      setError('Attachment must be under 5 MB.')
-      e.target.value = ''
-      return
-    }
-    setError(null)
-    setFile(chosen)
-  }
-
-  function clearFile() {
-    setFile(null)
-    if (fileRef.current) fileRef.current.value = ''
-  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -40,14 +18,8 @@ export function AskQuestionForm() {
     setSubmitting(true)
     setError(null)
     try {
-      let attachment: { url: string; name: string } | null = null
-      if (file) {
-        attachment = await uploadAttachment(firebaseUser.uid, file)
-      }
-      await createQuestion(text.trim(), firebaseUser.uid, userDoc.displayName, attachment)
+      await createQuestion(text.trim(), firebaseUser.uid, userDoc.displayName)
       setText('')
-      setFile(null)
-      if (fileRef.current) fileRef.current.value = ''
     } catch (err) {
       console.error(err)
       setError('Could not post your question. Please try again.')
@@ -57,54 +29,35 @@ export function AskQuestionForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border-b border-gray-200 bg-white p-4">
-      <textarea
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        rows={2}
-        disabled={submitting}
-        placeholder="Type your question…"
-        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none"
-      />
-
-      {/* Attachment row */}
-      <div className="mt-2 flex flex-wrap items-center gap-2">
-        <label className="cursor-pointer rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-brand-navy hover:text-brand-navy">
-          📎 Attach file
-          <input
-            ref={fileRef}
-            type="file"
-            accept={ACCEPTED}
-            onChange={handleFileChange}
+    <div className="shrink-0 border-t border-border bg-surface px-4 py-3">
+      <form onSubmit={handleSubmit}>
+        <div className="flex items-end gap-2">
+          <textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={1}
             disabled={submitting}
-            className="hidden"
+            placeholder="Ask a question…"
+            className="flex-1 resize-none rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-subtle transition-colors focus:border-brand focus:bg-surface focus:outline-none"
+            style={{ maxHeight: '80px', overflowY: 'auto' }}
+            onInput={(e) => {
+              const el = e.currentTarget
+              el.style.height = 'auto'
+              el.style.height = `${Math.min(el.scrollHeight, 80)}px`
+            }}
           />
-        </label>
-        {file && (
-          <span className="flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-700">
-            {file.name}
-            <button
-              type="button"
-              onClick={clearFile}
-              className="ml-0.5 text-gray-400 hover:text-red-500"
-              aria-label="Remove attachment"
-            >
-              ✕
-            </button>
-          </span>
-        )}
-      </div>
-
-      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
-      <div className="mt-2 flex justify-end">
-        <button
-          type="submit"
-          disabled={submitting}
-          className="rounded-lg bg-brand-navy px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-navy-light disabled:opacity-60"
-        >
-          {submitting ? (file ? 'Uploading…' : 'Posting…') : 'Post question'}
-        </button>
-      </div>
-    </form>
+          <button
+            type="submit"
+            disabled={submitting || !text.trim()}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+        {error && <p className="mt-1.5 text-xs text-danger">{error}</p>}
+      </form>
+    </div>
   )
 }

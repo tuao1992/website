@@ -32,8 +32,8 @@ export function SummaryPage() {
   if (error) return <ErrorState message={error} onRetry={refresh} />
 
   return (
-    <div className="flex flex-1 flex-col">
-      <div className="flex items-center justify-end px-4 pt-3">
+    <div className="flex flex-1 flex-col overflow-y-auto">
+      <div className="flex items-center justify-end px-4 pt-4">
         <RefreshButton onRefresh={refresh} refreshing={refreshing} />
       </div>
       <SummaryStats open={openCount} answered={answeredCount} />

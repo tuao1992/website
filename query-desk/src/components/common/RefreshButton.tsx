@@ -4,14 +4,14 @@ export function RefreshButton({ onRefresh, refreshing }: { onRefresh: () => void
       onClick={onRefresh}
       disabled={refreshing}
       aria-label="Refresh"
-      className="rounded-full p-2 text-gray-500 transition hover:bg-gray-100 disabled:opacity-50"
+      className="rounded-lg p-1.5 text-muted transition-all hover:bg-border hover:text-text disabled:opacity-40"
     >
       <svg
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
-        className={`h-5 w-5 ${refreshing ? 'animate-spin' : ''}`}
+        className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`}
       >
         <path d="M4 4v5h5M20 20v-5h-5" strokeLinecap="round" strokeLinejoin="round" />
         <path

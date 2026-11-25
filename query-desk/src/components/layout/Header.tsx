@@ -1,27 +1,35 @@
 import { useAuth } from '../../contexts/AuthContext'
 
+function initials(name: string): string {
+  return name
+    .split(' ')
+    .map((w) => w[0] ?? '')
+    .slice(0, 2)
+    .join('')
+    .toUpperCase()
+}
+
 export function Header({ onAccountClick }: { onAccountClick: () => void }) {
-  const { userDoc, logout } = useAuth()
+  const { userDoc } = useAuth()
 
   return (
-    <header className="flex items-center justify-between border-b border-gray-200 bg-white px-4 py-3 sm:px-6">
-      <div>
-        <h1 className="text-lg font-semibold text-brand-navy">Weldrite Query Desk</h1>
+    <header className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-surface px-4">
+      <div className="flex items-center gap-2.5">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand">
+          <span className="text-xs font-bold text-white">WQ</span>
+        </div>
+        <span className="font-semibold text-text">Query Desk</span>
       </div>
-      <div className="flex items-center gap-3">
-        <button
-          onClick={onAccountClick}
-          className="text-sm font-medium text-gray-700 hover:text-brand-navy"
-        >
-          {userDoc?.displayName ?? '…'}
-        </button>
-        <button
-          onClick={() => logout()}
-          className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-        >
-          Sign out
-        </button>
-      </div>
+
+      <button
+        onClick={onAccountClick}
+        aria-label="Account"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-brand transition-opacity hover:opacity-80"
+      >
+        <span className="text-xs font-semibold text-white">
+          {userDoc ? initials(userDoc.displayName) : '…'}
+        </span>
+      </button>
     </header>
   )
 }

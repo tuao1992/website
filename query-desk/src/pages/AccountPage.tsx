@@ -1,6 +1,15 @@
 import { useState, useCallback, type FormEvent } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 
+function initials(name: string): string {
+  return name
+    .split(' ')
+    .map((w) => w[0] ?? '')
+    .slice(0, 2)
+    .join('')
+    .toUpperCase()
+}
+
 function NotificationSection() {
   const supported = 'Notification' in window
   const [permission, setPermission] = useState<NotificationPermission>(
@@ -15,29 +24,33 @@ function NotificationSection() {
   if (!supported) return null
 
   return (
-    <div className="mt-6">
-      <h2 className="mb-2 text-sm font-semibold text-gray-700">Notifications</h2>
-      <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-        {permission === 'granted' && (
-          <p className="text-sm text-status-answered">✓ Notifications enabled — you'll be notified when your questions are answered.</p>
-        )}
-        {permission === 'default' && (
-          <div className="space-y-2">
-            <p className="text-sm text-gray-600">Get notified when Akshay answers one of your questions.</p>
-            <button
-              onClick={requestPermission}
-              className="rounded-lg bg-brand-navy px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-navy-light"
-            >
-              Enable notifications
-            </button>
-          </div>
-        )}
-        {permission === 'denied' && (
-          <p className="text-sm text-gray-500">
-            Notifications are blocked. To enable them, open your browser settings and allow notifications for this site.
-          </p>
-        )}
-      </div>
+    <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+      <h2 className="mb-3 text-sm font-semibold text-text">Notifications</h2>
+      {permission === 'granted' && (
+        <div className="flex items-center gap-2 text-sm text-answered-text">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 shrink-0">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>Enabled — you'll be notified when your questions are answered.</span>
+        </div>
+      )}
+      {permission === 'default' && (
+        <div className="space-y-3">
+          <p className="text-sm text-muted">Get notified when your questions are answered.</p>
+          <button
+            onClick={requestPermission}
+            className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-mid"
+          >
+            Enable notifications
+          </button>
+        </div>
+      )}
+      {permission === 'denied' && (
+        <p className="text-sm text-muted">
+          Notifications are blocked. Enable them in your browser settings for this site.
+        </p>
+      )}
     </div>
   )
 }
@@ -59,7 +72,7 @@ function friendlyError(code: string): string {
 }
 
 export function AccountPage() {
-  const { userDoc, firebaseUser, changeOwnPassword } = useAuth()
+  const { userDoc, firebaseUser, changeOwnPassword, logout } = useAuth()
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -94,67 +107,94 @@ export function AccountPage() {
     }
   }
 
+  const inputClass =
+    'w-full rounded-xl border border-border bg-bg px-3 py-2.5 text-sm text-text placeholder:text-subtle transition-colors focus:border-brand focus:bg-surface focus:outline-none'
+
   return (
-    <div className="flex flex-1 flex-col p-4">
-      <div className="mx-auto w-full max-w-sm">
-        <div className="mb-6 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-          <p className="text-sm text-gray-500">Signed in as</p>
-          <p className="font-medium text-gray-900">{userDoc?.displayName}</p>
-          <p className="text-sm text-gray-500">{firebaseUser?.email}</p>
-          {userDoc?.role === 'admin' && (
-            <p className="mt-1 text-xs font-medium text-brand-navy">Admin</p>
-          )}
+    <div className="flex flex-1 flex-col overflow-y-auto p-4">
+      <div className="mx-auto w-full max-w-sm space-y-4">
+        {/* Profile card */}
+        <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+          <div className="flex items-center gap-4">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand">
+              <span className="text-xl font-semibold text-white">
+                {userDoc ? initials(userDoc.displayName) : '…'}
+              </span>
+            </div>
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-text">{userDoc?.displayName}</p>
+              <p className="truncate text-sm text-muted">{firebaseUser?.email}</p>
+              {userDoc?.role === 'admin' && (
+                <span className="mt-1 inline-block rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">
+                  Admin
+                </span>
+              )}
+            </div>
+          </div>
+          <button
+            onClick={() => logout()}
+            className="mt-4 w-full rounded-xl border border-border py-2 text-sm font-medium text-text transition-colors hover:bg-bg"
+          >
+            Sign out
+          </button>
         </div>
 
-        <h2 className="mb-3 text-sm font-semibold text-gray-700">Change password</h2>
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <input
-            type="password"
-            placeholder="Current password"
-            autoComplete="current-password"
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            disabled={submitting}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none"
-          />
-          <input
-            type="password"
-            placeholder="New password"
-            autoComplete="new-password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            disabled={submitting}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none"
-          />
-          <input
-            type="password"
-            placeholder="Confirm new password"
-            autoComplete="new-password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            disabled={submitting}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none"
-          />
+        {/* Change password */}
+        <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+          <h2 className="mb-4 text-sm font-semibold text-text">Change password</h2>
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <input
+              type="password"
+              placeholder="Current password"
+              autoComplete="current-password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              disabled={submitting}
+              className={inputClass}
+            />
+            <input
+              type="password"
+              placeholder="New password"
+              autoComplete="new-password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              disabled={submitting}
+              className={inputClass}
+            />
+            <input
+              type="password"
+              placeholder="Confirm new password"
+              autoComplete="new-password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              disabled={submitting}
+              className={inputClass}
+            />
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          {success && <p className="text-sm text-status-answered">Password updated.</p>}
+            {error && <p className="rounded-lg bg-danger-bg px-3 py-2 text-sm text-danger">{error}</p>}
+            {success && (
+              <p className="rounded-lg bg-answered-bg px-3 py-2 text-sm text-answered-text">
+                Password updated.
+              </p>
+            )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-brand-navy py-2.5 text-sm font-medium text-white hover:bg-brand-navy-light disabled:opacity-60"
-          >
-            {submitting ? 'Updating…' : 'Update password'}
-          </button>
-        </form>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full rounded-xl bg-brand py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-mid disabled:opacity-60"
+            >
+              {submitting ? 'Updating…' : 'Update password'}
+            </button>
+          </form>
+        </div>
 
         <NotificationSection />
 
         {userDoc?.role === 'admin' && (
-          <p className="mt-6 text-xs text-gray-400">
+          <p className="px-1 text-xs text-subtle">
             To reset another user's password, run{' '}
-            <code className="rounded bg-gray-100 px-1 py-0.5">npm run reset-password -- &lt;email&gt;</code> from
-            the project (see README).
+            <code className="rounded bg-border px-1 py-0.5">npm run reset-password -- &lt;email&gt;</code> from
+            the project.
           </p>
         )}
       </div>
