@@ -1,29 +1,24 @@
-# Built artifacts
-*.apk.idsig
-/build
-/app/build
+# Build output
+build/
+.gradle/
+.kotlin/
 /captures
 .externalNativeBuild
 .cxx
+*.apk.idsig
 
-# Gradle
-.gradle/
-.kotlin/
-!gradle/wrapper/gradle-wrapper.jar
-build/
-
-# Android Studio / IntelliJ
-*.iml
-.idea/
-*.hprof
-
-# Local machine config (SDK path is environment-specific)
+# Machine-specific
 local.properties
-
-# OS
+.idea/
+*.iml
 .DS_Store
 Thumbs.db
 
-# Keep the signed APKs under apk/ so they ship with the deliverable.
-!apk/
+# Secrets: release signing material and Firebase config never belong in git.
+keystore.properties
+*.keystore
+*.jks
+app/google-services.json
+
+# Prebuilt APKs are the one build output kept in the repo.
 !apk/*.apk
