@@ -226,6 +226,57 @@
       "webUrl": "https://weldrite.in/waterproofing/"
     }
   ],
+  "applications": {
+    "cpvc": [
+      "Hot and cold water plumbing with CPVC pipes and fittings",
+      "Potable water lines up to 82 °C (180 °F)",
+      "Joints up to 12″ (300 mm) with the heavy-duty grades"
+    ],
+    "upvc": [
+      "Cold-water plumbing and pressure piping in UPVC",
+      "SCH 40 and SCH 80 UPVC pipes and fittings",
+      "Joints up to 12″ (300 mm) with the extra heavy-duty grades"
+    ],
+    "pvc": [
+      "Agricultural and irrigation pipelines",
+      "Drain, waste and vent (DWV) pipes",
+      "Conduit pipes and low-pressure lines"
+    ],
+    "abs": [
+      "ABS pipe and fitting joints up to 6″ (150 mm)"
+    ],
+    "primer": [
+      "Priming pipe and fitting surfaces before solvent cementing",
+      "High-strength industrial joints"
+    ],
+    "ball-valve": [
+      "Flow control in UPVC and CPVC plumbing lines",
+      "Sizes from 1/2″ to 2″"
+    ],
+    "teflon-tape": [
+      "Sealing threaded pipe joints and fittings",
+      "100% PTFE thread seal tape for plumbing work"
+    ],
+    "adhesives": [
+      "Bonding glass, metal, ceramics, marble, granite, leather, wood and rubber",
+      "Instant repairs with cyanoacrylate glues",
+      "Sealing leaks in plastic and metal water tanks",
+      "Removing solvent-cement and adhesive marks"
+    ],
+    "rubber-lubricant": [
+      "Push-fit jointing of PVC soil, waste and rain-water (SWR) drainage fittings"
+    ],
+    "cleaner": [
+      "Opening blocked drain pipes",
+      "Cleaning taps, brass, copper, chrome and CP fittings",
+      "Removing stubborn stains from tiles"
+    ],
+    "waterproofing": [
+      "Repairing concrete floors, columns, beams and slabs",
+      "Waterproofing toilets, bathrooms and small terraces",
+      "Bonding new concrete and plaster to old"
+    ]
+  },
   "categories": [
     {
       "id": 46,
@@ -1873,7 +1924,10 @@
       "id": "nsf-ansi-14",
       "title": "Certified to NSF/ANSI 14",
       "badge": "NSF/ANSI 14",
-      "detail": "Weldrite solvent cements are certified to NSF/ANSI 14 for plastics piping system components; the mark appears with IAPMO's on the product labels."
+      "detail": "Weldrite solvent cements are certified to NSF/ANSI 14 for plastics piping system components; the mark appears with IAPMO's on the product labels.",
+      "groups": [
+        "solvent-cements"
+      ]
     },
     {
       "id": "iso-9001",
@@ -1885,19 +1939,28 @@
       "id": "astm",
       "title": "Meets ASTM standards",
       "badge": "ASTM",
-      "detail": "UPVC and PVC cements meet ASTM D-2564; CPVC cements meet ASTM D-2846 and F-493, as printed on each product."
+      "detail": "UPVC and PVC cements meet ASTM D-2564; CPVC cements meet ASTM D-2846 and F-493, as printed on each product.",
+      "groups": [
+        "solvent-cements"
+      ]
     },
     {
       "id": "ansi",
       "title": "Meets ANSI standards",
       "badge": "ANSI",
-      "detail": "Weldrite products meet all relevant ASTM & ANSI standards."
+      "detail": "Weldrite products meet all relevant ASTM & ANSI standards.",
+      "groups": [
+        "solvent-cements"
+      ]
     },
     {
       "id": "lo-voc",
       "title": "Low VOC: SCAQMD 1168/316A compliant",
       "badge": "Lo-VOC",
-      "detail": "Compliant with South Coast AQMD Rule 1168 limits on volatile organic compounds, tested to Method 316A, as marked on the labels."
+      "detail": "Compliant with South Coast AQMD Rule 1168 limits on volatile organic compounds, tested to Method 316A, as marked on the labels.",
+      "groups": [
+        "solvent-cements"
+      ]
     },
     {
       "id": "bluestream",

@@ -16,6 +16,7 @@ data class CuratedFile(
     val contact: Contact,
     val heroSlides: List<HeroSlide>,
     val groups: List<ProductGroup>,
+    val applications: Map<String, List<String>>,
     val brochures: List<Brochure>,
     val certifications: List<Certification>,
     val dealers: List<Dealer>,

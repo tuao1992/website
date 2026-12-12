@@ -18,6 +18,8 @@ data class SiteContent(
     val contact: Contact,
     val heroSlides: List<HeroSlide>,
     val groups: List<ProductGroup>,
+    /** What each category is used for, keyed by category slug (curated from the product copy). */
+    val applications: Map<String, List<String>> = emptyMap(),
     val categories: List<Category>,
     val products: List<Product>,
     val brochures: List<Brochure>,
@@ -109,7 +111,11 @@ data class Certification(
     val title: String,
     val badge: String,
     val detail: String,
-)
+    /** Product groups whose labels carry this mark; empty means it covers the whole company. */
+    val groups: List<String> = emptyList(),
+) {
+    fun appliesTo(groupSlug: String?): Boolean = groups.isEmpty() || groupSlug in groups
+}
 
 /** A place to buy Weldrite. Ships with the head office; more can come from a remote feed. */
 @Serializable

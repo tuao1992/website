@@ -19,8 +19,8 @@ fun describeChanges(previous: SiteContent?, next: SiteContent): List<String> {
     for ((id, product) in before) if (id !in after) changes += "- removed  ${product.name} (#$id)"
     if (previous.categories != next.categories) changes += "~ categories updated"
     if (previous.brochures != next.brochures) changes += "~ brochures updated"
-    val curatedBefore = listOf(previous.company, previous.contact, previous.heroSlides, previous.groups, previous.certifications, previous.dealers)
-    val curatedAfter = listOf(next.company, next.contact, next.heroSlides, next.groups, next.certifications, next.dealers)
+    val curatedBefore = listOf(previous.company, previous.contact, previous.heroSlides, previous.groups, previous.applications, previous.certifications, previous.dealers)
+    val curatedAfter = listOf(next.company, next.contact, next.heroSlides, next.groups, next.applications, next.certifications, next.dealers)
     if (curatedBefore != curatedAfter) changes += "~ curated content updated"
     return changes
 }

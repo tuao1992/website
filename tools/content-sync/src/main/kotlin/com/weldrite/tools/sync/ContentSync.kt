@@ -65,6 +65,7 @@ class ContentSync(private val root: File, private val http: Http, private val lo
             contact = curated.contact,
             heroSlides = curated.heroSlides,
             groups = curated.groups,
+            applications = curated.applications,
             categories = categories,
             products = products,
             brochures = brochures,

@@ -31,6 +31,10 @@ fun validate(curated: CuratedFile, products: List<Product>, categories: List<Cat
         slide.groupSlug?.let { if (it !in groupSlugs) errors += "Hero slide '${slide.title}' links unknown group '$it'" }
         slide.categorySlug?.let { if (it !in categorySlugs) errors += "Hero slide '${slide.title}' links unknown category '$it'" }
     }
+    curated.applications.keys.filter { it !in categorySlugs }
+        .forEach { warnings += "applications lists '$it', which has no products on the site" }
+    categories.filter { it.slug !in curated.applications }
+        .forEach { warnings += "Category '${it.name}' has no applications in curated.json" }
     if (curated.brochures.count { it.current } != 1) errors += "Exactly one brochure must be marked current"
 
     for (p in products) {
