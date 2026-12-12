@@ -132,6 +132,17 @@ class ProductHtmlTest {
     }
 
     @Test
+    fun `restores the space lost in mixed-fraction valve sizes`() {
+        val html = """<table><tr><td>Size</td><td>PKG PCS</td></tr>
+            <tr><td>1&#8243;</td><td>100</td></tr><tr><td>11/4&#8243;</td><td>100</td></tr>
+            <tr><td>11/2&#8243;</td><td>48</td></tr><tr><td>2&#8243;</td><td>24</td></tr></table>"""
+        assertEquals(
+            listOf("1″", "1 1/4″", "1 1/2″", "2″"),
+            ProductHtml.parseDescription(html).packaging.rows.map { it.first() },
+        )
+    }
+
+    @Test
     fun `handles missing content`() {
         assertEquals(PackagingTable.EMPTY, ProductHtml.parseDescription(null).packaging)
         assertEquals(emptyList<String>(), ProductHtml.parseShortDescription("<p>&nbsp;</p>").benefits)

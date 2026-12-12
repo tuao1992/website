@@ -23,6 +23,7 @@ import androidx.navigation.compose.rememberNavController
 import com.weldrite.app.core.AppContainer
 import com.weldrite.app.data.preferences.AppSettings
 import com.weldrite.app.data.preferences.ThemeMode
+import com.weldrite.app.data.sync.CatalogSyncWorker
 import com.weldrite.app.notifications.PushTopics
 import com.weldrite.app.ui.WeldriteApp
 import com.weldrite.app.ui.container
@@ -97,6 +98,8 @@ class MainViewModel(private val app: WeldriteApplication, container: AppContaine
         viewModelScope.launch {
             container.catalog.ensureSeeded()
             _seeded.value = true
+            // Off the launch path: WorkManager initialises here, after the first frame.
+            CatalogSyncWorker.schedule(app)
             container.catalog.refresh()
             container.dealers.refresh()
         }

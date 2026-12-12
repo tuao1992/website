@@ -74,6 +74,7 @@ import com.weldrite.app.ui.components.Eyebrow
 import com.weldrite.app.ui.components.PhotoPlate
 import com.weldrite.app.ui.components.ProductCard
 import com.weldrite.app.ui.components.SectionHeader
+import com.weldrite.app.ui.components.GridRows
 import com.weldrite.app.ui.components.columns
 import com.weldrite.app.ui.screens.contact.InquiryFormFields
 import com.weldrite.app.ui.screens.contact.InquiryFormState
@@ -192,16 +193,9 @@ fun IntroSection(company: Company, onDiscover: () -> Unit, modifier: Modifier = 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun StatsRow(stats: List<Stat>, modifier: Modifier = Modifier) {
-    val perRow = columns(compact = 2, medium = 4, expanded = 4)
-    FlowRow(
-        modifier.section().padding(horizontal = 20.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        maxItemsInEachRow = perRow,
-    ) {
-        stats.forEach { stat ->
+    GridRows(stats, columns(compact = 2, medium = 4, expanded = 4), modifier.section().padding(horizontal = 20.dp)) { stat, cell ->
             Column(
-                Modifier.weight(1f).background(MaterialTheme.colorScheme.surfaceContainerLow, MaterialTheme.shapes.medium)
+                cell.background(MaterialTheme.colorScheme.surfaceContainerLow, MaterialTheme.shapes.medium)
                     .padding(vertical = 16.dp, horizontal = 12.dp)
                     .semantics(mergeDescendants = true) {},
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -214,7 +208,6 @@ fun StatsRow(stats: List<Stat>, modifier: Modifier = Modifier) {
                     textAlign = TextAlign.Center,
                 )
             }
-        }
     }
 }
 
@@ -279,16 +272,8 @@ fun GroupsSection(
                 eyebrow = stringResource(R.string.home_products_eyebrow),
             )
             Spacer(Modifier.height(16.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                maxItemsInEachRow = perRow,
-            ) {
-                groups.forEach { summary ->
-                    GroupTile(summary, onClick = { onGroupClick(summary.group.slug) }, modifier = Modifier.weight(1f))
-                }
-                // Keep the last row's tiles the same width as the others.
-                repeat((perRow - groups.size % perRow) % perRow) { Spacer(Modifier.weight(1f)) }
+            GridRows(groups, perRow) { summary, cell ->
+                GroupTile(summary, onClick = { onGroupClick(summary.group.slug) }, modifier = cell)
             }
             TextButton(onClick = onAllProducts, modifier = Modifier.align(Alignment.End)) {
                 Text(stringResource(R.string.home_products_view_all))
@@ -348,14 +333,9 @@ fun PillarsSection(pillars: List<Pillar>, modifier: Modifier = Modifier) {
             centered = true,
         )
         Spacer(Modifier.height(20.dp))
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            maxItemsInEachRow = perRow,
-        ) {
-            pillars.forEach { pillar ->
+        GridRows(pillars, perRow, spacing = 14.dp) { pillar, cell ->
                 Column(
-                    Modifier.weight(1f).background(Brand.Navy, MaterialTheme.shapes.medium).padding(24.dp),
+                    cell.background(Brand.Navy, MaterialTheme.shapes.medium).padding(24.dp),
                 ) {
                     Text(pillar.title, style = MaterialTheme.typography.titleLarge, color = androidx.compose.ui.graphics.Color.White)
                     Spacer(Modifier.height(12.dp))
@@ -368,7 +348,6 @@ fun PillarsSection(pillars: List<Pillar>, modifier: Modifier = Modifier) {
                         )
                     }
                 }
-            }
         }
     }
 }
@@ -423,15 +402,12 @@ fun CallbackCard(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CtaRow(onContact: () -> Unit, onDistributor: () -> Unit, modifier: Modifier = Modifier) {
-    val perRow = columns(compact = 1, medium = 2, expanded = 2)
-    FlowRow(
-        modifier.section().padding(horizontal = 16.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        maxItemsInEachRow = perRow,
-    ) {
-        CtaCard(Icons.Outlined.SupportAgent, R.string.cta_contact_title, R.string.cta_contact_body, onContact, Modifier.weight(1f))
-        CtaCard(Icons.Outlined.Handshake, R.string.cta_distributor_title, R.string.cta_distributor_body, onDistributor, Modifier.weight(1f))
+    val ctas = listOf(
+        Triple(Icons.Outlined.SupportAgent, R.string.cta_contact_title to R.string.cta_contact_body, onContact),
+        Triple(Icons.Outlined.Handshake, R.string.cta_distributor_title to R.string.cta_distributor_body, onDistributor),
+    )
+    GridRows(ctas, columns(compact = 1, medium = 2, expanded = 2), modifier.section().padding(horizontal = 16.dp, vertical = 16.dp)) { (icon, text, action), cell ->
+        CtaCard(icon, text.first, text.second, action, cell)
     }
 }
 

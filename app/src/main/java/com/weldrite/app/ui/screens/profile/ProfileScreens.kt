@@ -217,7 +217,6 @@ fun ProfileScreen(
             }
             items(history, key = { it.id }) { sent ->
                 ListItem(
-                    headlineContent = { Text(sent.inquiry.productName.ifBlank { sent.inquiry.kind.label }) },
                     overlineContent = { Text(sent.inquiry.kind.label.uppercase()) },
                     supportingContent = {
                         Text(
@@ -244,7 +243,7 @@ fun ProfileScreen(
                         }
                     },
                     modifier = Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth(),
-                )
+                ) { Text(sent.inquiry.productName.ifBlank { sent.inquiry.kind.label }) }
             }
             item {
                 Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().padding(top = 8.dp)) {
@@ -265,11 +264,10 @@ fun ProfileScreen(
 @Composable
 private fun LinkRow(icon: ImageVector, label: Int, onClick: () -> Unit) {
     ListItem(
-        headlineContent = { Text(stringResource(label)) },
+        onClick = onClick,
         leadingContent = { Icon(icon, contentDescription = null) },
         trailingContent = { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null) },
-        modifier = Modifier.selectable(selected = false, onClick = onClick, role = Role.Button),
-    )
+    ) { Text(stringResource(label)) }
 }
 
 data class StorageInfo(val brochureCount: Int = 0, val brochureBytes: Long = 0)
@@ -353,50 +351,48 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = viewModel(
                         ThemeMode.DARK to R.string.theme_dark,
                     ).forEach { (mode, label) ->
                         ListItem(
-                            headlineContent = { Text(stringResource(label)) },
+                            selected = settings.themeMode == mode,
+                            onClick = { viewModel.setTheme(mode) },
                             leadingContent = { RadioButton(selected = settings.themeMode == mode, onClick = null) },
-                            modifier = Modifier.selectable(selected = settings.themeMode == mode, onClick = { viewModel.setTheme(mode) }, role = Role.RadioButton),
-                        )
+                        ) { Text(stringResource(label)) }
                     }
                 }
             }
             item { SettingsHeader(R.string.settings_notifications) }
             item {
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.settings_notifications_label)) },
+                    checked = settings.notificationsEnabled,
+                    onCheckedChange = onNotifications,
                     supportingContent = {
                         Text(stringResource(if (viewModel.pushConfigured) R.string.settings_notifications_body else R.string.settings_notifications_pending))
                     },
-                    trailingContent = { Switch(checked = settings.notificationsEnabled, onCheckedChange = onNotifications) },
+                    trailingContent = { Switch(checked = settings.notificationsEnabled, onCheckedChange = null) },
                     modifier = Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth(),
-                )
+                ) { Text(stringResource(R.string.settings_notifications_label)) }
             }
             item { SettingsHeader(R.string.settings_catalogue) }
             item {
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.settings_refresh)) },
                     supportingContent = { FreshnessText(freshness) },
                     trailingContent = {
                         if (refreshing) CircularProgressIndicator(Modifier.size(24.dp))
                         else TextButton(onClick = viewModel::refresh) { Text(stringResource(R.string.settings_refresh_action)) }
                     },
                     modifier = Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth(),
-                )
+                ) { Text(stringResource(R.string.settings_refresh)) }
             }
             item { SettingsHeader(R.string.settings_storage) }
             item {
                 Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth()) {
                     ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_brochures)) },
                         supportingContent = {
                             Text(stringResource(R.string.settings_brochures_body, downloaded.size, Formatter.formatShortFileSize(context, downloaded.sumOf { it.length() })))
                         },
                         trailingContent = {
                             TextButton(onClick = viewModel::deleteBrochures, enabled = downloaded.isNotEmpty()) { Text(stringResource(R.string.action_delete)) }
                         },
-                    )
+                    ) { Text(stringResource(R.string.settings_brochures)) }
                     ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_image_cache)) },
                         supportingContent = { Text(stringResource(R.string.settings_image_cache_body)) },
                         trailingContent = {
                             TextButton(onClick = {
@@ -404,33 +400,29 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = viewModel(
                                 scope.launch { snackbar.showSnackbar(done) }
                             }) { Text(stringResource(R.string.action_clear)) }
                         },
-                    )
+                    ) { Text(stringResource(R.string.settings_image_cache)) }
                     ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_search_history)) },
                         trailingContent = {
                             TextButton(onClick = {
                                 viewModel.clearSearchHistory()
                                 scope.launch { snackbar.showSnackbar(done) }
                             }) { Text(stringResource(R.string.action_clear)) }
                         },
-                    )
+                    ) { Text(stringResource(R.string.settings_search_history)) }
                 }
             }
             item { SettingsHeader(R.string.settings_about) }
             item {
                 Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth()) {
                     ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_version)) },
                         supportingContent = { Text("${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})") },
-                    )
+                    ) { Text(stringResource(R.string.settings_version)) }
                     ListItem(
-                        headlineContent = { Text(stringResource(R.string.privacy_policy)) },
-                        modifier = Modifier.selectable(selected = false, role = Role.Button, onClick = { ExternalActions.openUrl(context, viewModel.privacyPolicyUrl) }),
-                    )
+                        onClick = { ExternalActions.openUrl(context, viewModel.privacyPolicyUrl) },
+                    ) { Text(stringResource(R.string.privacy_policy)) }
                     ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_licences)) },
-                        modifier = Modifier.selectable(selected = false, role = Role.Button, onClick = { showLicences = true }),
-                    )
+                        onClick = { showLicences = true },
+                    ) { Text(stringResource(R.string.settings_licences)) }
                 }
             }
         }

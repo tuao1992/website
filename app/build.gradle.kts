@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
+    alias(libs.plugins.roborazzi)
 }
 
 // Release signing comes from keystore.properties (gitignored) or WELDRITE_* environment
@@ -83,6 +84,18 @@ room {
     schemaDirectory("$projectDir/schemas")
 }
 
+// JVM screenshot tests (Robolectric + Roborazzi): ./gradlew :app:recordRoborazziDebug to update,
+// :app:verifyRoborazziDebug to check the UI against the committed images.
+roborazzi {
+    outputDir.set(file("src/test/screenshots"))
+}
+
+tasks.withType<Test>().configureEach {
+    maxHeapSize = "3g"
+    // Optional Maven mirror for Robolectric's Android runtime jars (e.g. on CI).
+    System.getenv("ROBOLECTRIC_REPO_URL")?.let { systemProperty("robolectric.dependency.repo.url", it) }
+}
+
 dependencies {
     implementation(project(":content"))
 
@@ -127,6 +140,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
     testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.test.junit)
     testImplementation(libs.androidx.room.testing)

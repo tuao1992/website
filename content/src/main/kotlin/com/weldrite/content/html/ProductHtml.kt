@@ -26,7 +26,7 @@ object ProductHtml {
     )
     private val LABEL = Regex("""^.{1,40}:$""")
     private val BULLET = Regex("""^(?:[•·▪●]+\s*|[*\-]\s+)""")
-    private val SPACE_BEFORE_PUNCT = Regex("""\s+([,;])""")
+    private val SPACE_BEFORE_PUNCT = Regex("""\s+([,;:])""")
     private val TRAILING = Regex("""[\s,;]+$""")
 
     private val ESCAPED_TABLE = Regex("""(?i)&lt;table\b""")
@@ -146,7 +146,7 @@ object ProductHtml {
         .filter { t -> t.split(' ').count { it.isNotEmpty() } >= 4 && t.count { it.isLetter() } >= 15 }
         .joinToString("\n")
 
-    private fun cellText(html: String): String = HtmlText.inlineText(html, tagSeparator = " ").trim('`', ' ')
+    private fun cellText(html: String): String = TextFixes.cell(HtmlText.inlineText(html, tagSeparator = " ").trim('`', ' '))
 
     private fun cleanPoint(s: String): String =
         TextFixes.apply(TRAILING.replace(SPACE_BEFORE_PUNCT.replace(BULLET.replace(s, ""), "$1"), "")).trim()

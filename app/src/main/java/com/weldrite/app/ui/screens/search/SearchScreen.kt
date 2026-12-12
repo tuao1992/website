@@ -1,6 +1,5 @@
 package com.weldrite.app.ui.screens.search
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -187,10 +186,9 @@ fun SearchScreen(
                     }
                     items(recent) { term ->
                         ListItem(
-                            headlineContent = { Text(term) },
+                            onClick = { viewModel.onQueryChange(term) },
                             leadingContent = { Icon(Icons.Outlined.History, contentDescription = null) },
-                            modifier = Modifier.clickable { viewModel.onQueryChange(term) },
-                        )
+                        ) { Text(term) }
                     }
                 }
                 item {
@@ -209,14 +207,13 @@ fun SearchScreen(
                 items(count = results.itemCount, key = results.itemKey { it.id }) { index ->
                     val product = results[index] ?: return@items
                     ListItem(
-                        headlineContent = { Text(product.name) },
-                        supportingContent = { Text(product.benefits.firstOrNull() ?: product.categoryName, maxLines = 1) },
+                        onClick = { open(product) },
                         overlineContent = { Text(product.categoryName.uppercase()) },
+                        supportingContent = { Text(product.benefits.firstOrNull() ?: product.categoryName, maxLines = 1) },
                         leadingContent = {
                             PhotoPlate(viewModel.thumbnail(product), contentDescription = null, modifier = Modifier.size(56.dp), inset = 4.dp)
                         },
-                        modifier = Modifier.clickable { open(product) },
-                    )
+                    ) { Text(product.name) }
                     HorizontalDivider()
                 }
                 if (results.loadState.refresh is LoadState.NotLoading && results.itemCount == 0) {

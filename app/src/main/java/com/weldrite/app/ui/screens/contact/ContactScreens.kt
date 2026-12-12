@@ -69,6 +69,8 @@ import com.weldrite.app.ui.components.ContentMaxWidth
 import com.weldrite.app.ui.components.PhotoPlate
 import com.weldrite.app.ui.components.SectionHeader
 import com.weldrite.app.ui.components.WeldriteTopBar
+import com.weldrite.app.ui.components.GridRows
+import com.weldrite.app.ui.components.columns
 import com.weldrite.app.ui.container
 import com.weldrite.app.ui.navigation.InquiryRoute
 import com.weldrite.app.ui.theme.Brand
@@ -199,24 +201,23 @@ fun ContactScreen(onDistributor: () -> Unit, onProfile: () -> Unit, viewModel: C
                 )
             }
             item {
-                FlowRow(
-                    Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    maxItemsInEachRow = 2,
-                ) {
-                    ContactCard(Icons.Outlined.Call, stringResource(R.string.contact_call, contact.hours), contact.phoneDisplay, Modifier.weight(1f)) {
+                // Stacked on phones, as on weldrite.in; side by side on wider screens.
+                val cards = listOf(
+                    ContactItem(Icons.Outlined.Call, stringResource(R.string.contact_call, contact.hours), contact.phoneDisplay) {
                         ExternalActions.dial(context, contact.phone)
-                    }
-                    ContactCard(Icons.Outlined.Email, stringResource(R.string.contact_mail), contact.email, Modifier.weight(1f)) {
+                    },
+                    ContactItem(Icons.Outlined.Email, stringResource(R.string.contact_mail), contact.email) {
                         ExternalActions.email(context, contact.email, "", "")
-                    }
-                    ContactCard(Icons.AutoMirrored.Outlined.Chat, stringResource(R.string.contact_whatsapp), contact.phoneDisplay, Modifier.weight(1f)) {
+                    },
+                    ContactItem(Icons.AutoMirrored.Outlined.Chat, stringResource(R.string.contact_whatsapp), contact.phoneDisplay) {
                         ExternalActions.whatsApp(context, contact.whatsapp, contact.whatsappGreeting)
-                    }
-                    ContactCard(Icons.Outlined.LocationOn, stringResource(R.string.contact_address), contact.addressLines.joinToString("\n"), Modifier.weight(1f)) {
+                    },
+                    ContactItem(Icons.Outlined.LocationOn, stringResource(R.string.contact_address), contact.addressLines.joinToString("\n")) {
                         ExternalActions.openMap(context, contact.latitude, contact.longitude, content.company.brand)
-                    }
+                    },
+                )
+                GridRows(cards, columns(compact = 1, medium = 2, expanded = 2), Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth()) { item, cell ->
+                    ContactCard(item.icon, item.title, item.value, cell, item.onClick)
                 }
             }
             item {
@@ -257,6 +258,8 @@ fun ContactScreen(onDistributor: () -> Unit, onProfile: () -> Unit, viewModel: C
         }
     }
 }
+
+private data class ContactItem(val icon: ImageVector, val title: String, val value: String, val onClick: () -> Unit)
 
 /** The website's contact card: rose fill, maroon border and a round maroon icon. */
 @Composable
