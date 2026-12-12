@@ -6,9 +6,11 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasScrollToKeyAction
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToKey
 import androidx.lifecycle.SavedStateHandle
@@ -16,6 +18,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import coil3.ImageLoader
+import coil3.annotation.DelicateCoilApi
 import coil3.SingletonImageLoader
 import coil3.serviceLoaderEnabled
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
@@ -57,41 +60,14 @@ import java.util.concurrent.TimeUnit
  * Renders each screen on the JVM with its real ViewModel, the seeded Room catalogue and the
  * bundled content. Record with ./gradlew :app:recordRoborazziDebug; verify with
  * :app:verifyRoborazziDebug.
+ *
+ * Screens backed by Room or Paging load on background threads the test clock does not see, so
+ * each one waits for a piece of its content before the capture.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = RobolectricDeviceQualifiers.Pixel7)
-class ScreenshotTest {
-
-    @get:Rule
-    val compose = createAndroidComposeRule<ComponentActivity>()
-
-    private val app: WeldriteApplication get() = ApplicationProvider.getApplicationContext()
-
-    @Before
-    fun setUp() {
-        // Hermetic, synchronous images: bundled assets load at once and nothing hits the network
-        // (remote photos fall back to their bundled placeholder, as they do offline).
-        SingletonImageLoader.setUnsafe(
-            ImageLoader.Builder(app).coroutineContext(Dispatchers.Unconfined).serviceLoaderEnabled(false).build(),
-        )
-        runBlocking { app.container.catalog.ensureSeeded() }
-    }
-
-    private fun show(dark: Boolean = false, content: @Composable () -> Unit) {
-        compose.setContent { WeldriteTheme(if (dark) ThemeMode.DARK else ThemeMode.LIGHT, content) }
-        compose.waitForIdle()
-    }
-
-    private fun capture(name: String) = compose.onRoot().captureRoboImage("src/test/screenshots/$name.png")
-
-    /** Waits for text that only appears once a screen's data has loaded. */
-    private fun awaitText(text: String) {
-        compose.waitUntil(timeoutMillis = 10_000) {
-            compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
-        }
-        compose.waitForIdle()
-    }
+class ScreenshotTest : ScreenshotHarness() {
 
     private val ignore: () -> Unit = {}
     private val ignore1: (String) -> Unit = {}
@@ -123,6 +99,7 @@ class ScreenshotTest {
     @Test
     fun products() {
         show { ProductsScreen(ignore1, ignore, ignore1) }
+        awaitText("TankSeal")
         capture("products")
     }
 
@@ -130,6 +107,7 @@ class ScreenshotTest {
     fun group() {
         val viewModel = GroupViewModel(SavedStateHandle(mapOf("slug" to "solvent-cements")), app.container)
         show { GroupScreen(ignore, ignore1, ignore, viewModel) }
+        awaitText("Purple Primer")
         capture("group_solvent_cements")
     }
 
@@ -139,7 +117,10 @@ class ScreenshotTest {
         show { SearchScreen(ignore, ignore1, ignore2, viewModel) }
         // The query is debounced on the main looper; advance it past the delay.
         ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
-        awaitText("CPVC")
+        awaitText("CPVC Medium Yellow 317")
+        // Submitting leaves the field, so no blinking cursor lands in the capture.
+        compose.onNode(hasSetTextAction()).performImeAction()
+        compose.waitForIdle()
         capture("search_cpvc")
     }
 
@@ -170,6 +151,7 @@ class ScreenshotTest {
     @Test
     fun downloads() {
         show { DownloadsScreen(ignore1) }
+        awaitText("Weldrite Product Catalogue 2025")
         capture("downloads")
     }
 
@@ -186,6 +168,7 @@ class ScreenshotTest {
     fun productInquiry() {
         val viewModel = InquiryViewModel(SavedStateHandle(mapOf("kind" to "PRODUCT", "productSlug" to "upvc-hd-clear-542")), app.container)
         show { InquiryScreen(ignore, viewModel) }
+        awaitText("UPVC Heavy Duty Clear 542")
         capture("inquiry_product")
     }
 
@@ -224,45 +207,61 @@ class ScreenshotTest {
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = RobolectricDeviceQualifiers.MediumTablet)
-class TabletScreenshotTest : ScreenshotTestBase()
+class TabletScreenshotTest : ScreenshotHarness() {
 
-/** Shares the phone suite's setup without re-running all of its tests on the tablet. */
-abstract class ScreenshotTestBase {
+    @Test
+    fun tabletShell() {
+        show { WeldriteApp(app.container, rememberNavController()) }
+        capture("tablet_home")
+    }
+
+    @Test
+    fun tabletProduct() {
+        val viewModel = ProductDetailViewModel(SavedStateHandle(mapOf("slug" to "cpvc-hd-yellow-956")), app.container)
+        show { ProductDetailScreen({}, {}, { _, _ -> }, {}, {}, {}, viewModel) }
+        awaitText("Highlights")
+        capture("tablet_product")
+    }
+
+    @Test
+    fun tabletProducts() {
+        show { ProductsScreen({}, {}, {}) }
+        awaitText("TankSeal")
+        capture("tablet_products")
+    }
+}
+
+/** Shared setup: a hermetic image loader, the seeded catalogue and capture helpers. */
+@OptIn(DelicateCoilApi::class)
+abstract class ScreenshotHarness {
+
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private val app: WeldriteApplication get() = ApplicationProvider.getApplicationContext()
+    protected val app: WeldriteApplication get() = ApplicationProvider.getApplicationContext()
 
     @Before
     fun setUp() {
+        // Hermetic, synchronous images: bundled assets load at once and nothing hits the network
+        // (remote photos fall back to their bundled placeholder, as they do offline).
         SingletonImageLoader.setUnsafe(
             ImageLoader.Builder(app).coroutineContext(Dispatchers.Unconfined).serviceLoaderEnabled(false).build(),
         )
         runBlocking { app.container.catalog.ensureSeeded() }
     }
 
-    @Test
-    fun tabletShell() {
-        compose.setContent { WeldriteTheme(ThemeMode.LIGHT) { WeldriteApp(app.container, rememberNavController()) } }
+    protected fun show(dark: Boolean = false, content: @Composable () -> Unit) {
+        compose.setContent { WeldriteTheme(if (dark) ThemeMode.DARK else ThemeMode.LIGHT, content) }
         compose.waitForIdle()
-        compose.onRoot().captureRoboImage("src/test/screenshots/tablet_home.png")
     }
 
-    @Test
-    fun tabletProduct() {
-        val viewModel = ProductDetailViewModel(SavedStateHandle(mapOf("slug" to "cpvc-hd-yellow-956")), app.container)
-        compose.setContent { WeldriteTheme(ThemeMode.LIGHT) { ProductDetailScreen({}, {}, { _, _ -> }, {}, {}, {}, viewModel) } }
+    protected fun capture(name: String) = compose.onRoot().captureRoboImage("src/test/screenshots/$name.png")
+
+    /** Waits for text that only appears once a screen's data has loaded. */
+    protected fun awaitText(text: String) {
         compose.waitUntil(timeoutMillis = 10_000) {
-            compose.onAllNodesWithText("Highlights").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
         }
         compose.waitForIdle()
-        compose.onRoot().captureRoboImage("src/test/screenshots/tablet_product.png")
-    }
-
-    @Test
-    fun tabletProducts() {
-        compose.setContent { WeldriteTheme(ThemeMode.LIGHT) { ProductsScreen({}, {}, {}) } }
-        compose.waitForIdle()
-        compose.onRoot().captureRoboImage("src/test/screenshots/tablet_products.png")
     }
 }

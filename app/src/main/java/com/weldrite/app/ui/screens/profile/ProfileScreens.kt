@@ -1,10 +1,8 @@
 package com.weldrite.app.ui.screens.profile
 
 import android.Manifest
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import android.provider.Settings
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -65,6 +63,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -325,9 +324,7 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = viewModel(
         viewModel.setNotifications(granted)
         if (!granted) {
             // Permanently refused: the system settings page is the only way back.
-            context.startActivity(
-                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
-            )
+            ExternalActions.openNotificationSettings(context)
         }
     }
     val onNotifications: (Boolean) -> Unit = { enabled ->
@@ -386,7 +383,7 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = viewModel(
                 Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth()) {
                     ListItem(
                         supportingContent = {
-                            Text(stringResource(R.string.settings_brochures_body, downloaded.size, Formatter.formatShortFileSize(context, downloaded.sumOf { it.length() })))
+                            Text(pluralStringResource(R.plurals.settings_brochures_body, downloaded.size, downloaded.size, Formatter.formatShortFileSize(context, downloaded.sumOf { it.length() })))
                         },
                         trailingContent = {
                             TextButton(onClick = viewModel::deleteBrochures, enabled = downloaded.isNotEmpty()) { Text(stringResource(R.string.action_delete)) }

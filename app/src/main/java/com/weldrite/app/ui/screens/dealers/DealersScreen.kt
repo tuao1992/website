@@ -36,6 +36,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -130,7 +131,7 @@ fun DealersScreen(onDistributor: () -> Unit, viewModel: DealersViewModel = viewM
                 item {
                     Text(
                         if (state.matches.isEmpty()) stringResource(R.string.dealers_none_listed, search.place)
-                        else stringResource(R.string.dealers_results, state.matches.size, search.place),
+                        else pluralStringResource(R.plurals.dealers_results, state.matches.size, state.matches.size, search.place),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().semantics { heading() },
                     )

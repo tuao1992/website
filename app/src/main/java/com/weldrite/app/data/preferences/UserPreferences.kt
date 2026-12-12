@@ -39,9 +39,9 @@ data class CatalogFreshness(val updatedAtMillis: Long, val fromLiveSite: Boolean
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "weldrite_preferences")
 
-class UserPreferences(context: Context) {
+class UserPreferences(private val store: DataStore<Preferences>) {
 
-    private val store = context.applicationContext.dataStore
+    constructor(context: Context) : this(context.applicationContext.dataStore)
 
     val settings: Flow<AppSettings> = store.data.map { p ->
         AppSettings(

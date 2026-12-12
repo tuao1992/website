@@ -4,6 +4,8 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import java.io.File
@@ -57,6 +59,16 @@ object ExternalActions {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         return launch(context, Intent.createChooser(send, title))
+    }
+
+    /** The system page for this app's notifications (app info on Android 7.x). */
+    fun openNotificationSettings(context: Context): Boolean {
+        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        } else {
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+        }
+        return launch(context, intent)
     }
 
     private fun contentUri(context: Context, file: File): Uri =

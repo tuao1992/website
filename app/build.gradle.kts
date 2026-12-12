@@ -64,6 +64,19 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // java.time (catalogue timestamps, brochure dates) on Android 7.x.
+        isCoreLibraryDesugaringEnabled = true
+    }
+
+    lint {
+        // Dependency upgrades are made deliberately and re-verified with the screenshot tests,
+        // so lint's "newer version available" checks are off. List them with -PversionChecks.
+        if (!providers.gradleProperty("versionChecks").isPresent) {
+            disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
+        }
+        // targetSdk 36 is the Google Play requirement until 31 Aug 2027. Raise it after checking
+        // the app on Android 17 (see BUILD_INSTRUCTIONS.md).
+        disable += "OldTargetApi"
     }
 
     buildFeatures {
@@ -97,6 +110,7 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(project(":content"))
 
     implementation(libs.androidx.core.ktx)
@@ -147,6 +161,7 @@ dependencies {
     testImplementation(libs.androidx.room.testing)
     testImplementation(libs.androidx.paging.testing)
     testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.okhttp.tls)
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

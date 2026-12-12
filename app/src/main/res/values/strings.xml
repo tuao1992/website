@@ -113,7 +113,6 @@
     <!-- Dealers -->
     <string name="dealers_title">Find a dealer</string>
     <string name="dealers_intro">Choose your state and city. Weldrite products are available across India through our distributor network.</string>
-    <string name="dealers_results">%1$d listed for %2$s</string>
     <string name="dealers_none_listed">No dealer listed for %1$s yet</string>
     <string name="dealers_ask_title">Ask for your nearest dealer</string>
     <string name="dealers_ask_body">Our team will put you in touch with the Weldrite dealer closest to you.</string>
@@ -217,7 +216,6 @@
     <string name="settings_refresh_action">Refresh now</string>
     <string name="settings_storage">Storage</string>
     <string name="settings_brochures">Downloaded brochures</string>
-    <string name="settings_brochures_body">%1$d files · %2$s</string>
     <string name="settings_image_cache">Image cache</string>
     <string name="settings_image_cache_body">Product photos saved for offline browsing.</string>
     <string name="settings_search_history">Search history</string>
@@ -226,4 +224,13 @@
     <string name="settings_version">Version</string>
     <string name="settings_licences">Open-source licences</string>
     <string name="licences_body">Weldrite uses open-source software: Kotlin, kotlinx.coroutines and kotlinx.serialization (JetBrains), AndroidX and Jetpack Compose (Google), Firebase Cloud Messaging (Google), OkHttp, Okio and Retrofit (Square) and Coil, all under the Apache License 2.0. The Outfit and DM Sans typefaces are used under the SIL Open Font License 1.1, reproduced below.</string>
+
+    <plurals name="dealers_results">
+        <item quantity="one">%1$d dealer listed for %2$s</item>
+        <item quantity="other">%1$d dealers listed for %2$s</item>
+    </plurals>
+    <plurals name="settings_brochures_body">
+        <item quantity="one">%1$d file · %2$s</item>
+        <item quantity="other">%1$d files · %2$s</item>
+    </plurals>
 </resources>

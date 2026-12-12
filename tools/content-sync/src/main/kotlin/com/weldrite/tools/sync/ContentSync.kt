@@ -60,7 +60,7 @@ class ContentSync(private val root: File, private val http: Http, private val lo
         val brochures = if (options.offline) keepKnownSizes(curated.brochures, previous) else checkBrochures(curated.brochures)
         val sameCatalogue = previous != null && previous.products == products && previous.categories == categories
         val next = SiteContent(
-            syncedAt = if (sameCatalogue) previous!!.syncedAt else Instant.now().truncatedTo(ChronoUnit.SECONDS).toString(),
+            syncedAt = if (sameCatalogue) previous.syncedAt else Instant.now().truncatedTo(ChronoUnit.SECONDS).toString(),
             company = curated.company,
             contact = curated.contact,
             heroSlides = curated.heroSlides,

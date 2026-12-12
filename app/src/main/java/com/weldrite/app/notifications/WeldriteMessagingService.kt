@@ -1,5 +1,6 @@
 package com.weldrite.app.notifications
 
+import android.annotation.SuppressLint
 import android.net.Uri
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
@@ -12,7 +13,11 @@ import kotlinx.coroutines.runBlocking
  * Receives Weldrite announcements (new launches, brochures, offers). Send a "link" data field
  * such as weldrite://product/<slug>, weldrite://group/<slug> or weldrite://downloads to open
  * that screen when the notification is tapped.
+ *
+ * Token changes arrive through [onRegistered], which replaced onNewToken in Firebase Messaging
+ * 26; lint's MissingFirebaseInstanceTokenRefresh check only knows the old callback.
  */
+@SuppressLint("MissingFirebaseInstanceTokenRefresh")
 class WeldriteMessagingService : FirebaseMessagingService() {
 
     private val preferences get() = (application as WeldriteApplication).container.preferences

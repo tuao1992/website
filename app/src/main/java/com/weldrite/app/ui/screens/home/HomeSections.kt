@@ -88,6 +88,7 @@ import com.weldrite.content.model.Product
 import com.weldrite.content.model.SiteContent
 import com.weldrite.content.model.Stat
 import kotlinx.coroutines.delay
+import java.time.OffsetDateTime
 import java.time.Year
 
 private val SectionPadding = PaddingValues(horizontal = 20.dp, vertical = 28.dp)
@@ -471,7 +472,7 @@ fun FooterSection(content: SiteContent, onAbout: () -> Unit, modifier: Modifier 
             Spacer(Modifier.height(18.dp))
             Box(Modifier.fillMaxWidth().height(1.dp).background(Brand.Cream.copy(alpha = 0.35f)))
             Text(
-                stringResource(R.string.footer_copyright, Year.now().value, content.company.legalName),
+                stringResource(R.string.footer_copyright, copyrightYear(content.syncedAt), content.company.legalName),
                 style = MaterialTheme.typography.bodySmall,
                 color = Brand.Cream,
                 modifier = Modifier.padding(top = 12.dp),
@@ -496,3 +497,7 @@ private fun FooterLink(icon: androidx.compose.ui.graphics.vector.ImageVector, te
         Text(text, style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.padding(start = 10.dp))
     }
 }
+
+/** The year the bundled content was published: right for a copyright notice, and clock-independent. */
+private fun copyrightYear(syncedAt: String): Int =
+    runCatching { OffsetDateTime.parse(syncedAt).year }.getOrElse { Year.now().value }
