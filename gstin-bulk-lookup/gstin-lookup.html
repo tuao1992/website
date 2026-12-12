@@ -621,12 +621,39 @@ function mapHeaders(headerRow) {
   }
   return map;
 }
+/* Real exports from Tally, Busy, SAP and friends usually carry a company name,
+   a report title and a date range above the actual header, and sometimes a
+   blank line too. So look for the header rather than assuming it is row 1:
+   take the best-matching row in the first stretch of the sheet. */
+const HEADER_SCAN_ROWS = 25;
+function findHeader(rows) {
+  let best = null;
+  const limit = Math.min(rows.length, HEADER_SCAN_ROWS);
+  for (let i = 0; i < limit; i++) {
+    const row = rows[i] || [];
+    const map = mapHeaders(row);
+    if (map.gstin === undefined) continue;
+    // A row that already holds a real GSTIN is data, not a header.
+    if (row.some(cell => validate(cell).valid)) continue;
+    const score = Object.keys(map).length;      // how many fields it explains
+    if (!best || score > best.score) best = { index: i, map, score };
+  }
+  return best;
+}
+
 const cellOf = (row, map, field) => {
   const i = map[field];
   if (i === undefined) return undefined;
   const v = String(row[i] == null ? "" : row[i]).trim();
   return isBlank(v) ? undefined : v;
 };
+
+/* Footer and section rows ("Grand Total", "Opening Balance", "Sub Total") are
+   everywhere in ERP exports and land in the GSTIN column. A GSTIN always starts
+   with two digits, so a cell with no digit at all was never an attempt at one:
+   ignore it silently instead of reporting it as a typo. Anything containing a
+   digit is still treated as an attempt and reported if it is wrong. */
+const isGstinAttempt = v => /\d/.test(String(v == null ? "" : v));
 
 /* Does this cell look like somebody tried to write a GSTIN? Deliberately loose
    so a 14- or 16-character typo is surfaced as invalid rather than ignored. */
@@ -638,17 +665,21 @@ const looksLikeGstin = v => {
 /* Pull the GSTINs to look up out of a spreadsheet. A column headed GSTIN wins;
    otherwise every cell is scanned. */
 function extractList(rows) {
-  const header = rows[0] || [];
-  const map = mapHeaders(header);
   const seen = new Set(), out = [];
   const push = v => {
-    if (v === undefined || isBlank(v)) return;
+    if (v === undefined || isBlank(v) || !isGstinAttempt(v)) return;
     const n = normalize(v);
     if (n && !seen.has(n)) { seen.add(n); out.push(n); }
   };
-  if (map.gstin !== undefined) {
-    for (const row of rows.slice(1)) push(cellOf(row, map, "gstin"));
-    return { gstins: out, how: `column “${String(header[map.gstin]).trim()}”`, scanned: rows.length - 1 };
+  const header = findHeader(rows);
+  if (header) {
+    for (const row of rows.slice(header.index + 1)) push(cellOf(row, header.map, "gstin"));
+    const label = String((rows[header.index] || [])[header.map.gstin] || "GSTIN").trim();
+    return {
+      gstins: out,
+      how: `column “${label}”` + (header.index ? ` (${header.index} title row(s) above it skipped)` : ""),
+      scanned: rows.length - header.index - 1
+    };
   }
   for (const row of rows) for (const cell of row) if (looksLikeGstin(cell)) push(cell);
   return { gstins: out, how: `a scan of ${rows.length} row(s)`, scanned: rows.length };
@@ -695,15 +726,19 @@ function rowToRecord(row, map, source) {
 
 /* Build reference rows from a parsed sheet. */
 function referenceFromRows(rows, source) {
-  const header = rows[0] || [];
-  const map = mapHeaders(header);
-  if (map.gstin === undefined)
-    throw new Error(`no GSTIN column found — expected a header like “GSTIN”, “GST No” or “ctin”, saw: ${header.slice(0, 10).join(", ") || "(empty)"}`);
+  const header = findHeader(rows);
+  if (!header) {
+    const looked = rows.slice(0, Math.min(rows.length, HEADER_SCAN_ROWS))
+      .map(r => (r || []).filter(c => String(c).trim()).slice(0, 8).join(", "))
+      .filter(Boolean).slice(0, 3).join("  /  ");
+    throw new Error(`no GSTIN column found in the first ${Math.min(rows.length, HEADER_SCAN_ROWS)} row(s) — ` +
+      `expected a header like “GSTIN”, “GST No” or “ctin”. Saw: ${looked || "(empty)"}`);
+  }
   const out = [];
-  for (const row of rows.slice(1)) {
-    const g = cellOf(row, map, "gstin");
-    if (!g) continue;
-    out.push({ gstin: normalize(g), record: rowToRecord(row, map, source) });
+  for (const row of rows.slice(header.index + 1)) {
+    const g = cellOf(row, header.map, "gstin");
+    if (!g || !isGstinAttempt(g)) continue;
+    out.push({ gstin: normalize(g), record: rowToRecord(row, header.map, source) });
   }
   return out;
 }
@@ -1571,6 +1606,235 @@ function render() { renderStats(); renderTable(); renderDrawer(); renderExport()
 
 refreshInputMeta();
 render();
+
+/* -------------------------------------------------------- 6. self-test ----
+   Open this file with #selftest on the end of the URL to run the checks below
+   against the real code and see a pass/fail report. It lives in the page on
+   purpose: there is no build step here, so this is the only way to verify a
+   change without installing anything.                                      */
+
+const TESTS = [];
+const test = (name, fn) => TESTS.push({ name, fn });
+function eq(actual, expected, what) {
+  const a = JSON.stringify(actual), b = JSON.stringify(expected);
+  if (a !== b) throw new Error(`${what || "value"}: expected ${b}, got ${a}`);
+}
+const ok = (cond, what) => { if (!cond) throw new Error(what || "expected truthy"); };
+
+/* Both fixtures are GSTINs published in GST documentation, so the check-digit
+   implementation is anchored to an outside source, not to itself. */
+const T_A = "27AAPFU0939F1ZV", T_B = "09AAACH7409R1ZZ";
+
+test("check digit matches published GSTINs", () => {
+  eq(checkDigit(T_A.slice(0, 14)), "V", "A");
+  eq(checkDigit(T_B.slice(0, 14)), "Z", "B");
+});
+
+test("validate accepts and decomposes a good GSTIN", () => {
+  const v = validate(T_A);
+  ok(v.valid, "should be valid");
+  eq(v.parts.stateName, "Maharashtra", "state");
+  eq(v.parts.pan, "AAPFU0939F", "pan");
+  eq(v.parts.entityType, "Firm / Partnership", "holder type");
+  eq(v.parts.regClass, "Regular registration", "class");
+});
+
+test("validate tolerates spacing and case", () => ok(validate(" 27-aapfu 0939f1zv ").valid));
+
+test("validate rejects a wrong check digit", () => {
+  const v = validate("27AAPFU0939F1ZA");
+  ok(!v.valid, "should be invalid");
+  ok(/check digit/.test(v.errors.join(" ")), "should say why");
+  eq(v.parts.pan, "AAPFU0939F", "still decodes what it can");
+});
+
+test("validate rejects bad length, layout and state code", () => {
+  ok(/15/.test(validate("27AAPFU0939F1Z").errors[0]), "length");
+  ok(/layout/.test(validate("2AAPFU00939F1ZV").errors[0]), "layout");
+  const base = "88" + T_A.slice(2, 14);
+  ok(/state\/UT code/.test(validate(base + checkDigit(base)).errors.join(" ")), "state code");
+});
+
+test("validate flags a special registration class but accepts it", () => {
+  const base = T_A.slice(0, 13) + "D";
+  const v = validate(base + checkDigit(base));
+  ok(v.valid, "TDS registration is valid");
+  ok(/TDS/.test(v.warnings.join(" ")), "warns about the class");
+});
+
+test("tokenize keeps malformed entries so they get reported", () =>
+  eq(tokenize(`${T_A}\nNOT-A-GSTIN, ${T_B}; ${T_A}`), [T_A, "NOTAGSTIN", T_B]));
+
+test("CSV splitting honours quotes and doubled quotes", () => {
+  const line = 'a,"b,c","say ""hi""",d';
+  eq(splitLine(line, ","), ["a", "b,c", 'say "hi"', "d"]);
+});
+
+test("delimiter detection picks tabs and semicolons", () => {
+  eq(readDelimited("a;b\n1;2")[0], ["a", "b"], "semicolon");
+  eq(readDelimited("a\tb\n1\t2")[0], ["a", "b"], "tab");
+});
+
+test("header is found under ERP title rows", () => {
+  const rows = [["Acme Pvt Ltd"], ["Vendor Master"], ["1-Apr-2025 to 31-Mar-2026"],
+                ["GSTIN", "Party Name", "City"], [T_A, "ACME", "Pune"]];
+  const h = findHeader(rows);
+  eq(h.index, 3, "header row");
+  eq(referenceFromRows(rows, "x")[0].record.legalName, "ACME", "name read");
+});
+
+test("a data row is never mistaken for a header", () => eq(findHeader([[T_A, "ACME", "Pune"]]), null));
+
+test("header detection prefers the row explaining most columns", () => {
+  const rows = [["GSTIN"], ["GSTIN", "Legal Name", "City", "State"], [T_A, "ACME", "Pune", "MH"]];
+  eq(findHeader(rows).index, 1, "richer header wins");
+});
+
+test("extractList uses a GSTIN column, else scans cells", () => {
+  eq(extractList([["Vendor", "GSTIN"], ["A", T_A], ["B", "27AAPFU0939F1Z"]]).gstins,
+     [T_A, "27AAPFU0939F1Z"], "column, malformed kept");
+  eq(extractList([["A", T_A, "9876543210"]]).gstins, [T_A], "cell scan");
+});
+
+test("footer rows are ignored, real typos are not", () => {
+  const rows = [["GSTIN", "Legal Name"], [T_A, "ACME"], ["Grand Total", ""], ["27AAPFU0939F1ZA", "TYPO"]];
+  const out = referenceFromRows(rows, "v.csv");
+  eq(out.map(e => e.gstin), [T_A, "27AAPFU0939F1ZA"], "total row dropped, typo kept");
+  eq(extractList([["GSTIN"], [T_A], ["Opening Balance"], ["Sub Total"]]).gstins, [T_A], "list side too");
+});
+
+test("blank placeholders are treated as missing, not as typos", () =>
+  eq(extractList([["GSTIN"], [T_A], ["N/A"], ["-"], [""]]).gstins, [T_A]));
+
+test("address is assembled from components", () => {
+  const rows = [["GSTIN", "Legal Name", "Street", "City", "State", "Pincode"],
+                [T_A, "ACME", "MG Road", "Pune", "Maharashtra", "411005"]];
+  eq(referenceFromRows(rows, "v.csv")[0].record.address.formatted, "MG Road, Pune, Maharashtra, 411005");
+});
+
+test("a free-text address column is used verbatim", () => {
+  const rows = [["GSTIN", "Address", "State", "Pincode"],
+                [T_A, "Plot 14, MG Road, Shivajinagar", "Maharashtra", "411005"]];
+  eq(referenceFromRows(rows, "v.csv")[0].record.address.formatted,
+     "Plot 14, MG Road, Shivajinagar, Maharashtra, 411005");
+});
+
+test("state and pincode are not repeated if the address already has them", () => {
+  const rows = [["GSTIN", "Address", "State", "Pincode"],
+                [T_A, "MG Road, Pune, Maharashtra 411005", "Maharashtra", "411005"]];
+  eq(referenceFromRows(rows, "v.csv")[0].record.address.formatted, "MG Road, Pune, Maharashtra 411005");
+});
+
+test("GSTR-2B JSON from the portal is understood", () => {
+  const json = JSON.stringify({ data: { docdata: { b2b: [
+    { ctin: T_A, trdnm: "ACME" }, { ctin: T_B, trdnm: "BETA" }] } } });
+  const out = referenceFromJson(json, "gstr2b.json");
+  eq(out.map(e => e.gstin), [T_A, T_B], "gstins");
+  eq(out[0].record.legalName, "ACME", "trade name used");
+});
+
+test("our own JSON export reloads as reference data", () => {
+  const json = JSON.stringify({ results: [
+    { gstin: T_A, record: { legalName: "ACME", address: { formatted: "MG Road, Pune" } } }] });
+  const out = referenceFromJson(json, "export.json");
+  eq(out[0].record.legalName, "ACME", "name");
+  eq(out[0].record.verifiedBy, "dataset", "re-tagged as reference data");
+});
+
+test("a plain array of objects is understood", () =>
+  eq(referenceFromJson(JSON.stringify([{ gstin: T_A, name: "ACME", city: "Pune" }]), "a.json")[0].record.legalName, "ACME"));
+
+test("unrecognised JSON is refused with an explanation", () => {
+  let threw = null;
+  try { referenceFromJson('{"nope":1}', "x.json"); } catch (e) { threw = e.message; }
+  ok(threw && /unrecognised JSON/i.test(threw), "should explain");
+});
+
+test("a typo in the reference file never answers a lookup", () => {
+  reference.clear();
+  reference.add([
+    { gstin: T_A, record: { legalName: "GOOD" } },
+    { gstin: "27AAPFU0939F1ZA", record: { legalName: "TYPO" } }], "ref.csv");
+  eq(reference.size, 1, "only the valid one indexed");
+  eq(reference.skipped, 1, "the typo is counted");
+});
+
+test("resolve: found, derived and invalid", async () => {
+  reference.clear();
+  reference.add([{ gstin: T_A, record: { legalName: "ACME", address: { formatted: "Pune" } } }], "ref.csv");
+  eq((await resolve(T_A, null)).status, "found", "in reference");
+  eq((await resolve("27AAPFU0939F1ZA", null)).status, "invalid", "bad check digit");
+  const d = await resolve(T_B, null);
+  eq(d.status, "derived", "not in reference");
+  eq(d.record.legalName, null, "never invents a name");
+  eq(d.record.address.formatted, null, "never invents an address");
+  eq(d.derived.stateName, "Uttar Pradesh", "still decodes the state");
+});
+
+test("resolve: same PAN lends a name but never an address", async () => {
+  reference.clear();
+  reference.add([{ gstin: T_A, record: { legalName: "ACME", address: { formatted: "Pune" } } }], "ref.csv");
+  const sibling = "29AAPFU0939F1Z" + checkDigit("29AAPFU0939F1Z");
+  const r = await resolve(sibling, null);
+  eq(r.status, "derived", "partial, not found");
+  eq(r.record.legalName, "ACME", "name carried across");
+  eq(r.record.address.formatted, null, "address not claimed");
+  ok(r.message.indexOf(T_A) >= 0, "names the source registration");
+});
+
+test("CRC32 matches the standard check value", () =>
+  eq(crc32(new TextEncoder().encode("123456789")), 0xCBF43926));
+
+test("CSV export keeps failed rows and defuses formula injection", () => {
+  const rows = [
+    { input: T_A, gstin: T_A, status: "found", record: { legalName: "=cmd|calc", address: {} }, derived: validate(T_A).parts, message: null, code: null },
+    { input: "BAD", gstin: "BAD", status: "invalid", record: null, derived: null, message: "11 characters", code: "INVALID_FORMAT" }
+  ];
+  const csv = toCsv(rows);
+  ok(csv.indexOf("Invalid GSTIN") > 0, "failed row present");
+  ok(csv.indexOf("'=cmd|calc") > 0, "formula neutralised");
+  ok(csv.charCodeAt(0) === 0xFEFF, "BOM for Excel");
+});
+
+test("the .xlsx we write is one we can read back", async () => {
+  const rows = [{ input: T_A, gstin: T_A, status: "found",
+    record: { legalName: "ACME & SONS <Pvt> Ö", address: { formatted: "MG Road, Pune" } },
+    derived: validate(T_A).parts, message: null, code: null }];
+  const blob = toXlsx(rows, summarise(rows));
+  const sheets = await readXlsx(await blob.arrayBuffer());
+  eq(sheets.length, 2, "results + summary");
+  eq(sheets[0].rows[0][0], "Input", "header");
+  eq(sheets[0].rows[1][1], T_A, "gstin cell");
+  eq(sheets[0].rows[1][3], "ACME & SONS <Pvt> Ö", "XML-escaped and non-ASCII text survives");
+});
+
+test("Excel date serials are converted, not shown as numbers", () =>
+  eq(excelSerialToDate(42917), "01/07/2017"));
+
+async function runSelfTest() {
+  document.body.innerHTML = '<main style="display:block;max-width:900px"><section class="panel"><h2>Self-test</h2><div class="body"><div id="tr"></div></div></section></main>';
+  const out = [];
+  let passed = 0;
+  for (const t of TESTS) {
+    try {
+      await t.fn();
+      passed++;
+      out.push(`<div style="padding:4px 0"><span class="badge ok">pass</span> ${esc(t.name)}</div>`);
+    } catch (e) {
+      out.push(`<div style="padding:4px 0"><span class="badge bad">FAIL</span> ${esc(t.name)}<div style="color:var(--bad);font-size:12.5px;margin-left:46px">${esc(e.message)}</div></div>`);
+    }
+  }
+  const allPassed = passed === TESTS.length;
+  document.getElementById("tr").innerHTML =
+    `<div class="note ${allPassed ? "ok" : "bad"}"><span class="ic">${allPassed ? "✓" : "!"}</span><span><strong>${passed} of ${TESTS.length} checks passed</strong>${allPassed ? "The page is behaving as intended." : "Something above is broken."}</span></div>` + out.join("");
+  document.title = `${allPassed ? "PASS" : "FAIL"} ${passed}/${TESTS.length} GSTIN self-test`;
+  window.__selfTest = { passed, total: TESTS.length };
+  // Reference data was swapped about by the tests; leave nothing behind.
+  reference.clear();
+}
+
+if (location.hash === "#selftest") runSelfTest();
+
 </script>
 </body>
 </html>

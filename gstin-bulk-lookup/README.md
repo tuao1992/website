@@ -51,8 +51,11 @@ Almost every business already holds GSTIN → name → address mappings:
 Drop any of those on the **Reference data** box. Columns are detected
 automatically — `GSTIN` / `GST No` / `ctin`, `Legal Name` / `Party Name` / `lgnm`,
 a single `Address` column or separate `City` / `State` / `Pincode`, and so on — so
-an untouched ERP export usually just works. CSV, TSV, XLSX and JSON are all read
-**inside the page**; nothing is uploaded. Add several files; later ones win.
+an untouched ERP export usually just works. Tally, Busy and SAP exports normally
+put the company name, a report title and a date range *above* the real header
+row, so the header is searched for rather than assumed to be row 1. CSV, TSV,
+XLSX and JSON are all read **inside the page**; nothing is uploaded. Add several
+files; later ones win.
 
 Two details worth knowing:
 
@@ -132,12 +135,29 @@ switch on yourself.
 | `samples/vendor-master.xlsx` | A vendor master with names and addresses. Drop it on box 2. |
 | `samples/reference-example.csv` | The same thing as CSV. |
 | `samples/gstr2b-sample.json` | A GSTR-2B file shaped exactly as the GST portal exports it. |
+| `samples/tally-style-export.csv` | An export with a company name, report title and date range above the header — the shape Tally and Busy actually produce. |
 
 Business names in the sample files are invented placeholders marked
 `(SAMPLE DATA)` on structurally valid GSTINs. They exercise the tool; they do not
 describe any real business.
 
 ---
+
+## Checking it still works
+
+There is no build step and no test runner to install. Instead the page carries
+its own checks: open it with **`#selftest`** on the end of the address
+(`.../gstin-lookup.html#selftest`) and it runs 29 assertions against the real
+code and reports pass/fail.
+
+They cover the check-digit algorithm (anchored to GSTINs published in GST
+documentation, not to itself), validation and decoding, CSV quoting and
+delimiter detection, header detection under title rows, every accepted
+reference format, same-PAN inference, the guarantee that a typo in a reference
+file can never answer a lookup, CSV formula-injection escaping, and an
+`.xlsx` written and then read back with its non-ASCII text intact.
+
+Run it after any edit to the file.
 
 ## Notes
 
