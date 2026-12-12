@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 7-11: back up settings and the saved profile only; caches and PDFs are re-downloadable. -->
+<full-backup-content>
+    <include domain="file" path="datastore/" />
+</full-backup-content>

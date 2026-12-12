@@ -1,0 +1,2004 @@
+{
+  "schemaVersion": 1,
+  "syncedAt": "2026-12-12T08:13:25Z",
+  "company": {
+    "brand": "Weldrite",
+    "legalName": "Sindhucon Products & Services Pvt. Ltd.",
+    "foundedYear": 2007,
+    "tagline": "Weldrite Solvent Cement – Your Trusted Bonding Partner",
+    "headline": "Strong & Reliable Solvent Cement",
+    "welcome": "Welcome to Weldrite Solvent Cement, where quality meets innovation in every application. Our industry-leading solvent cement is engineered to provide reliable, long-lasting bonds for a wide range of construction and industrial applications.",
+    "highlights": [
+      "Solvent Cements & Primers",
+      "Ball Valve",
+      "Teflon Tape",
+      "Adhesives & Instant Glue",
+      "Waterproofing Solutions"
+    ],
+    "aboutEyebrow": "We specialize in premium chemical solutions",
+    "aboutHeadline": "Ensuring Strength & Quality from Production to Performance",
+    "about": "Weldrite is a brand of Sindhucon Products & Services Pvt. Ltd., an ISO-certified company since 2007. The products are manufactured in Navi Mumbai, Maharashtra, in collaboration with Bluestream, USA. Our products are available across the country. Weldrite has a large range of quality chemicals & products used in construction & repair. These include solvent cement, Ball valve, Teflon tape, Epoxy Adhesives, Waterproofing chemicals, etc. Weldrite also has a variety of Cyanoacrylate adhesives & other Industrial & Rust cleaning and protection products.",
+    "footerAbout": "Weldrite offers a large range of products. With our high quality and attractive packaging you will increase sales & profit.",
+    "stats": [
+      {
+        "value": "17+",
+        "label": "Years in business"
+      },
+      {
+        "value": "200+",
+        "label": "Distributors"
+      },
+      {
+        "value": "Pan India",
+        "label": "Presence"
+      },
+      {
+        "value": "ISO",
+        "label": "Certified since 2007"
+      }
+    ],
+    "pillars": [
+      {
+        "title": "International Quality",
+        "points": [
+          "Comparable to International Brands.",
+          "Meet all relevant ASTM & ANSI Standards.",
+          "ISO Certified.",
+          "Each batch is tested & test reports are available."
+        ]
+      },
+      {
+        "title": "Excellent Service",
+        "points": [
+          "Dedicated customer service executives that attend all your needs & queries.",
+          "Strong Tech Support.",
+          "Specially Coated Cans - No Rusting.",
+          "Strong 7 Ply Outer Cartons - No Damage."
+        ]
+      },
+      {
+        "title": "Fast & Accurate Deliveries",
+        "points": [
+          "The Products are typically shipped within 2 days of your order.",
+          "One Stop Solution for all your Requirements.",
+          "Real-time order tracking for complete transparency."
+        ]
+      }
+    ],
+    "reasons": [
+      "High-performance solvent cement for leak-proof bonding",
+      "Trusted by professionals for industrial & domestic use",
+      "Advanced formulation for durability & chemical resistance",
+      "Easy application with quick setting time",
+      "Compliant with international quality standards",
+      "Dedicated customer support & expert guidance"
+    ],
+    "leadRoles": [
+      "Seller",
+      "Distributor",
+      "Vendor",
+      "Supplier"
+    ],
+    "social": [
+      {
+        "network": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/weldritescps"
+      },
+      {
+        "network": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/weldrite.india/"
+      },
+      {
+        "network": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/company/sindhucon-products-services-pvt-ltd/"
+      }
+    ],
+    "privacyPolicyUrl": "https://weldrite.in/privacy-policy/"
+  },
+  "contact": {
+    "phone": "+917498911130",
+    "phoneDisplay": "(+91) 7498911130",
+    "whatsapp": "917498911130",
+    "whatsappGreeting": "Hello Weldrite\nLike to know more information about Weldrite, https://weldrite.in/",
+    "email": "info@sindhucon.com",
+    "hours": "24/7",
+    "addressLines": [
+      "Tulsi Darpan, 302, Plot No-158",
+      "Sector 28, Vashi",
+      "Navi Mumbai, Maharashtra 400703"
+    ],
+    "city": "Navi Mumbai",
+    "state": "Maharashtra",
+    "pincode": "400703",
+    "latitude": 19.091582,
+    "longitude": 73.004955,
+    "mapsUrl": "https://maps.app.goo.gl/qxnrUXUE1UETioyD8",
+    "website": "https://weldrite.in"
+  },
+  "heroSlides": [
+    {
+      "image": "images/hero/all-products.jpg",
+      "title": "Weldrite product range",
+      "subtitle": "Certified to NSF/ANSI 14 · ISO 9001:2015 · ASTM · Lo-VOC"
+    },
+    {
+      "image": "images/hero/cpvc.jpg",
+      "title": "CPVC Solvent Cement",
+      "subtitle": "For CPVC pipe & fitting systems",
+      "groupSlug": "solvent-cements",
+      "categorySlug": "cpvc"
+    },
+    {
+      "image": "images/hero/upvc.jpg",
+      "title": "UPVC Solvent Cement",
+      "subtitle": "For UPVC pipes & fitting systems",
+      "groupSlug": "solvent-cements",
+      "categorySlug": "upvc"
+    },
+    {
+      "image": "images/hero/pvc.jpg",
+      "title": "PVC Solvent Cement",
+      "subtitle": "For PVC pipe & fitting systems",
+      "groupSlug": "solvent-cements",
+      "categorySlug": "pvc"
+    },
+    {
+      "image": "images/hero/teflon.jpg",
+      "title": "Teflon Tape",
+      "subtitle": "PTFE thread seal tape",
+      "groupSlug": "teflon-tape"
+    },
+    {
+      "image": "images/hero/epoxy.jpg",
+      "title": "Advanced Clear Epoxy Adhesive",
+      "subtitle": "Multi-purpose epoxy adhesive",
+      "groupSlug": "adhesives-instant-glue",
+      "categorySlug": "adhesives"
+    }
+  ],
+  "groups": [
+    {
+      "slug": "solvent-cements",
+      "name": "Solvent Cements",
+      "description": "CPVC, UPVC, PVC and ABS solvent cements and primers for strong, leak-proof pipe joints.",
+      "categorySlugs": [
+        "cpvc",
+        "upvc",
+        "pvc",
+        "abs",
+        "primer"
+      ],
+      "image": "images/groups/solvent-cements.jpg",
+      "webUrl": "https://weldrite.in/solvent-cements/"
+    },
+    {
+      "slug": "ball-valve",
+      "name": "Ball Valve",
+      "description": "UPVC and CPVC ball valves for dependable flow control.",
+      "categorySlugs": [
+        "ball-valve"
+      ],
+      "image": "images/groups/ball-valve.jpg",
+      "webUrl": "https://weldrite.in/ball-valve/"
+    },
+    {
+      "slug": "teflon-tape",
+      "name": "Teflon Tape",
+      "description": "100% PTFE thread seal tape in every common size.",
+      "categorySlugs": [
+        "teflon-tape"
+      ],
+      "image": "images/groups/teflon-tape.jpg",
+      "webUrl": "https://weldrite.in/teflon-tape/"
+    },
+    {
+      "slug": "adhesives-instant-glue",
+      "name": "Adhesives & Instant Glue",
+      "description": "Epoxy adhesives, instant glues, sealants and rubber lubricant.",
+      "categorySlugs": [
+        "adhesives",
+        "rubber-lubricant"
+      ],
+      "image": "images/groups/adhesives.jpg",
+      "webUrl": "https://weldrite.in/adhesives-instant-glue/"
+    },
+    {
+      "slug": "cleaner",
+      "name": "Cleaner",
+      "description": "Heavy-duty cleaners for drains, taps, metal and tiles.",
+      "categorySlugs": [
+        "cleaner"
+      ],
+      "image": "images/groups/cleaner.jpg",
+      "webUrl": "https://weldrite.in/cleaner/"
+    },
+    {
+      "slug": "waterproofing",
+      "name": "Waterproofing",
+      "description": "SBR latex and liquid waterproofing for repairs, terraces and wet areas.",
+      "categorySlugs": [
+        "waterproofing"
+      ],
+      "image": "images/groups/waterproofing.jpg",
+      "webUrl": "https://weldrite.in/waterproofing/"
+    }
+  ],
+  "applications": {
+    "cpvc": [
+      "Hot and cold water plumbing with CPVC pipes and fittings",
+      "Potable water lines up to 82 °C (180 °F)",
+      "Joints up to 12″ (300 mm) with the heavy-duty grades"
+    ],
+    "upvc": [
+      "Cold-water plumbing and pressure piping in UPVC",
+      "SCH 40 and SCH 80 UPVC pipes and fittings",
+      "Joints up to 12″ (300 mm) with the extra heavy-duty grades"
+    ],
+    "pvc": [
+      "Agricultural and irrigation pipelines",
+      "Drain, waste and vent (DWV) pipes",
+      "Conduit pipes and low-pressure lines"
+    ],
+    "abs": [
+      "ABS pipe and fitting joints up to 6″ (150 mm)"
+    ],
+    "primer": [
+      "Priming pipe and fitting surfaces before solvent cementing",
+      "High-strength industrial joints"
+    ],
+    "ball-valve": [
+      "Flow control in UPVC and CPVC plumbing lines",
+      "Sizes from 1/2″ to 2″"
+    ],
+    "teflon-tape": [
+      "Sealing threaded pipe joints and fittings",
+      "100% PTFE thread seal tape for plumbing work"
+    ],
+    "adhesives": [
+      "Bonding glass, metal, ceramics, marble, granite, leather, wood and rubber",
+      "Instant repairs with cyanoacrylate glues",
+      "Sealing leaks in plastic and metal water tanks",
+      "Removing solvent-cement and adhesive marks"
+    ],
+    "rubber-lubricant": [
+      "Push-fit jointing of PVC soil, waste and rain-water (SWR) drainage fittings"
+    ],
+    "cleaner": [
+      "Opening blocked drain pipes",
+      "Cleaning taps, brass, copper, chrome and CP fittings",
+      "Removing stubborn stains from tiles"
+    ],
+    "waterproofing": [
+      "Repairing concrete floors, columns, beams and slabs",
+      "Waterproofing toilets, bathrooms and small terraces",
+      "Bonding new concrete and plaster to old"
+    ]
+  },
+  "categories": [
+    {
+      "id": 46,
+      "slug": "abs",
+      "name": "ABS",
+      "productCount": 1
+    },
+    {
+      "id": 49,
+      "slug": "adhesives",
+      "name": "Adhesives",
+      "productCount": 6
+    },
+    {
+      "id": 47,
+      "slug": "ball-valve",
+      "name": "Ball Valve",
+      "productCount": 3
+    },
+    {
+      "id": 51,
+      "slug": "cleaner",
+      "name": "Cleaner",
+      "productCount": 3
+    },
+    {
+      "id": 43,
+      "slug": "cpvc",
+      "name": "CPVC",
+      "productCount": 5
+    },
+    {
+      "id": 52,
+      "slug": "primer",
+      "name": "Primer",
+      "productCount": 1
+    },
+    {
+      "id": 45,
+      "slug": "pvc",
+      "name": "PVC",
+      "productCount": 1
+    },
+    {
+      "id": 50,
+      "slug": "rubber-lubricant",
+      "name": "Rubber Lubricant",
+      "productCount": 1
+    },
+    {
+      "id": 48,
+      "slug": "teflon-tape",
+      "name": "Teflon Tape",
+      "productCount": 6
+    },
+    {
+      "id": 44,
+      "slug": "upvc",
+      "name": "UPVC",
+      "productCount": 7
+    },
+    {
+      "id": 53,
+      "slug": "waterproofing",
+      "name": "Waterproofing",
+      "productCount": 3
+    }
+  ],
+  "products": [
+    {
+      "id": 3754,
+      "slug": "tankseal",
+      "name": "TankSeal",
+      "categorySlug": "adhesives",
+      "categoryName": "Adhesives",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-04-at-12.36.14-PM-1.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-04-at-12.36.14-PM-1-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/tankseal/",
+      "summary": "Use for repairing any leak in plastic & metal water tank & coolers.\nEnsure the tank is empty.\nDry the crack.\nClean the surface with a cloth to remove dirt and dust.\nRoughen the surface with sandpaper (150 no).\nMix Part A and Part B.\nApply the mixture generously over the crack; apply both inside & outside.\nApply within 10 minutes.\nWait 2–3 hours before use.",
+      "benefits": [
+        "Use for repairing any leak in plastic & metal water tank & coolers."
+      ],
+      "usage": [
+        "Ensure the tank is empty.",
+        "Dry the crack.",
+        "Clean the surface with a cloth to remove dirt and dust.",
+        "Roughen the surface with sandpaper (150 no).",
+        "Mix Part A and Part B.",
+        "Apply the mixture generously over the crack; apply both inside & outside.",
+        "Apply within 10 minutes.",
+        "Wait 2–3 hours before use."
+      ]
+    },
+    {
+      "id": 3743,
+      "slug": "adhesive-cleaner",
+      "name": "Adhesive Cleaner",
+      "categorySlug": "adhesives",
+      "categoryName": "Adhesives",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-04-at-12.36.14-PM.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-04-at-12.36.14-PM-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/adhesive-cleaner/",
+      "summary": "Weldrite Adhesive Cleaner is a specially formulated product developed to remove adhesive marks for CPVC, UPVC, PVC, ABS Solvent Cements.\nUse for Epoxy Adhesive and More.\nIt is safe and easy to use.\nIt acts quickly and efficiently.\nIt is transparent.",
+      "benefits": [
+        "Weldrite Adhesive Cleaner is a specially formulated product developed to remove adhesive marks for CPVC, UPVC, PVC, ABS Solvent Cements.",
+        "Use for Epoxy Adhesive and More.",
+        "It is safe and easy to use.",
+        "It acts quickly and efficiently.",
+        "It is transparent."
+      ]
+    },
+    {
+      "id": 3653,
+      "slug": "tile-cleaner",
+      "name": "Tile Cleaner",
+      "categorySlug": "cleaner",
+      "categoryName": "Cleaner",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2026/03/Tile-Cleaner-2026.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2026/03/Tile-Cleaner-2026-300x300.png",
+      "permalink": "https://weldrite.in/product/tile-cleaner/",
+      "summary": "Tile Cleaner Heavy Duty advanced formulation for rapid actions remove stubborn stains",
+      "benefits": [
+        "Tile Cleaner Heavy Duty advanced formulation for rapid actions remove stubborn stains"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "500 ml",
+            "1",
+            "72"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3550,
+      "slug": "sbr-latex-pro",
+      "name": "SBR LATEX PRO",
+      "categorySlug": "waterproofing",
+      "categoryName": "Waterproofing",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-13.02.05.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-13.02.05-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/sbr-latex-pro/",
+      "summary": "Highly potent and versatile SBR LATEX based liquid for high performance applications in waterproofing and repairs.\nUsed for repair of spelled concrete floors, columns, beams, chhajas, slab & waterproofing of toilets & bathrooms, small terraces, etc.",
+      "benefits": [
+        "Highly potent and versatile SBR LATEX based liquid for high performance applications in waterproofing and repairs.",
+        "Used for repair of spelled concrete floors, columns, beams, chhajas, slab & waterproofing of toilets & bathrooms, small terraces, etc."
+      ]
+    },
+    {
+      "id": 3478,
+      "slug": "wls-waterproofing-liquid-solution",
+      "name": "WLS – WATERPROOFING LIQUID SOLUTION",
+      "categorySlug": "waterproofing",
+      "categoryName": "Waterproofing",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-1.01.21-PM.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-1.01.21-PM-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/wls-waterproofing-liquid-solution/",
+      "summary": "It’s a styrene butadiene latex supplied as a ready to use bonding agent in liquid consistency.\nBonds strongly to old & new concrete and to plaster\nUsed for repair of spelled concrete floors, columns, beams, chhajas, slab & waterproofing of toilets & bathrooms, small terraces, etc",
+      "benefits": [
+        "It’s a styrene butadiene latex supplied as a ready to use bonding agent in liquid consistency.",
+        "Bonds strongly to old & new concrete and to plaster",
+        "Used for repair of spelled concrete floors, columns, beams, chhajas, slab & waterproofing of toilets & bathrooms, small terraces, etc"
+      ]
+    },
+    {
+      "id": 3476,
+      "slug": "sbr-latex-ar",
+      "name": "SBR LATEX AR",
+      "categorySlug": "waterproofing",
+      "categoryName": "Waterproofing",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-1.00.59-PM.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-1.00.59-PM-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/sbr-latex-ar/",
+      "summary": "It’s a styrene butadiene latex supplied as a ready to use bonding agent in liquid consistency.\nBonds strongly to old & new concrete and to plaster\nUsed for repair of spelled concrete floors, columns, beams, chhajas, slab & waterproofing of toilets & bathrooms, small terraces, etc",
+      "benefits": [
+        "It’s a styrene butadiene latex supplied as a ready to use bonding agent in liquid consistency.",
+        "Bonds strongly to old & new concrete and to plaster",
+        "Used for repair of spelled concrete floors, columns, beams, chhajas, slab & waterproofing of toilets & bathrooms, small terraces, etc"
+      ]
+    },
+    {
+      "id": 3474,
+      "slug": "purple-primer",
+      "name": "Purple Primer",
+      "categorySlug": "primer",
+      "categoryName": "Primer",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-12.48.27-PM.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-12.48.27-PM-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/purple-primer/",
+      "summary": "High Strength Industrial Usages",
+      "benefits": [
+        "High Strength Industrial Usages"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3472,
+      "slug": "abs-solvent-cement",
+      "name": "ABS Solvent Cement",
+      "categorySlug": "abs",
+      "categoryName": "ABS",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-12.47.08-PM.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-12.47.08-PM-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/abs-solvent-cement/",
+      "summary": "Medium Body, Fast Set\nUpto 6” (150mm) dia pipe",
+      "benefits": [
+        "Medium Body, Fast Set",
+        "Upto 6” (150mm) dia pipe"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3418,
+      "slug": "teflon-tape-12m-x-12-5mm",
+      "name": "Teflon Tape 12m x 12.5mm",
+      "categorySlug": "teflon-tape",
+      "categoryName": "Teflon Tape",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-21-at-10.48.04-AM-1.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-21-at-10.48.04-AM-1-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/teflon-tape-12m-x-12-5mm/",
+      "summary": "Teflon Tape 12m x 12.5mm x 6g (net teflon)\n100% PTFE",
+      "benefits": [
+        "Teflon Tape 12m x 12.5mm x 6g (net teflon)",
+        "100% PTFE"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "12m x 12.5mm",
+            "250",
+            "1000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3416,
+      "slug": "teflon-tape-8m-x-12mm",
+      "name": "Teflon Tape 8m x 12mm",
+      "categorySlug": "teflon-tape",
+      "categoryName": "Teflon Tape",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-21-at-10.48.04-AM.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-21-at-10.48.04-AM-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/teflon-tape-8m-x-12mm/",
+      "summary": "Teflon Tape 8m x 12mm x 4g (net teflon)\n100% PTFE",
+      "benefits": [
+        "Teflon Tape 8m x 12mm x 4g (net teflon)",
+        "100% PTFE"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "8m x 12mm",
+            "250",
+            "1000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3333,
+      "slug": "tap-cleaner",
+      "name": "Tap Cleaner",
+      "categorySlug": "cleaner",
+      "categoryName": "Cleaner",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/TAP-METAL-CLEANER-2.jpg-scaled.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/TAP-METAL-CLEANER-2.jpg-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/tap-cleaner/",
+      "summary": "Tap & Metal Cleaner Advanced Formula\nFor: Taps, Brass & Copper, Handles, Cooking Hobs\nChrome Cleaner, CP Fittings, Appliances",
+      "benefits": [
+        "Tap & Metal Cleaner Advanced Formula",
+        "For: Taps, Brass & Copper, Handles, Cooking Hobs",
+        "Chrome Cleaner, CP Fittings, Appliances"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "250 ml",
+            "24",
+            "72"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3331,
+      "slug": "drain-cleaner",
+      "name": "Drain Cleaner",
+      "categorySlug": "cleaner",
+      "categoryName": "Cleaner",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-07-at-3.03.37-PM.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-07-at-3.03.37-PM-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/drain-cleaner/",
+      "summary": "Super Strong Drain Cleaner\nCleans and Opens Blocked Drain Pipes\nNet Qty: 50g",
+      "benefits": [
+        "Super Strong Drain Cleaner",
+        "Cleans and Opens Blocked Drain Pipes",
+        "Net Qty: 50g"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "50 gm Pouch",
+            "50",
+            "500"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2940,
+      "slug": "epoxy-adhesive",
+      "name": "Epoxy Adhesive",
+      "categorySlug": "adhesives",
+      "categoryName": "Adhesives",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/Epoxy-advance-pro.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/Epoxy-advance-pro-300x300.png",
+      "permalink": "https://weldrite.in/product/epoxy-adhesive/",
+      "summary": "Clear transparent epoxy adhesive\nGood for bonding glass to other materials\nHigher bond strength\nBonds anything to anything, like metals, ceramics, marble, granite, leather, wood, and rubber.",
+      "benefits": [
+        "Clear transparent epoxy adhesive",
+        "Good for bonding glass to other materials",
+        "Higher bond strength",
+        "Bonds anything to anything, like metals, ceramics, marble, granite, leather, wood, and rubber."
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "36 gm (20R+16H) Tube",
+            "12",
+            "192"
+          ],
+          [
+            "90 gm (50R+40H) Tube",
+            "8",
+            "96"
+          ],
+          [
+            "36 gm (20R+16H)",
+            "",
+            "384"
+          ],
+          [
+            "90 gm (50R+40H)",
+            "8",
+            "96"
+          ],
+          [
+            "450 gm (250R+200H)",
+            "6",
+            "24"
+          ],
+          [
+            "900 gm (500R+400H)",
+            "4",
+            "16"
+          ],
+          [
+            "1.8 kg (1kg R+800gm H)",
+            "3",
+            "12"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2938,
+      "slug": "rubber-lubricant",
+      "name": "Rubber Lubricant",
+      "categorySlug": "rubber-lubricant",
+      "categoryName": "Rubber Lubricant",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/RUBER-LUBRICANT.jpg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/RUBER-LUBRICANT-300x300.jpg",
+      "permalink": "https://weldrite.in/product/rubber-lubricant/",
+      "summary": "For Simple, Quick, Watertight Jointing of Weldrite PVC Soil, Waste and Rain Water (SWR) Drainage Fitting",
+      "benefits": [
+        "For Simple, Quick, Watertight Jointing of Weldrite PVC Soil, Waste and Rain Water (SWR) Drainage Fitting"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "50 gm",
+            "60",
+            "240"
+          ],
+          [
+            "100 gm",
+            "48",
+            "192"
+          ],
+          [
+            "250 gm",
+            "24",
+            "96"
+          ],
+          [
+            "500 gm",
+            "12",
+            "48"
+          ],
+          [
+            "1000 gm",
+            "6",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2936,
+      "slug": "w501-instant-glue-cyanoacrylate-adhesive",
+      "name": "W501 Instant Glue Cyanoacrylate Adhesive",
+      "categorySlug": "adhesives",
+      "categoryName": "Adhesives",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/CYANO-501-scaled.jpg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/CYANO-501-scaled-300x300.jpg",
+      "permalink": "https://weldrite.in/product/w501-instant-glue-cyanoacrylate-adhesive/",
+      "summary": "W501 Instant Glue Cyanoacrylate Adhesive",
+      "benefits": [
+        "W501 Instant Glue Cyanoacrylate Adhesive"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "20 gm",
+            "32",
+            "256"
+          ],
+          [
+            "50 gm",
+            "12",
+            "96"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2934,
+      "slug": "801-gp-instant-glue-cyanoacrylate-adhesive",
+      "name": "801 GP Instant Glue Cyanoacrylate Adhesive",
+      "categorySlug": "adhesives",
+      "categoryName": "Adhesives",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/CYANO-801-scaled.jpg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/CYANO-801-scaled-300x300.jpg",
+      "permalink": "https://weldrite.in/product/801-gp-instant-glue-cyanoacrylate-adhesive/",
+      "summary": "801 GP Instant Glue Cyanoacrylate Adhesive",
+      "benefits": [
+        "801 GP Instant Glue Cyanoacrylate Adhesive"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "20 gm",
+            "32",
+            "256"
+          ],
+          [
+            "50 gm",
+            "12",
+            "96"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2932,
+      "slug": "superfast2min-multipurpose-adhesives",
+      "name": "Superfast2min Multipurpose Adhesives",
+      "categorySlug": "adhesives",
+      "categoryName": "Adhesives",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/superfast-40-gm.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/superfast-40-gm-300x300.png",
+      "permalink": "https://weldrite.in/product/superfast2min-multipurpose-adhesives/",
+      "summary": "Superfast2min Multipurpose Adhesives",
+      "benefits": [
+        "Superfast2min Multipurpose Adhesives"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "20 gm",
+            "32",
+            "256"
+          ],
+          [
+            "50 gm",
+            "12",
+            "96"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2930,
+      "slug": "teflon-tape-12m-x-12mm",
+      "name": "Teflon Tape 12m x 12mm",
+      "categorySlug": "teflon-tape",
+      "categoryName": "Teflon Tape",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/teflon-12m-x-12mm.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/teflon-12m-x-12mm-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/teflon-tape-12m-x-12mm/",
+      "summary": "Teflon Tape 12m x 12mm",
+      "benefits": [
+        "Teflon Tape 12m x 12mm"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "12m x 12mm",
+            "250",
+            "1000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2928,
+      "slug": "teflon-tape-10m-x-19mm",
+      "name": "Teflon Tape 10m x 19mm",
+      "categorySlug": "teflon-tape",
+      "categoryName": "Teflon Tape",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/teflon-10m-x-19mm-1.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/teflon-10m-x-19mm-1-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/teflon-tape-10m-x-19mm/",
+      "summary": "Teflon Tape 10m x 19mm",
+      "benefits": [
+        "Teflon Tape 10m x 19mm"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "10m x 19mm",
+            "250",
+            "1000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2926,
+      "slug": "teflon-tape-10m-x-12mm",
+      "name": "Teflon Tape 10m x 12mm",
+      "categorySlug": "teflon-tape",
+      "categoryName": "Teflon Tape",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/teflon-10m-x-12mm.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/teflon-10m-x-12mm-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/teflon-tape-10m-x-12mm/",
+      "summary": "Teflon Tape 10m x 12mm",
+      "benefits": [
+        "Teflon Tape 10m x 12mm"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "10m x 12mm",
+            "250",
+            "1000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2924,
+      "slug": "teflon-tape-5m-x-12mm",
+      "name": "Teflon Tape 5m x 12mm",
+      "categorySlug": "teflon-tape",
+      "categoryName": "Teflon Tape",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/teflon-5m-x-12mm.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/teflon-5m-x-12mm-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/teflon-tape-5m-x-12mm/",
+      "summary": "Teflon Tape 5m x 12mm",
+      "benefits": [
+        "Teflon Tape 5m x 12mm"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "5m x 12mm",
+            "300",
+            "1200"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2922,
+      "slug": "cpvc-ball-valve-single-union-long",
+      "name": "CPVC Ball Valve Single Union Long",
+      "categorySlug": "ball-valve",
+      "categoryName": "Ball Valve",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/CPVC-BALL-VALVE-SINGLE-UNION-LONG-1.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/CPVC-BALL-VALVE-SINGLE-UNION-LONG-1-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/cpvc-ball-valve-single-union-long/",
+      "summary": "CPVC Ball Valve Single Union Long",
+      "benefits": [
+        "CPVC Ball Valve Single Union Long"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "PKG PCS"
+        ],
+        "rows": [
+          [
+            "3/4″",
+            "100"
+          ],
+          [
+            "1″",
+            "100"
+          ],
+          [
+            "1 1/4″",
+            "100"
+          ],
+          [
+            "1 1/2″",
+            "48"
+          ],
+          [
+            "2″",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2920,
+      "slug": "upvc-long-handle-ball-valve",
+      "name": "UPVC Long Handle Ball Valve",
+      "categorySlug": "ball-valve",
+      "categoryName": "Ball Valve",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-long-handle-valve-1-1.jpg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-long-handle-valve-1-1-300x300.jpg",
+      "permalink": "https://weldrite.in/product/upvc-long-handle-ball-valve/",
+      "summary": "UPVC Long Handle Ball Valve",
+      "benefits": [
+        "UPVC Long Handle Ball Valve"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "PKG PCS"
+        ],
+        "rows": [
+          [
+            "1/2″",
+            "100"
+          ],
+          [
+            "3/4″",
+            "100"
+          ],
+          [
+            "1″",
+            "100"
+          ],
+          [
+            "1 1/4″",
+            "100"
+          ],
+          [
+            "1 1/2″",
+            "48"
+          ],
+          [
+            "2″",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2916,
+      "slug": "medium-abs-282",
+      "name": "UPVC Single Union Long Handle Ball Valve",
+      "categorySlug": "ball-valve",
+      "categoryName": "Ball Valve",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-single-union-long-handle-ball-valve-.jpg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-single-union-long-handle-ball-valve--300x300.jpg",
+      "permalink": "https://weldrite.in/product/medium-abs-282/",
+      "summary": "UPVC Single Union Long Handle Ball Valve",
+      "benefits": [
+        "UPVC Single Union Long Handle Ball Valve"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "PKG PCS"
+        ],
+        "rows": [
+          [
+            "1/2″",
+            "100"
+          ],
+          [
+            "3/4″",
+            "100"
+          ],
+          [
+            "1″",
+            "100"
+          ],
+          [
+            "1 1/4″",
+            "100"
+          ],
+          [
+            "1 1/2″",
+            "48"
+          ],
+          [
+            "2″",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2912,
+      "slug": "clear-pvc-122",
+      "name": "PVC High Pressure 132",
+      "categorySlug": "pvc",
+      "categoryName": "PVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2026-10-04-at-12.36.15-PM.jpeg",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2026-10-04-at-12.36.15-PM-300x300.jpeg",
+      "permalink": "https://weldrite.in/product/clear-pvc-122/",
+      "summary": "Medium Body\nUse for irrigation, Drain, Waste, Vent Pipe\nUse for conduit pipe\nFor low pressure usage",
+      "benefits": [
+        "Medium Body",
+        "Use for irrigation, Drain, Waste, Vent Pipe",
+        "Use for conduit pipe",
+        "For low pressure usage"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "30 ml Tube",
+            "24",
+            "384"
+          ],
+          [
+            "50 ml Tube",
+            "12",
+            "240"
+          ],
+          [
+            "100 ml Tube",
+            "12",
+            "120"
+          ],
+          [
+            "50 ml Tin",
+            "48",
+            "192"
+          ],
+          [
+            "100 ml Tin",
+            "24",
+            "192"
+          ],
+          [
+            "200 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "250 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "500 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "1000 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2902,
+      "slug": "upvc-medium-clear-432",
+      "name": "UPVC Medium Clear 432",
+      "categorySlug": "upvc",
+      "categoryName": "UPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/Untitled-design-3.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/Untitled-design-3-300x300.png",
+      "permalink": "https://weldrite.in/product/upvc-medium-clear-432/",
+      "summary": "Solvent Cement\nFor SCH 80 Pipe Upto 4″ & SCH 40 Pipe Upto 6″\nMeets ASTM D-2564\nMedium Bodied Clear, Fast Setting\nUPVC Plastic Pipe Solvent",
+      "benefits": [
+        "Solvent Cement",
+        "For SCH 80 Pipe Upto 4″ & SCH 40 Pipe Upto 6″",
+        "Meets ASTM D-2564",
+        "Medium Bodied Clear, Fast Setting",
+        "UPVC Plastic Pipe Solvent"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "59 ml",
+            "24",
+            "192"
+          ],
+          [
+            "118 ml",
+            "24",
+            "144"
+          ],
+          [
+            "237 ml",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2910,
+      "slug": "upvc-302-clear",
+      "name": "UPVC Clear 302",
+      "categorySlug": "upvc",
+      "categoryName": "UPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-302.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-302-300x300.png",
+      "permalink": "https://weldrite.in/product/upvc-302-clear/",
+      "summary": "UPVC Plastic Pipe Solvent\nFast Setting, One Step\nUpto 4″ Pipe, 2 Year Shelf Life\nMeets ASTM D-2564",
+      "benefits": [
+        "UPVC Plastic Pipe Solvent",
+        "Fast Setting, One Step",
+        "Upto 4″ Pipe, 2 Year Shelf Life",
+        "Meets ASTM D-2564"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "10 ml Tube",
+            "36",
+            "288"
+          ],
+          [
+            "25 ml Tube",
+            "24",
+            "192"
+          ],
+          [
+            "50 ml Tube",
+            "12",
+            "240"
+          ],
+          [
+            "50 ml Tin",
+            "48",
+            "192"
+          ],
+          [
+            "59 ml Tin",
+            "48",
+            "192"
+          ],
+          [
+            "100 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "200 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2900,
+      "slug": "upvc-medium-blue-424",
+      "name": "UPVC Medium Blue 424",
+      "categorySlug": "upvc",
+      "categoryName": "UPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-424.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-424-300x300.png",
+      "permalink": "https://weldrite.in/product/upvc-medium-blue-424/",
+      "summary": "Solvent Cement\nFor SCH 80 Pipe Upto 4″ & SCH 40 Pipe Upto 6″\nMeets ASTM D-2564\nMedium Bodied Blue, Fast Setting\nUPVC Plastic Pipe Solvent",
+      "benefits": [
+        "Solvent Cement",
+        "For SCH 80 Pipe Upto 4″ & SCH 40 Pipe Upto 6″",
+        "Meets ASTM D-2564",
+        "Medium Bodied Blue, Fast Setting",
+        "UPVC Plastic Pipe Solvent"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "50 ml Tin",
+            "48",
+            "192"
+          ],
+          [
+            "59 ml Tin",
+            "48",
+            "192"
+          ],
+          [
+            "100 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "200 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2895,
+      "slug": "upvc-hd-blue-534",
+      "name": "UPVC HD Blue 534",
+      "categorySlug": "upvc",
+      "categoryName": "UPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/UPVC-534-2.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/UPVC-534-2-300x300.png",
+      "permalink": "https://weldrite.in/product/upvc-hd-blue-534/",
+      "summary": "Solvent Cement\nFor Pipe Upto 6″ (150mm) Interference Fit\nMeets ASTM D-2564\nHeavy Duty, Fast Set",
+      "benefits": [
+        "Solvent Cement",
+        "For Pipe Upto 6″ (150mm) Interference Fit",
+        "Meets ASTM D-2564",
+        "Heavy Duty, Fast Set"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "10 ml Tube",
+            "36",
+            "288"
+          ],
+          [
+            "25 ml Tube",
+            "24",
+            "192"
+          ],
+          [
+            "50 ml Tube",
+            "12",
+            "240"
+          ],
+          [
+            "50 ml Tin",
+            "48",
+            "192"
+          ],
+          [
+            "59 ml Tin",
+            "48",
+            "192"
+          ],
+          [
+            "100 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "200 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2893,
+      "slug": "upvc-extra-hd-clear-902",
+      "name": "UPVC Extra HD Clear 902",
+      "categorySlug": "upvc",
+      "categoryName": "UPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-902.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-902-300x300.png",
+      "permalink": "https://weldrite.in/product/upvc-extra-hd-clear-902/",
+      "summary": "Solvent Cement Upto 12″\nFor Pipe Upto 12″ (300mm) Interference Fit\nMeets ASTM D-2564\nExtra Heavy Duty Clear, Medium Setting",
+      "benefits": [
+        "Solvent Cement Upto 12″",
+        "For Pipe Upto 12″ (300mm) Interference Fit",
+        "Meets ASTM D-2564",
+        "Extra Heavy Duty Clear, Medium Setting"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2891,
+      "slug": "upvc-hd-clear-542",
+      "name": "UPVC Heavy Duty Clear 542",
+      "categorySlug": "upvc",
+      "categoryName": "UPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-542.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-542-300x300.png",
+      "permalink": "https://weldrite.in/product/upvc-hd-clear-542/",
+      "summary": "Solvent Cement\nFor Pipe Upto 6″ (150mm) Interference Fit\nMeets ASTM D-2564\nHeavy Duty Clear, Fast Setting",
+      "benefits": [
+        "Solvent Cement",
+        "For Pipe Upto 6″ (150mm) Interference Fit",
+        "Meets ASTM D-2564",
+        "Heavy Duty Clear, Fast Setting"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2889,
+      "slug": "upvc-heavy-duty-grey",
+      "name": "UPVC Heavy Duty Grey 929",
+      "categorySlug": "upvc",
+      "categoryName": "UPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-929.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/upvc-929-300x300.png",
+      "permalink": "https://weldrite.in/product/upvc-heavy-duty-grey/",
+      "summary": "Industrial 929 Solvent Cement\nFor pipe upto 12″ (300mm) Interference Fit\nMeets ASTM D-2846 & F-493 Upto 82°C",
+      "benefits": [
+        "Industrial 929 Solvent Cement",
+        "For pipe upto 12″ (300mm) Interference Fit",
+        "Meets ASTM D-2846 & F-493 Upto 82°C"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2884,
+      "slug": "cpvc-317-yellow",
+      "name": "CPVC Medium Yellow 317",
+      "categorySlug": "cpvc",
+      "categoryName": "CPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/cpvc-317.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/cpvc-317-300x300.png",
+      "permalink": "https://weldrite.in/product/cpvc-317-yellow/",
+      "summary": "CPVC Plastic Pipe Solvent\nFast Setting, One Step\nUpto 4″ Pipe, 2 Year Shelf Life\nMeets ASTM D-2846 & F-493\nNet Qty: 118 ML",
+      "benefits": [
+        "CPVC Plastic Pipe Solvent",
+        "Fast Setting, One Step",
+        "Upto 4″ Pipe, 2 Year Shelf Life",
+        "Meets ASTM D-2846 & F-493",
+        "Net Qty: 118 ML"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "10 ml Tube",
+            "36",
+            "288"
+          ],
+          [
+            "25 ml Tube",
+            "24",
+            "192"
+          ],
+          [
+            "50 ml Tube",
+            "12",
+            "240"
+          ],
+          [
+            "50 ml Tin",
+            "48",
+            "192"
+          ],
+          [
+            "59 ml Tin",
+            "48",
+            "192"
+          ],
+          [
+            "100 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "200 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2848,
+      "slug": "cpvc-hd-yellow-956",
+      "name": "CPVC Heavy Duty Yellow 956",
+      "categorySlug": "cpvc",
+      "categoryName": "CPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/cpvc-956.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/cpvc-956-300x300.png",
+      "permalink": "https://weldrite.in/product/cpvc-hd-yellow-956/",
+      "summary": "Solvent Cement Upto 12″\nFor pipe upto 12″ (300mm) Interference Fit\nFor Potable Water Up to 180°F (82°C)\nMeets ASTM D-2846 & F-493\nNet Qty: 118 ML",
+      "benefits": [
+        "Solvent Cement Upto 12″",
+        "For pipe upto 12″ (300mm) Interference Fit",
+        "For Potable Water Up to 180°F (82°C)",
+        "Meets ASTM D-2846 & F-493",
+        "Net Qty: 118 ML"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2847,
+      "slug": "cpvc-medium-yellow-456",
+      "name": "CPVC Medium Yellow 456",
+      "categorySlug": "cpvc",
+      "categoryName": "CPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/Untitled-design-4.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/Untitled-design-4-300x300.png",
+      "permalink": "https://weldrite.in/product/cpvc-medium-yellow-456/",
+      "summary": "Solvent Cement\nFor pipe upto 4″ (100mm) Interference Fit\nFor Potable Water Up to 180°F (82°C)\nMeets ASTM D-2846 & F-493",
+      "benefits": [
+        "Solvent Cement",
+        "For pipe upto 4″ (100mm) Interference Fit",
+        "For Potable Water Up to 180°F (82°C)",
+        "Meets ASTM D-2846 & F-493"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "59 ml",
+            "24",
+            "192"
+          ],
+          [
+            "118 ml",
+            "24",
+            "144"
+          ],
+          [
+            "237 ml",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2845,
+      "slug": "cpvc-hd-orange-788",
+      "name": "CPVC Heavy Duty Orange 788",
+      "categorySlug": "cpvc",
+      "categoryName": "CPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/cpvc_788-removebg-preview.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/cpvc_788-removebg-preview-300x300.png",
+      "permalink": "https://weldrite.in/product/cpvc-hd-orange-788/",
+      "summary": "Solvent Cement Upto 6″\nFor pipe upto 6″ (150mm) Interference Fit\nFor Potable Water Up to 180°F (82°C)\nMeets ASTM D-2846 & F-493\nHeavy Duty & Fast Set",
+      "benefits": [
+        "Solvent Cement Upto 6″",
+        "For pipe upto 6″ (150mm) Interference Fit",
+        "For Potable Water Up to 180°F (82°C)",
+        "Meets ASTM D-2846 & F-493",
+        "Heavy Duty & Fast Set"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2833,
+      "slug": "cpvc-heavy-duty-grey",
+      "name": "CPVC Heavy Duty Grey 989",
+      "categorySlug": "cpvc",
+      "categoryName": "CPVC",
+      "imageUrl": "https://weldrite.in/wp-content/uploads/2025/04/cpvc-989.png",
+      "thumbnailUrl": "https://weldrite.in/wp-content/uploads/2025/04/cpvc-989-300x300.png",
+      "permalink": "https://weldrite.in/product/cpvc-heavy-duty-grey/",
+      "summary": "Industrial 989 Solvent Cement\nFor pipe upto 12′ (300mm) Interference Fit\nMeets ASTM D-2846 & F-493 Upto 82°C",
+      "benefits": [
+        "Industrial 989 Solvent Cement",
+        "For pipe upto 12′ (300mm) Interference Fit",
+        "Meets ASTM D-2846 & F-493 Upto 82°C"
+      ],
+      "packaging": {
+        "headers": [
+          "Size",
+          "Inner Carton",
+          "Master Carton"
+        ],
+        "rows": [
+          [
+            "118 ml Tin",
+            "24",
+            "144"
+          ],
+          [
+            "237 ml Tin",
+            "24",
+            "96"
+          ],
+          [
+            "473 ml Tin",
+            "24",
+            "48"
+          ],
+          [
+            "946 ml Tin",
+            "12",
+            "24"
+          ]
+        ]
+      }
+    }
+  ],
+  "brochures": [
+    {
+      "id": "brochure-2026",
+      "title": "Weldrite Brochure 2026",
+      "description": "The complete product catalogue — the edition linked from the website.",
+      "url": "https://weldrite.in/wp-content/uploads/2026/10/Weldrite-Brochure-2026.pdf",
+      "sizeBytes": 2633673,
+      "published": "2026-10-08",
+      "current": true
+    },
+    {
+      "id": "brochure-2026-march",
+      "title": "Weldrite Brochure 2026 (March edition)",
+      "description": "Earlier 2026 edition of the product catalogue.",
+      "url": "https://weldrite.in/wp-content/uploads/2026/03/Brochure-2026-New_compressed_compressed-compressed.pdf",
+      "sizeBytes": 2016746,
+      "published": "2026-03-06"
+    },
+    {
+      "id": "brochure-2025",
+      "title": "Weldrite Brochure 2025",
+      "description": "2025 product catalogue.",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/WELDRITE-BROCHURE-2025.pdf",
+      "sizeBytes": 5710078,
+      "published": "2025-04-05"
+    },
+    {
+      "id": "catalogue-2025",
+      "title": "Weldrite Product Catalogue 2025",
+      "description": "Technical catalogue with specifications.",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/WELDRITE-BROCHURE-2.pdf",
+      "sizeBytes": 6790407,
+      "published": "2025-04-03"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "nsf-ansi-14",
+      "title": "Certified to NSF/ANSI 14",
+      "badge": "NSF/ANSI 14",
+      "detail": "Weldrite solvent cements are certified to NSF/ANSI 14 for plastics piping system components; the mark appears with IAPMO's on the product labels.",
+      "groups": [
+        "solvent-cements"
+      ]
+    },
+    {
+      "id": "iso-9001",
+      "title": "ISO 9001:2015 certified company",
+      "badge": "ISO 9001:2015",
+      "detail": "Sindhucon Products & Services has been an ISO-certified company since 2007."
+    },
+    {
+      "id": "astm",
+      "title": "Meets ASTM standards",
+      "badge": "ASTM",
+      "detail": "UPVC and PVC cements meet ASTM D-2564; CPVC cements meet ASTM D-2846 and F-493, as printed on each product.",
+      "groups": [
+        "solvent-cements"
+      ]
+    },
+    {
+      "id": "ansi",
+      "title": "Meets ANSI standards",
+      "badge": "ANSI",
+      "detail": "Weldrite products meet all relevant ASTM & ANSI standards.",
+      "groups": [
+        "solvent-cements"
+      ]
+    },
+    {
+      "id": "lo-voc",
+      "title": "Low VOC: SCAQMD 1168/316A compliant",
+      "badge": "Lo-VOC",
+      "detail": "Compliant with South Coast AQMD Rule 1168 limits on volatile organic compounds, tested to Method 316A, as marked on the labels.",
+      "groups": [
+        "solvent-cements"
+      ]
+    },
+    {
+      "id": "bluestream",
+      "title": "Technology from Bluestream, USA",
+      "badge": "Bluestream USA",
+      "detail": "Manufactured in Navi Mumbai, Maharashtra, in collaboration with Bluestream, USA."
+    },
+    {
+      "id": "batch-tested",
+      "title": "Every batch tested",
+      "badge": "Batch tested",
+      "detail": "Each batch is tested and test reports are available."
+    },
+    {
+      "id": "make-in-india",
+      "title": "Made in India",
+      "badge": "Make in India",
+      "detail": "Produced in Navi Mumbai, Maharashtra."
+    }
+  ],
+  "dealers": [
+    {
+      "id": "head-office",
+      "name": "Weldrite Head Office",
+      "type": "Head office · Sindhucon Products & Services Pvt. Ltd.",
+      "addressLines": [
+        "Tulsi Darpan, 302, Plot No-158",
+        "Sector 28, Vashi",
+        "Navi Mumbai, Maharashtra 400703"
+      ],
+      "city": "Navi Mumbai",
+      "state": "Maharashtra",
+      "pincode": "400703",
+      "phone": "+917498911130",
+      "whatsapp": "917498911130",
+      "email": "info@sindhucon.com",
+      "latitude": 19.091582,
+      "longitude": 73.004955
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Build output
+build/
+.gradle/
+.kotlin/
+/captures
+.externalNativeBuild
+.cxx
+*.apk.idsig
+
+# Machine-specific
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Secrets: release signing material and Firebase config never belong in git.
+keystore.properties
+*.keystore
+*.jks
+app/google-services.json
+
+# Prebuilt APKs are the one build output kept in the repo.
+!apk/*.apk

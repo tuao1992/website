@@ -1,0 +1,476 @@
+{
+  "company": {
+    "brand": "Weldrite",
+    "legalName": "Sindhucon Products & Services Pvt. Ltd.",
+    "foundedYear": 2007,
+    "tagline": "Weldrite Solvent Cement – Your Trusted Bonding Partner",
+    "headline": "Strong & Reliable Solvent Cement",
+    "welcome": "Welcome to Weldrite Solvent Cement, where quality meets innovation in every application. Our industry-leading solvent cement is engineered to provide reliable, long-lasting bonds for a wide range of construction and industrial applications.",
+    "highlights": [
+      "Solvent Cements & Primers",
+      "Ball Valve",
+      "Teflon Tape",
+      "Adhesives & Instant Glue",
+      "Waterproofing Solutions"
+    ],
+    "aboutEyebrow": "We specialize in premium chemical solutions",
+    "aboutHeadline": "Ensuring Strength & Quality from Production to Performance",
+    "about": "Weldrite is a brand of Sindhucon Products & Services Pvt. Ltd., an ISO-certified company since 2007. The products are manufactured in Navi Mumbai, Maharashtra, in collaboration with Bluestream, USA. Our products are available across the country. Weldrite has a large range of quality chemicals & products used in construction & repair. These include solvent cement, Ball valve, Teflon tape, Epoxy Adhesives, Waterproofing chemicals, etc. Weldrite also has a variety of Cyanoacrylate adhesives & other Industrial & Rust cleaning and protection products.",
+    "footerAbout": "Weldrite offers a large range of products. With our high quality and attractive packaging you will increase sales & profit.",
+    "stats": [
+      {
+        "value": "17+",
+        "label": "Years in business"
+      },
+      {
+        "value": "200+",
+        "label": "Distributors"
+      },
+      {
+        "value": "Pan India",
+        "label": "Presence"
+      },
+      {
+        "value": "ISO",
+        "label": "Certified since 2007"
+      }
+    ],
+    "pillars": [
+      {
+        "title": "International Quality",
+        "points": [
+          "Comparable to International Brands.",
+          "Meet all relevant ASTM & ANSI Standards.",
+          "ISO Certified.",
+          "Each batch is tested & test reports are available."
+        ]
+      },
+      {
+        "title": "Excellent Service",
+        "points": [
+          "Dedicated customer service executives that attend all your needs & queries.",
+          "Strong Tech Support.",
+          "Specially Coated Cans - No Rusting.",
+          "Strong 7 Ply Outer Cartons - No Damage."
+        ]
+      },
+      {
+        "title": "Fast & Accurate Deliveries",
+        "points": [
+          "The Products are typically shipped within 2 days of your order.",
+          "One Stop Solution for all your Requirements.",
+          "Real-time order tracking for complete transparency."
+        ]
+      }
+    ],
+    "reasons": [
+      "High-performance solvent cement for leak-proof bonding",
+      "Trusted by professionals for industrial & domestic use",
+      "Advanced formulation for durability & chemical resistance",
+      "Easy application with quick setting time",
+      "Compliant with international quality standards",
+      "Dedicated customer support & expert guidance"
+    ],
+    "leadRoles": [
+      "Seller",
+      "Distributor",
+      "Vendor",
+      "Supplier"
+    ],
+    "social": [
+      {
+        "network": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/weldritescps"
+      },
+      {
+        "network": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/weldrite.india/"
+      },
+      {
+        "network": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/company/sindhucon-products-services-pvt-ltd/"
+      }
+    ],
+    "privacyPolicyUrl": "https://weldrite.in/privacy-policy/"
+  },
+  "contact": {
+    "phone": "+917498911130",
+    "phoneDisplay": "(+91) 7498911130",
+    "whatsapp": "917498911130",
+    "whatsappGreeting": "Hello Weldrite\nLike to know more information about Weldrite, https://weldrite.in/",
+    "email": "info@sindhucon.com",
+    "hours": "24/7",
+    "addressLines": [
+      "Tulsi Darpan, 302, Plot No-158",
+      "Sector 28, Vashi",
+      "Navi Mumbai, Maharashtra 400703"
+    ],
+    "city": "Navi Mumbai",
+    "state": "Maharashtra",
+    "pincode": "400703",
+    "latitude": 19.091582,
+    "longitude": 73.004955,
+    "mapsUrl": "https://maps.app.goo.gl/qxnrUXUE1UETioyD8",
+    "website": "https://weldrite.in"
+  },
+  "heroSlides": [
+    {
+      "image": "images/hero/all-products.jpg",
+      "title": "Weldrite product range",
+      "subtitle": "Certified to NSF/ANSI 14 · ISO 9001:2015 · ASTM · Lo-VOC"
+    },
+    {
+      "image": "images/hero/cpvc.jpg",
+      "title": "CPVC Solvent Cement",
+      "subtitle": "For CPVC pipe & fitting systems",
+      "groupSlug": "solvent-cements",
+      "categorySlug": "cpvc"
+    },
+    {
+      "image": "images/hero/upvc.jpg",
+      "title": "UPVC Solvent Cement",
+      "subtitle": "For UPVC pipes & fitting systems",
+      "groupSlug": "solvent-cements",
+      "categorySlug": "upvc"
+    },
+    {
+      "image": "images/hero/pvc.jpg",
+      "title": "PVC Solvent Cement",
+      "subtitle": "For PVC pipe & fitting systems",
+      "groupSlug": "solvent-cements",
+      "categorySlug": "pvc"
+    },
+    {
+      "image": "images/hero/teflon.jpg",
+      "title": "Teflon Tape",
+      "subtitle": "PTFE thread seal tape",
+      "groupSlug": "teflon-tape"
+    },
+    {
+      "image": "images/hero/epoxy.jpg",
+      "title": "Advanced Clear Epoxy Adhesive",
+      "subtitle": "Multi-purpose epoxy adhesive",
+      "groupSlug": "adhesives-instant-glue",
+      "categorySlug": "adhesives"
+    }
+  ],
+  "groups": [
+    {
+      "slug": "solvent-cements",
+      "name": "Solvent Cements",
+      "description": "CPVC, UPVC, PVC and ABS solvent cements and primers for strong, leak-proof pipe joints.",
+      "categorySlugs": [
+        "cpvc",
+        "upvc",
+        "pvc",
+        "abs",
+        "primer"
+      ],
+      "image": "images/groups/solvent-cements.jpg",
+      "webUrl": "https://weldrite.in/solvent-cements/"
+    },
+    {
+      "slug": "ball-valve",
+      "name": "Ball Valve",
+      "description": "UPVC and CPVC ball valves for dependable flow control.",
+      "categorySlugs": [
+        "ball-valve"
+      ],
+      "image": "images/groups/ball-valve.jpg",
+      "webUrl": "https://weldrite.in/ball-valve/"
+    },
+    {
+      "slug": "teflon-tape",
+      "name": "Teflon Tape",
+      "description": "100% PTFE thread seal tape in every common size.",
+      "categorySlugs": [
+        "teflon-tape"
+      ],
+      "image": "images/groups/teflon-tape.jpg",
+      "webUrl": "https://weldrite.in/teflon-tape/"
+    },
+    {
+      "slug": "adhesives-instant-glue",
+      "name": "Adhesives & Instant Glue",
+      "description": "Epoxy adhesives, instant glues, sealants and rubber lubricant.",
+      "categorySlugs": [
+        "adhesives",
+        "rubber-lubricant"
+      ],
+      "image": "images/groups/adhesives.jpg",
+      "webUrl": "https://weldrite.in/adhesives-instant-glue/"
+    },
+    {
+      "slug": "cleaner",
+      "name": "Cleaner",
+      "description": "Heavy-duty cleaners for drains, taps, metal and tiles.",
+      "categorySlugs": [
+        "cleaner"
+      ],
+      "image": "images/groups/cleaner.jpg",
+      "webUrl": "https://weldrite.in/cleaner/"
+    },
+    {
+      "slug": "waterproofing",
+      "name": "Waterproofing",
+      "description": "SBR latex and liquid waterproofing for repairs, terraces and wet areas.",
+      "categorySlugs": [
+        "waterproofing"
+      ],
+      "image": "images/groups/waterproofing.jpg",
+      "webUrl": "https://weldrite.in/waterproofing/"
+    }
+  ],
+  "applications": {
+    "cpvc": [
+      "Hot and cold water plumbing with CPVC pipes and fittings",
+      "Potable water lines up to 82 °C (180 °F)",
+      "Joints up to 12″ (300 mm) with the heavy-duty grades"
+    ],
+    "upvc": [
+      "Cold-water plumbing and pressure piping in UPVC",
+      "SCH 40 and SCH 80 UPVC pipes and fittings",
+      "Joints up to 12″ (300 mm) with the extra heavy-duty grades"
+    ],
+    "pvc": [
+      "Agricultural and irrigation pipelines",
+      "Drain, waste and vent (DWV) pipes",
+      "Conduit pipes and low-pressure lines"
+    ],
+    "abs": [
+      "ABS pipe and fitting joints up to 6″ (150 mm)"
+    ],
+    "primer": [
+      "Priming pipe and fitting surfaces before solvent cementing",
+      "High-strength industrial joints"
+    ],
+    "ball-valve": [
+      "Flow control in UPVC and CPVC plumbing lines",
+      "Sizes from 1/2″ to 2″"
+    ],
+    "teflon-tape": [
+      "Sealing threaded pipe joints and fittings",
+      "100% PTFE thread seal tape for plumbing work"
+    ],
+    "adhesives": [
+      "Bonding glass, metal, ceramics, marble, granite, leather, wood and rubber",
+      "Instant repairs with cyanoacrylate glues",
+      "Sealing leaks in plastic and metal water tanks",
+      "Removing solvent-cement and adhesive marks"
+    ],
+    "rubber-lubricant": [
+      "Push-fit jointing of PVC soil, waste and rain-water (SWR) drainage fittings"
+    ],
+    "cleaner": [
+      "Opening blocked drain pipes",
+      "Cleaning taps, brass, copper, chrome and CP fittings",
+      "Removing stubborn stains from tiles"
+    ],
+    "waterproofing": [
+      "Repairing concrete floors, columns, beams and slabs",
+      "Waterproofing toilets, bathrooms and small terraces",
+      "Bonding new concrete and plaster to old"
+    ]
+  },
+  "brochures": [
+    {
+      "id": "brochure-2026",
+      "title": "Weldrite Brochure 2026",
+      "description": "The complete product catalogue — the edition linked from the website.",
+      "url": "https://weldrite.in/wp-content/uploads/2026/10/Weldrite-Brochure-2026.pdf",
+      "sizeBytes": 0,
+      "published": "2026-10-08",
+      "current": true
+    },
+    {
+      "id": "brochure-2026-march",
+      "title": "Weldrite Brochure 2026 (March edition)",
+      "description": "Earlier 2026 edition of the product catalogue.",
+      "url": "https://weldrite.in/wp-content/uploads/2026/03/Brochure-2026-New_compressed_compressed-compressed.pdf",
+      "sizeBytes": 0,
+      "published": "2026-03-06"
+    },
+    {
+      "id": "brochure-2025",
+      "title": "Weldrite Brochure 2025",
+      "description": "2025 product catalogue.",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/WELDRITE-BROCHURE-2025.pdf",
+      "sizeBytes": 0,
+      "published": "2025-04-05"
+    },
+    {
+      "id": "catalogue-2025",
+      "title": "Weldrite Product Catalogue 2025",
+      "description": "Technical catalogue with specifications.",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/WELDRITE-BROCHURE-2.pdf",
+      "sizeBytes": 0,
+      "published": "2025-04-03"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "nsf-ansi-14",
+      "badge": "NSF/ANSI 14",
+      "title": "Certified to NSF/ANSI 14",
+      "detail": "Weldrite solvent cements are certified to NSF/ANSI 14 for plastics piping system components; the mark appears with IAPMO's on the product labels.",
+      "groups": [
+        "solvent-cements"
+      ]
+    },
+    {
+      "id": "iso-9001",
+      "badge": "ISO 9001:2015",
+      "title": "ISO 9001:2015 certified company",
+      "detail": "Sindhucon Products & Services has been an ISO-certified company since 2007.",
+      "groups": []
+    },
+    {
+      "id": "astm",
+      "badge": "ASTM",
+      "title": "Meets ASTM standards",
+      "detail": "UPVC and PVC cements meet ASTM D-2564; CPVC cements meet ASTM D-2846 and F-493, as printed on each product.",
+      "groups": [
+        "solvent-cements"
+      ]
+    },
+    {
+      "id": "ansi",
+      "badge": "ANSI",
+      "title": "Meets ANSI standards",
+      "detail": "Weldrite products meet all relevant ASTM & ANSI standards.",
+      "groups": [
+        "solvent-cements"
+      ]
+    },
+    {
+      "id": "lo-voc",
+      "badge": "Lo-VOC",
+      "title": "Low VOC: SCAQMD 1168/316A compliant",
+      "detail": "Compliant with South Coast AQMD Rule 1168 limits on volatile organic compounds, tested to Method 316A, as marked on the labels.",
+      "groups": [
+        "solvent-cements"
+      ]
+    },
+    {
+      "id": "bluestream",
+      "badge": "Bluestream USA",
+      "title": "Technology from Bluestream, USA",
+      "detail": "Manufactured in Navi Mumbai, Maharashtra, in collaboration with Bluestream, USA.",
+      "groups": []
+    },
+    {
+      "id": "batch-tested",
+      "badge": "Batch tested",
+      "title": "Every batch tested",
+      "detail": "Each batch is tested and test reports are available.",
+      "groups": []
+    },
+    {
+      "id": "make-in-india",
+      "badge": "Make in India",
+      "title": "Made in India",
+      "detail": "Produced in Navi Mumbai, Maharashtra.",
+      "groups": []
+    }
+  ],
+  "dealers": [
+    {
+      "id": "head-office",
+      "name": "Weldrite Head Office",
+      "type": "Head office · Sindhucon Products & Services Pvt. Ltd.",
+      "addressLines": [
+        "Tulsi Darpan, 302, Plot No-158",
+        "Sector 28, Vashi",
+        "Navi Mumbai, Maharashtra 400703"
+      ],
+      "city": "Navi Mumbai",
+      "state": "Maharashtra",
+      "pincode": "400703",
+      "phone": "+917498911130",
+      "whatsapp": "917498911130",
+      "email": "info@sindhucon.com",
+      "latitude": 19.091582,
+      "longitude": 73.004955
+    }
+  ],
+  "images": [
+    {
+      "asset": "images/hero/all-products.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/Weldrite-Website-Banner_2025-ALL-PRODUCT.png",
+      "maxWidth": 1300
+    },
+    {
+      "asset": "images/hero/cpvc.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/06/55-4.jpg",
+      "maxWidth": 1300
+    },
+    {
+      "asset": "images/hero/upvc.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/06/22-1.jpg",
+      "maxWidth": 1300
+    },
+    {
+      "asset": "images/hero/pvc.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2026/10/ChatGPT-Image-Oct-4-2026-12_52_30-PM.png",
+      "maxWidth": 1300
+    },
+    {
+      "asset": "images/hero/teflon.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/06/11-2.jpg",
+      "maxWidth": 1300
+    },
+    {
+      "asset": "images/hero/epoxy.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/06/44-2.jpg",
+      "maxWidth": 1300
+    },
+    {
+      "asset": "images/home/intro.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2026/10/ChatGPT-Image-Oct-8-2026-09_46_26-PM.png",
+      "maxWidth": 900
+    },
+    {
+      "asset": "images/groups/solvent-cements.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/Untitled-design-4.png",
+      "maxWidth": 480
+    },
+    {
+      "asset": "images/groups/ball-valve.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/upvc-single-union-long-handle-ball-valve-__1_-removebg-preview.png",
+      "maxWidth": 480
+    },
+    {
+      "asset": "images/groups/teflon-tape.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/teflon_10m_x_19mm-removebg-preview.png",
+      "maxWidth": 480
+    },
+    {
+      "asset": "images/groups/adhesives.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/Epoxy-advance-pro.png",
+      "maxWidth": 480
+    },
+    {
+      "asset": "images/groups/cleaner.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2026/03/Tile-Cleaner-2026.png",
+      "maxWidth": 480
+    },
+    {
+      "asset": "images/groups/waterproofing.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-23-at-13.02.05.jpeg",
+      "maxWidth": 480
+    },
+    {
+      "asset": "images/about/cpvc.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/03/Weldrite-Website-Banner.png",
+      "maxWidth": 1080
+    },
+    {
+      "asset": "images/about/upvc.jpg",
+      "url": "https://weldrite.in/wp-content/uploads/2025/04/UPVC-2.png",
+      "maxWidth": 1080
+    }
+  ]
+}
