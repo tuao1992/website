@@ -33,32 +33,34 @@ const ITEMS: { key: View; label: string; icon: React.ReactNode }[] = [
 
 export function BottomNav({ active, onChange }: { active: View; onChange: (v: View) => void }) {
   return (
-    <nav className="flex h-16 shrink-0 border-t border-border bg-surface">
-      {ITEMS.map((item) => {
-        const isActive = active === item.key
-        return (
-          <button
-            key={item.key}
-            onClick={() => onChange(item.key)}
-            className="flex flex-1 flex-col items-center justify-center gap-0.5 py-2"
-          >
-            <div
-              className={`rounded-xl px-3 py-1 transition-colors ${
-                isActive ? 'bg-brand/10 text-brand' : 'text-subtle'
-              }`}
+    <nav className="shrink-0 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)]">
+      <div className="mx-auto flex h-16 max-w-2xl">
+        {ITEMS.map((item) => {
+          const isActive = active === item.key
+          return (
+            <button
+              key={item.key}
+              onClick={() => onChange(item.key)}
+              className="flex flex-1 flex-col items-center justify-center gap-0.5 py-2"
             >
-              {item.icon}
-            </div>
-            <span
-              className={`text-xs font-medium transition-colors ${
-                isActive ? 'text-brand' : 'text-subtle'
-              }`}
-            >
-              {item.label}
-            </span>
-          </button>
-        )
-      })}
+              <div
+                className={`rounded-xl px-3 py-1 transition-colors ${
+                  isActive ? 'bg-brand/10 text-brand' : 'text-subtle'
+                }`}
+              >
+                {item.icon}
+              </div>
+              <span
+                className={`text-xs font-medium transition-colors ${
+                  isActive ? 'text-brand' : 'text-subtle'
+                }`}
+              >
+                {item.label}
+              </span>
+            </button>
+          )
+        })}
+      </div>
     </nav>
   )
 }

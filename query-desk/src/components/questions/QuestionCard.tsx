@@ -1,5 +1,5 @@
 import { useAuth } from '../../contexts/AuthContext'
-import { formatDate } from '../../lib/formatDate'
+import { formatDate, formatDay } from '../../lib/formatDate'
 import type { Question } from '../../types'
 import { StatusBadge } from './StatusBadge'
 import { ReplyControl } from './ReplyControl'
@@ -14,7 +14,7 @@ export function QuestionCard({ question }: { question: Question }) {
         <StatusBadge status={question.status} />
         {question.dueDate && question.status === 'open' && (
           <span className="shrink-0 rounded-full border border-open-border bg-open-bg px-2.5 py-0.5 text-xs font-medium text-open-text">
-            Due {formatDate(question.dueDate)}
+            Due {formatDay(question.dueDate)}
           </span>
         )}
       </div>

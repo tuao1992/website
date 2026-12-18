@@ -13,6 +13,8 @@ import { writeFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
 import { createInterface } from 'readline/promises'
+import { getAuth } from 'firebase-admin/auth'
+import { getFirestore } from 'firebase-admin/firestore'
 import { initAdminApp, generateTempPassword } from './lib/adminApp.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -35,8 +37,8 @@ const ROSTER = [
 
 async function main() {
   const app = initAdminApp()
-  const auth = app.auth()
-  const db = app.firestore()
+  const auth = getAuth(app)
+  const db = getFirestore(app)
 
   const isEmulator = Boolean(process.env.FIREBASE_AUTH_EMULATOR_HOST)
   console.log(`This will create/update ${ROSTER.length} users in Firebase project: ${app.options.projectId}`)

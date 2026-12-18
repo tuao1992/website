@@ -9,6 +9,7 @@
 // Usage:
 //   node scripts/resetPassword.mjs riya@weldrite.app
 
+import { getAuth } from 'firebase-admin/auth'
 import { initAdminApp, generateTempPassword } from './lib/adminApp.mjs'
 
 async function main() {
@@ -19,7 +20,7 @@ async function main() {
   }
 
   const app = initAdminApp()
-  const auth = app.auth()
+  const auth = getAuth(app)
 
   const userRecord = await auth.getUserByEmail(email)
   const newPassword = generateTempPassword()

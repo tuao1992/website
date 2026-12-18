@@ -2,19 +2,19 @@ import { existsSync, readFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
 import { randomBytes } from 'crypto'
-import admin from 'firebase-admin'
+import { cert, getApp, getApps, initializeApp } from 'firebase-admin/app'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const DEFAULT_KEY_PATH = join(__dirname, '..', 'serviceAccountKey.json')
 
 export function initAdminApp() {
-  if (admin.apps.length > 0) {
-    return admin.app()
+  if (getApps().length > 0) {
+    return getApp()
   }
 
   // When targeting local emulators no real credential is needed.
   if (process.env.FIREBASE_AUTH_EMULATOR_HOST) {
-    return admin.initializeApp({ projectId: 'demo-project' })
+    return initializeApp({ projectId: 'demo-project' })
   }
 
   const keyPath = process.env.GOOGLE_APPLICATION_CREDENTIALS || DEFAULT_KEY_PATH
@@ -32,8 +32,8 @@ export function initAdminApp() {
 
   const serviceAccount = JSON.parse(readFileSync(keyPath, 'utf-8'))
 
-  return admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
+  return initializeApp({
+    credential: cert(serviceAccount),
     projectId: serviceAccount.project_id,
   })
 }

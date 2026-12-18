@@ -35,7 +35,6 @@ users and Firestore documents.
 ## Features
 
 - **Questions & answers** — any staff member posts a question; Akshay (admin) answers it; status moves from Open → Answered live across all devices
-- **Attachments** — attach one image, PDF, or text file per question (max 5 MB); stored in Firebase Storage; images display as a thumbnail inline
 - **Due dates** — admin can set an optional target date when answering, or independently on open questions; members see a "Due {date}" badge on the Open list
 - **Notifications** — enable browser notifications from your Account screen; you'll be notified when your question is answered (works while the PWA is open or backgrounded; see note below)
 - **Offline support** — previously loaded data stays accessible with no connection; new questions/replies posted offline sync automatically when connectivity returns
@@ -49,7 +48,6 @@ users and Firestore documents.
 - Tailwind CSS v4
 - Firebase Authentication (email/password)
 - Cloud Firestore (real-time sync, offline persistence)
-- Firebase Storage (attachments)
 - Firebase Hosting
 - PWA via `vite-plugin-pwa` (installable, offline-capable)
 
@@ -80,8 +78,7 @@ their own password from the Account screen.
 1. Go to the [Firebase Console](https://console.firebase.google.com/) and create a new project (or reuse an existing one).
 2. **Authentication**: go to *Build > Authentication > Sign-in method*, enable **Email/Password**.
 3. **Firestore**: go to *Build > Firestore Database > Create database*. Choose **Production mode** and a region close to your users.
-4. **Storage**: go to *Build > Storage > Get started*. Choose **Production mode**, same region as Firestore.
-5. **Register a Web app**: go to *Project settings > General > Your apps*, click the web icon (`</>`), register an app (no Firebase Hosting setup needed at this step). Copy the resulting `firebaseConfig` values.
+4. **Register a Web app**: go to *Project settings > General > Your apps*, click the web icon (`</>`), register an app (no Firebase Hosting setup needed at this step). Copy the resulting `firebaseConfig` values.
 
 ## 3. Configure environment variables
 
@@ -124,7 +121,7 @@ global install needed, `npx` downloads it on demand):
 
 ```bash
 npx firebase-tools login
-npx firebase-tools deploy --only firestore:rules,firestore:indexes,storage
+npx firebase-tools deploy --only firestore:rules,firestore:indexes
 ```
 
 Do this **before** seeding/using the app against a real project, so it's
@@ -176,7 +173,7 @@ Output goes to `dist/`. Preview it locally with `npm run preview`.
 ## 9. Deploy to Firebase Hosting
 
 ```bash
-npx firebase-tools deploy --only hosting,firestore:rules,firestore:indexes,storage
+npx firebase-tools deploy --only hosting,firestore:rules,firestore:indexes
 ```
 
 This prints a `https://<your-project>.web.app` URL - share that with staff.
@@ -206,8 +203,9 @@ require connectivity.
 src/
   lib/firebase.ts          Firebase app/auth/db setup, createQuestion/submitReply
   contexts/AuthContext.tsx Auth state, role resolution, password change
-  hooks/                   useQuestions (real-time list), useUsers
-  components/layout/       Header, BottomNav (mobile), TopTabs (desktop), AppShell
+  hooks/                   useQuestions (real-time list), useUsers, useNotifications
+  components/layout/       Header, BottomNav, AppShell
+  components/notifications/ NotificationWatcher
   components/questions/    QuestionCard, StatusBadge, AskQuestionForm, ReplyControl
   components/summary/      SummaryStats, OpenByPersonTable
   components/common/       LoadingSpinner, EmptyState, ErrorState, RefreshButton
@@ -217,7 +215,6 @@ scripts/
   seedUsers.mjs            One-time: create the 9 accounts
   resetPassword.mjs        Admin-run: reset one user's password
 firestore.rules            Security rules (see below)
-storage.rules              Firebase Storage security rules
 ```
 
 ## Security model (firestore.rules)
@@ -238,5 +235,3 @@ storage.rules              Firebase Storage security rules
 - **No Cloud Functions**: by design, per the specified stack (Hosting only). This is why admin-assisted password resets are a script, not an in-app button, and why push notifications only fire while the PWA is running (not when it is fully closed).
 - **No pagination**: fine at this scale (a handful of staff, modest question volume); would need revisiting if question volume grows into the thousands.
 - **No self-service "forgot password" email link**: could be added later via Firebase Auth's `sendPasswordResetEmail`, but requires the seeded email addresses to be real, deliverable inboxes.
-- **Attachment type/size rules**: enforced both client-side (5 MB guard, `accept` attribute) and server-side in `storage.rules`. The Storage emulator does not enforce content-type rules, so test type validation against a real Firebase project.
-- **One attachment per question**: by design. Adding more would require a subcollection or an array field — straightforward to extend if needed.
